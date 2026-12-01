@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/lenis/lenis.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/components.css">
@@ -17,6 +18,8 @@
   <script src="/vendor/gsap/gsap.min.js" defer></script>
   <script src="/vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="/vendor/gsap/SplitText.min.js" defer></script>
+  <!-- Lenis: גלילה חלקה (רישיון MIT), שמורה בתוך הפרויקט -->
+  <script src="/vendor/lenis/lenis.min.js" defer></script>
   <script type="module" src="/js/app.js"></script>
 </head>
 <body data-scene="clear" data-day="true">
@@ -39,7 +42,7 @@
   </div>
 
   <!-- בורר ערים -->
-  <dialog id="city-picker" class="city-picker" aria-labelledby="city-picker-title">
+  <dialog id="city-picker" class="city-picker" aria-labelledby="city-picker-title" data-lenis-prevent>
     <form method="dialog">
       <h2 id="city-picker-title">בחירת מיקום</h2>
       <div id="city-picker-list" class="city-picker-list"></div>

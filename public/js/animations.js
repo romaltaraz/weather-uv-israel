@@ -6,6 +6,27 @@ export const animationsOn = Boolean(gsap && window.ScrollTrigger && window.Split
 
 if (animationsOn) gsap.registerPlugin(window.ScrollTrigger, window.SplitText);
 
+// Lenis: גלילה חלקה ורכה. מחובר לשעון של GSAP כדי שאנימציות הגלילה יהיו מסונכרנות
+let lenis = null;
+if (animationsOn && window.Lenis) {
+  lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
+  lenis.on('scroll', window.ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+  // כשבורר הערים פתוח - עוצרים את גלילת הדף שמאחוריו
+  const picker = document.getElementById('city-picker');
+  if (picker) {
+    new MutationObserver(() => (picker.open ? lenis.stop() : lenis.start()))
+      .observe(picker, { attributes: true, attributeFilter: ['open'] });
+  }
+}
+
+// מעבר עמוד: קפיצה מיידית לראש העמוד (גם כש-Lenis פעיל)
+export function scrollToTop() {
+  if (lenis) lenis.scrollTo(0, { immediate: true });
+  else window.scrollTo({ top: 0 });
+}
+
 let lastCityName = null;
 let citySplit = null;
 

@@ -6,7 +6,7 @@ import { renderNav } from './components/nav.js';
 import { initSunscreenTimer } from './components/sunscreen-timer.js';
 import { updateBackground } from './background/scene.js';
 import { initCardGlow } from './effects.js';
-import { animationsOn, animateHeader, animatePage } from './animations.js';
+import { animationsOn, animateHeader, animatePage, scrollToTop } from './animations.js';
 import { esc } from './format.js';
 import { renderHome } from './pages/home.js';
 import { renderWeather } from './pages/weather.js';
@@ -124,7 +124,7 @@ function onRouteChange() {
   const { city } = parseHash();
   if (city && city !== state.manualCity) return chooseCity(city);
   animateNext = true;
-  window.scrollTo({ top: 0 });
+  scrollToTop();
   render();
   // קוראי מסך: מעבירים את הפוקוס לתוכן העמוד החדש
   document.getElementById('app').focus({ preventScroll: true });

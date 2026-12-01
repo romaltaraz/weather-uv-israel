@@ -72,7 +72,7 @@ export function renderDayTimeline(timeline, isDay) {
   return `<section class="card timeline-card">
     <div class="card-title-row"><h2>היום שעה אחרי שעה</h2>
       <span class="tl-legend small muted"><span class="legend-band"></span> UV 6 ומעלה</span></div>
-    <div class="tl-scroll" tabindex="0" aria-label="ציר זמן שעתי, אפשר לגלול">
+    <div class="tl-scroll" data-lenis-prevent-horizontal tabindex="0" aria-label="ציר זמן שעתי, אפשר לגלול">
       <div class="tl-inner" style="width:${timeline.length * COL}px">
         ${temperatureSvg(timeline, isDay)}
         <ol class="tl-cols">${timeline.map((h) => column(h, isDay)).join('')}</ol>
