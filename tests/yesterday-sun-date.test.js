@@ -28,6 +28,7 @@ test('השוואה לאתמול מתוך נתוני past_days', () => {
   assert.equal(y.max, 27);
   assert.equal(y.condition, 'בהיר');
   assert.equal(y.comparison_text, 'חם יותר מאתמול באותה שעה ב-3 מעלות');
+  assert.equal(y.max_comparison_text, 'מקסימום היום: חם יותר מאתמול ב-3 מעלות');
 });
 
 test('אתמול חסר → אין נתון', () => {
