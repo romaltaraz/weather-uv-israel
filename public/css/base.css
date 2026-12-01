@@ -17,13 +17,14 @@
 
   /* צבעי בסיס: טקסט לבן על זכוכית */
   --text: #ffffff;
-  --text-soft: rgba(255, 255, 255, 0.72);
+  --text-soft: rgba(255, 255, 255, 0.8);
   --accent: #ffffff;
   --rain: #8fd3ff;
   --line: rgba(255, 255, 255, 0.16);
-  --glass: rgba(255, 255, 255, 0.14);
+  /* זכוכית עם גוון כהה עדין: שומרת על ניגודיות 4.5:1 לטקסט לבן (נבדק) */
+  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)), rgba(8, 22, 62, 0.26);
   --glass-strong: rgba(255, 255, 255, 0.22);
-  --glass-border: rgba(255, 255, 255, 0.26);
+  --glass-border: rgba(255, 255, 255, 0.24);
   --glass-blur: blur(22px) saturate(170%);
   --shadow: 0 10px 34px rgba(8, 18, 48, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   --radius: 24px;
@@ -56,14 +57,15 @@ img, svg { display: block; }
   inset: 0;
   z-index: -1;
   --b1: #ffb86b; --b2: #ff7eb6; --b3: #5ee7ff;
-  background: linear-gradient(165deg, #1b62d1 0%, #3f95ec 55%, #7cc0f4 100%);
+  background: linear-gradient(165deg, #1450b4 0%, #1d63c6 55%, #2a72d2 100%);
   transition: background 0.8s ease;
 }
-[data-scene="partly_cloudy"] .sky { --b1: #ffc98a; --b2: #a78bfa; --b3: #7dd3fc; background: linear-gradient(165deg, #2f69bd 0%, #5b93d6 55%, #93bde6 100%); }
-[data-scene="overcast"] .sky, [data-scene="fog"] .sky { --b1: #c4b5fd; --b2: #94a3b8; --b3: #bae6fd; background: linear-gradient(165deg, #4a5d7c 0%, #6f84a3 55%, #9cadc4 100%); }
-[data-scene="drizzle"] .sky, [data-scene="rain"] .sky { --b1: #818cf8; --b2: #38bdf8; --b3: #a78bfa; background: linear-gradient(165deg, #2c3d63 0%, #46608c 55%, #6b84ad 100%); }
+[data-scene="partly_cloudy"] .sky { --b1: #ffc98a; --b2: #a78bfa; --b3: #7dd3fc; background: linear-gradient(165deg, #22519f 0%, #2c60aa 55%, #3a6fb6 100%); }
+[data-scene="overcast"] .sky, [data-scene="fog"] .sky { --b1: #c4b5fd; --b2: #94a3b8; --b3: #bae6fd; background: linear-gradient(165deg, #3a4f74 0%, #465b7e 55%, #526688 100%); }
+[data-scene="fog"] .sky { background: linear-gradient(165deg, #2f4264 0%, #394d70 55%, #43577a 100%); }
+[data-scene="drizzle"] .sky, [data-scene="rain"] .sky { --b1: #818cf8; --b2: #38bdf8; --b3: #a78bfa; background: linear-gradient(165deg, #263659 0%, #34497a 55%, #435a8a 100%); }
 [data-scene="heavy_rain"] .sky, [data-scene="thunderstorm"] .sky { --b1: #8b5cf6; --b2: #2563eb; --b3: #64748b; background: linear-gradient(165deg, #1a2140 0%, #2c3762 55%, #45507a 100%); }
-[data-scene="snow"] .sky { --b1: #e0e7ff; --b2: #a5b4fc; --b3: #bae6fd; background: linear-gradient(165deg, #5a78a8 0%, #84a0c9 55%, #b3c7e3 100%); }
+[data-scene="snow"] .sky { --b1: #e0e7ff; --b2: #a5b4fc; --b3: #bae6fd; background: linear-gradient(165deg, #3a5486 0%, #43608f 55%, #4d6a98 100%); }
 [data-day="false"] .sky { --b1: #7c3aed; --b2: #2563eb; --b3: #db2777; background: linear-gradient(165deg, #090d24 0%, #161a45 55%, #2a2160 100%); }
 [data-day="false"][data-scene="rain"] .sky, [data-day="false"][data-scene="heavy_rain"] .sky,
 [data-day="false"][data-scene="thunderstorm"] .sky, [data-day="false"][data-scene="overcast"] .sky { --b1: #4f46e5; --b2: #334155; --b3: #6d28d9; background: linear-gradient(165deg, #0b1020 0%, #1a2238 55%, #2a3350 100%); }
@@ -127,8 +129,10 @@ body { text-shadow: 0 1px 2px rgba(8, 18, 48, 0.12); }
 .btn {
   border: 0;
   border-radius: 999px;
-  padding: 9px 18px;
+  min-height: 44px;
+  padding: 9px 20px;
   font-size: 0.95rem;
+  transition: filter 0.2s ease, transform 0.15s ease;
   font-weight: 600;
   cursor: pointer;
   background: rgba(255, 255, 255, 0.92);
@@ -136,9 +140,14 @@ body { text-shadow: 0 1px 2px rgba(8, 18, 48, 0.12); }
   text-shadow: none;
 }
 .btn:hover { filter: brightness(1.08); }
+.btn:active { transform: scale(0.97); }
 .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .btn-ghost { background: var(--glass-strong); color: #fff; border: 1px solid var(--glass-border); }
 .btn-danger { background: #ff6b6b; color: #fff; }
+
+/* קישור "דלג לתוכן" למשתמשי מקלדת - מופיע רק בפוקוס */
+.skip-link { position: absolute; top: -60px; inset-inline-start: 12px; z-index: 100; background: #fff; color: #10224a; padding: 10px 16px; border-radius: 999px; font-weight: 600; text-shadow: none; }
+.skip-link:focus { top: 12px; }
 
 /* מעבר עמוד עדין */
 .page-enter { animation: fade-in 0.35s ease both; }

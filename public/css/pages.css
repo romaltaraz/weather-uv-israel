@@ -33,7 +33,7 @@
 .uv-scale li.is-current { background: rgba(255, 255, 255, 0.16); outline: 1.5px solid rgba(255, 255, 255, 0.6); }
 .swatch { width: 100%; height: 6px; border-radius: 3px; }
 .scale-range { font-weight: 600; direction: ltr; }
-.now-tag { font-size: 0.72rem; font-weight: 600; color: var(--text-soft); }
+.now-tag { font-size: 0.75rem; font-weight: 600; color: var(--text-soft); }
 
 /* ===== אודות ===== */
 .about p, .about li { font-size: 1rem; line-height: 1.65; }

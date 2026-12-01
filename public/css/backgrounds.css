@@ -4,20 +4,20 @@
 .sky > * { position: absolute; pointer-events: none; }
 
 /* ===== כתמי צבע. radial-gradient במקום filter:blur - חסכוני יותר למעבד ===== */
-.bg-blob { width: 75vmax; height: 75vmax; border-radius: 50%; opacity: 0.55; animation: blob 38s ease-in-out infinite alternate; }
+.bg-blob { width: 75vmax; height: 75vmax; border-radius: 50%; opacity: 0.38; animation: blob 38s ease-in-out infinite alternate; }
 .bg-blob.b1 { top: -30vmax; left: -22vmax; background: radial-gradient(circle, var(--b1) 0%, transparent 65%); }
 .bg-blob.b2 { bottom: -38vmax; right: -25vmax; background: radial-gradient(circle, var(--b2) 0%, transparent 65%); opacity: 0.4; animation-duration: 46s; animation-direction: alternate-reverse; }
-.bg-blob.b3 { top: 20vh; right: -30vmax; background: radial-gradient(circle, var(--b3) 0%, transparent 62%); opacity: 0.35; animation-duration: 54s; }
+.bg-blob.b3 { top: 20vh; right: -30vmax; background: radial-gradient(circle, var(--b3) 0%, transparent 62%); opacity: 0.25; animation-duration: 54s; }
 @keyframes blob {
   0% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(8vw, 6vh) scale(1.12); }
   100% { transform: translate(-6vw, 10vh) scale(0.95); }
 }
 /* UV גבוה ביום: כתם השמש בולט יותר */
-[data-day="true"][data-uv="very_high"] .bg-blob.b1, [data-day="true"][data-uv="extreme"] .bg-blob.b1 { opacity: 0.75; }
+[data-day="true"][data-uv="very_high"] .bg-blob.b1, [data-day="true"][data-uv="extreme"] .bg-blob.b1 { opacity: 0.6; }
 
 /* ===== ערפל: שכבה לבנה רכה ===== */
-.bg-haze { inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(255, 255, 255, 0.22) 60%, rgba(255, 255, 255, 0.3)); }
+.bg-haze { inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0.14)); }
 
 /* ===== לילה: כוכבים מנצנצים בעדינות ===== */
 .bg-stars { inset: 0; }

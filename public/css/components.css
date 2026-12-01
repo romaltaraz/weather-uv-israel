@@ -57,16 +57,16 @@
   display: flex; flex-direction: column; align-items: center;
   padding: 6px 0; border-radius: 8px;
 }
-.tl-hour { height: 22px; font-size: 0.82rem; font-weight: 500; color: var(--text-soft); }
+.tl-hour { height: 22px; font-size: 0.82rem; font-weight: 500; color: var(--text); }
 .tl-icon { height: 46px; display: flex; align-items: center; }
 .tl-line-space { height: 74px; }
 .tl-uv { min-width: 34px; text-align: center; padding: 1px 6px; border-radius: 999px; color: #10224a; font-size: 0.78rem; font-weight: 600; text-shadow: none; }
 .tl-uv.tl-missing { background: rgba(255, 255, 255, 0.2); color: var(--text-soft); }
 .tl-rain { height: 52px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; margin-top: 6px; }
 .tl-rain-bar { width: 10px; background: var(--rain); border-radius: 2px 2px 0 0; opacity: 0.8; }
-.tl-rain-text { font-size: 0.72rem; color: var(--rain); font-weight: 500; }
+.tl-rain-text { font-size: 0.75rem; color: var(--rain); font-weight: 500; }
 .tl-col.is-high-uv { background: rgba(255, 107, 107, 0.14); }
-.tl-col.is-current { outline: 1.5px solid rgba(255, 255, 255, 0.7); background-color: rgba(255, 255, 255, 0.14); }
+.tl-col.is-current { outline: 1.5px solid rgba(255, 255, 255, 0.7); background-color: rgba(255, 255, 255, 0.07); }
 .tl-col.is-current .tl-hour { color: var(--accent); font-weight: 700; }
 .legend-band { display: inline-block; width: 18px; height: 10px; border-radius: 3px; vertical-align: middle; background: rgba(255, 107, 107, 0.3); }
 .tl-key { margin: 8px 0 0; }
@@ -85,7 +85,7 @@
 .fc-day:first-child { border-inline-start: 0; }
 .fc-name { font-weight: 600; font-size: 0.92rem; }
 .fc-temps strong { font-size: 1.1rem; font-weight: 500; }
-.fc-uv { font-size: 0.72rem; font-weight: 600; padding: 0 0.6em; border-radius: 999px; background: var(--lc); color: #10224a; text-shadow: none; }
+.fc-uv { font-size: 0.75rem; font-weight: 600; padding: 0 0.6em; border-radius: 999px; background: var(--lc); color: #10224a; text-shadow: none; }
 .fc-rain { font-size: 0.8rem; color: var(--rain); display: inline-flex; align-items: center; gap: 2px; }
 
 /* ===== רשימת עובדות (אתמול, שמש) ===== */
@@ -111,10 +111,10 @@
 
 /* ===== בורר ערים ===== */
 .city-picker { border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 22px; color: #fff; background: rgba(30, 55, 110, 0.55); -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); width: min(460px, 92vw); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); font-family: var(--font); }
-.city-picker::backdrop { background: rgba(8, 18, 48, 0.3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.city-picker::backdrop { background: rgba(8, 18, 48, 0.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .city-picker h2 { margin-bottom: 16px; font-size: 1.15rem; font-weight: 600; }
 .city-picker-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-.city-option { padding: 11px 14px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.12); font-size: 0.98rem; font-weight: 500; cursor: pointer; color: #fff; text-align: start; }
+.city-option { min-height: 44px; padding: 11px 14px; transition: background-color 0.2s ease; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.12); font-size: 0.98rem; font-weight: 500; cursor: pointer; color: #fff; text-align: start; }
 .city-option:hover { background: rgba(255, 255, 255, 0.24); }
 .city-option-gps { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--accent); }
 

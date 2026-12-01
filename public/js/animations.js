@@ -17,8 +17,8 @@ export function animateHeader(header) {
   lastCityName = nameEl.textContent;
   citySplit?.revert();
   citySplit = window.SplitText.create(nameEl, { type: 'chars', mask: 'chars' });
-  gsap.from(citySplit.chars, { yPercent: 110, duration: 0.7, ease: 'power3.out', stagger: 0.035 });
-  gsap.from(header.querySelector('.city-meta'), { opacity: 0, y: 8, duration: 0.6, delay: 0.25, ease: 'power2.out' });
+  gsap.from(citySplit.chars, { yPercent: 110, duration: 0.55, ease: 'power3.out', stagger: 0.03 });
+  gsap.from(header.querySelector('.city-meta'), { opacity: 0, y: 8, duration: 0.4, delay: 0.2, ease: 'power2.out' });
 }
 
 // תוכן העמוד: כרטיסים נכנסים בעדינות כשגוללים אליהם, והכותרת שלהם מחליקה פנימה
@@ -27,14 +27,14 @@ export function animatePage(main) {
   window.ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
   const blocks = main.querySelectorAll('.card, .warning, .weather-hero, :scope > .secondary');
   if (!blocks.length) return;
-  gsap.set(blocks, { opacity: 0, y: 28 });
+  gsap.set(blocks, { opacity: 0, y: 24 });
   window.ScrollTrigger.batch(blocks, {
     start: 'top 92%',
     once: true,
     onEnter: (batch) => {
-      gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' });
+      gsap.to(batch, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.05, clearProps: 'transform' });
       const titles = batch.flatMap((block) => [...block.querySelectorAll(':scope > h2, .card-title-row h2')]);
-      gsap.from(titles, { opacity: 0, x: 24, duration: 0.6, delay: 0.15, ease: 'power2.out', stagger: 0.08 });
+      gsap.from(titles, { opacity: 0, x: 16, duration: 0.4, delay: 0.1, ease: 'power2.out', stagger: 0.05 });
     }
   });
   window.ScrollTrigger.refresh();

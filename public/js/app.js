@@ -126,6 +126,8 @@ function onRouteChange() {
   animateNext = true;
   window.scrollTo({ top: 0 });
   render();
+  // קוראי מסך: מעבירים את הפוקוס לתוכן העמוד החדש
+  document.getElementById('app').focus({ preventScroll: true });
   if (animationsOn) return; // GSAP כבר מנפיש את הכניסה
   const main = document.getElementById('app');
   main.classList.remove('page-enter');
@@ -134,6 +136,11 @@ function onRouteChange() {
 }
 
 window.addEventListener('hashchange', onRouteChange);
+// "דלג לתוכן": מעביר פוקוס לתוכן בלי לשנות את הכתובת (הכתובת משמשת לניתוב)
+document.querySelector('[data-skip]')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  document.getElementById('app').focus();
+});
 setupCityPicker(chooseCity);
 initSunscreenTimer();
 initCardGlow();
