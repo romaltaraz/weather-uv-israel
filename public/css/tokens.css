@@ -1,0 +1,82 @@
+/* משתני עיצוב: צבעים לפי יום/לילה ולפי מזג האוויר */
+
+/* ערכת עיצוב בהשראת תמונות ההשראה: זכוכית חלבית בהירה על רקע שמנת ביום,
+   כחול-לילה זוהר בלילה, כרטיסים כהים לניגוד (.ink), וכדור צבע מטושטש לפי מזג האוויר */
+:root {
+  /* צבעי רמות UV (לפי WHO) - גוונים לרקע בהיר */
+  --uv-low: #1fa67a;
+  --uv-moderate: #e3a90b;
+  --uv-high: #f07a1a;
+  --uv-very-high: #e5484d;
+  --uv-extreme: #b3123a;
+
+  /* צבעי עומס חום */
+  --heat-caution: #e3a90b;
+  --heat-extreme-caution: #f07a1a;
+  --heat-danger: #e5484d;
+  --heat-extreme-danger: #b3123a;
+  --warn-weather: #4f63d9;
+
+  /* צבעי בסיס (יום): טקסט כהה על זכוכית חלבית */
+  --text: #141414;
+  --text-soft: #5d5650;
+  --accent: #141414;
+  --rain: #2f6fe0;
+  --line: rgba(20, 20, 20, 0.08);
+  --tint: rgba(20, 20, 20, 0.05);
+  --tint-strong: rgba(20, 20, 20, 0.1);
+  --glass: linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
+  --glass-strong: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-blur: blur(24px) saturate(140%);
+  --shadow: 0 24px 60px -24px rgba(90, 60, 30, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --pill: #141414;
+  --on-pill: #ffffff;
+  --radius: 28px;
+  --radius-sm: 16px;
+  --gap: 16px;
+  --font: 'Heebo', 'Segoe UI', Arial, sans-serif;
+  /* כדור הצבע (ברקע ובכרטיס מזג האוויר) - כתום כברירת מחדל */
+  --orb-a: #ffd0a6;
+  --orb-b: #ff7a1a;
+  /* קווי האייקונים: אפור ביום כדי שייראו על רקע בהיר */
+  --icon-line: #9a928a;
+  --moon: #c9b77a;
+}
+
+/* כדור הצבע לפי מזג האוויר */
+[data-scene="partly_cloudy"] { --orb-a: #ffe0bf; --orb-b: #ff9a3d; }
+[data-scene="overcast"], [data-scene="fog"] { --orb-a: #ece6df; --orb-b: #a99d91; }
+[data-scene="drizzle"], [data-scene="rain"] { --orb-a: #cfe0ff; --orb-b: #3d74ff; }
+[data-scene="heavy_rain"], [data-scene="thunderstorm"] { --orb-a: #d6ccff; --orb-b: #5b45ff; }
+[data-scene="snow"] { --orb-a: #f2f6ff; --orb-b: #9dbbff; }
+
+/* לילה וכרטיסים כהים: אותם משתנים, ערכים כהים וזוהרים */
+[data-day="false"], .ink {
+  --uv-low: #3ddc97;
+  --uv-moderate: #ffd43b;
+  --uv-high: #ff9f43;
+  --uv-very-high: #ff6b6b;
+  --uv-extreme: #ff3d71;
+  --heat-caution: #ffd43b;
+  --heat-extreme-caution: #ff9f43;
+  --heat-danger: #ff6b6b;
+  --heat-extreme-danger: #ff3d71;
+  --warn-weather: #a5b4fc;
+  --text: #ffffff;
+  --text-soft: rgba(255, 255, 255, 0.7);
+  --accent: #ffffff;
+  --rain: #7fb2ff;
+  --line: rgba(255, 255, 255, 0.1);
+  --tint: rgba(255, 255, 255, 0.06);
+  --tint-strong: rgba(255, 255, 255, 0.12);
+  --glass: linear-gradient(155deg, rgba(120, 160, 255, 0.1), rgba(255, 255, 255, 0.02)), rgba(8, 12, 30, 0.45);
+  --glass-strong: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(130, 170, 255, 0.2);
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(160, 190, 255, 0.15);
+  --pill: #ffffff;
+  --on-pill: #0b1024;
+  --icon-line: #ffffff;
+  --moon: #f6f1d3;
+}
+[data-day="false"] { --orb-a: #9cc0ff; --orb-b: #2f6bff; }

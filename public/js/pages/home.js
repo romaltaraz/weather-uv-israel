@@ -1,6 +1,6 @@
 // עמוד הבית: מזג אוויר עכשיו ו-UV עכשיו זה לצד זה (באותה חשיבות), אזהרות, וטקסטי AI
 import { esc, num, levelSpan, uvColor } from '../format.js';
-import { weatherIcon } from '../icons.js';
+import { weatherIcon, uiIcon } from '../icons.js';
 import { renderUvGauge } from '../components/uv-gauge.js';
 import { renderWarnings, renderAiTexts, renderSecondary } from '../components/blocks.js';
 
@@ -17,17 +17,18 @@ export function renderHome(data) {
   return `
     ${renderWarnings(data.warnings)}
     <section class="grid-2 home-main">
-      <a class="card now-card" href="#/weather" aria-label="מזג אוויר עכשיו - לפרטים נוספים">
+      <a class="card now-card weather-now" href="#/weather" aria-label="מזג אוויר עכשיו - לפרטים נוספים">
         <h2>מזג אוויר עכשיו</h2>
         <div class="now-body">
-          ${weatherIcon(current.icon, { isDay: current.is_day, size: 96, label: current.condition })}
           <div>
             <div class="big-number">${num(current.temperature_c, '°')}</div>
             <div class="now-condition">${esc(current.condition)}</div>
           </div>
+          ${weatherIcon(current.icon, { isDay: current.is_day, size: 96, label: current.condition })}
         </div>
+        ${cta('תחזית מלאה')}
       </a>
-      <a class="card now-card uv-now-card" href="#/uv" style="--level-color:${color}" aria-label="קרינת UV עכשיו - לפרטים נוספים">
+      <a class="card ink now-card uv-now-card" href="#/uv" style="--level-color:${color}" aria-label="קרינת UV עכשיו - לפרטים נוספים">
         <h2>קרינת UV עכשיו</h2>
         <div class="now-body">
           ${renderUvGauge({ value: uv.index, levelKey: uv.level_key, label: uv.level_label }, 'small')}
@@ -37,8 +38,14 @@ export function renderHome(data) {
             ${night}
           </div>
         </div>
+        ${cta('כל פרטי הקרינה')}
       </a>
     </section>
     ${renderSecondary(current)}
     ${renderAiTexts(data.ai)}`;
+}
+
+// "גלולה" שחורה עם עיגול חץ בתחתית כרטיס (כל הכרטיס הוא קישור)
+function cta(text) {
+  return `<span class="card-cta" aria-hidden="true">${text}<span class="cta-arrow">${uiIcon('chevron', 16)}</span></span>`;
 }

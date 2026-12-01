@@ -30,7 +30,7 @@ export function renderUv(data) {
     : '<p class="muted">היום אין שעות שבהן ה-UV מגיע ל-6 ומעלה.</p>';
 
   return `
-    <section class="card uv-hero" style="--level-color:${color}">
+    <section class="card ink uv-hero" style="--level-color:${color}">
       ${renderUvGauge({ value: uv.index, levelKey: uv.level_key, label: uv.level_label }, 'big')}
       <p class="uv-risk-line">רמת הסיכון כרגע: ${levelSpan(uv.level_label, color, uv.level_key === 'extreme' ? 'uv-pulse' : '')}</p>
       ${isNight ? '<p class="muted">עכשיו לילה, ולכן אין קרינת שמש משמעותית. הנתונים למטה הם לשעות היום.</p>' : ''}
@@ -45,13 +45,13 @@ export function renderUv(data) {
       </div>
     </div>
 
-    <section class="card"><h2>מדד UV לפי שעה - היום</h2>${renderUvChart(data.timeline)}</section>
+    <section class="card ink"><h2>מדד UV לפי שעה - היום</h2>${renderUvChart(data.timeline)}</section>
 
     <section class="card">
       <h2>סולם מדד ה-UV (ארגון הבריאות העולמי)</h2>
       <ul class="uv-scale">
         ${SCALE.map(([key, range]) => `
-          <li class="${key === uv.level_key ? 'is-current' : ''}">
+          <li class="${key === uv.level_key ? 'is-current' : ''}" style="--lc:${uvColor(key)}">
             <span class="swatch" style="background:${uvColor(key)}"></span>
             <span class="scale-range">${range}</span>
             <span class="level-text" style="--lc:${uvColor(key)}">${UV_LABELS[key]}</span>

@@ -57,15 +57,15 @@ export function startParticles(canvas, kind) {
   function draw() {
     ctx.clearRect(0, 0, width, height);
     if (kind === 'snow') {
-      ctx.fillStyle = `rgba(255,255,255,${cfg.alpha})`;
+      ctx.fillStyle = document.body.dataset.day === 'false' ? `rgba(255,255,255,${cfg.alpha})` : `rgba(140,165,210,${cfg.alpha})`;
       for (const p of items) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
       }
     } else {
-      // טיפות בהירות על רקע צבעוני
-      const rgb = '225,238,255';
+      // טיפות כחלחלות ביום (רקע בהיר), בהירות בלילה
+      const rgb = document.body.dataset.day === 'false' ? '200,220,255' : '70,100,150';
       ctx.strokeStyle = `rgba(${rgb},${cfg.alpha})`;
       ctx.lineWidth = cfg.width;
       ctx.lineCap = 'round';

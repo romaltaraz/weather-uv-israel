@@ -2,7 +2,7 @@
 
 // אייקוני מזג אוויר צבעוניים ועדינים (בסגנון אייפון): שמש צהובה, ענן לבן, טיפות תכלת
 const SUN = '<circle cx="12" cy="12" r="4.4" fill="#ffd23f" stroke="none"/><path stroke="#ffd23f" stroke-width="1.6" d="M12 2.8v1.9M12 19.3v1.9M2.8 12h1.9M19.3 12h1.9M5.5 5.5l1.3 1.3M17.2 17.2l1.3 1.3M5.5 18.5l1.3-1.3M17.2 6.8l1.3-1.3"/>';
-const MOON = '<path d="M16 4.5a7.5 7.5 0 1 0 4 12.4A6.2 6.2 0 0 1 16 4.5z" fill="#f6f1d3" stroke="none"/>';
+const MOON = '<path d="M16 4.5a7.5 7.5 0 1 0 4 12.4A6.2 6.2 0 0 1 16 4.5z" fill="var(--moon)" stroke="none"/>';
 const CLOUD = '<path d="M7 18.5h10.2a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.7 1.4A3.3 3.3 0 0 0 7 18.5z" fill="#fff" fill-opacity=".95" stroke="none"/>';
 const CLOUD_UP = `<g transform="translate(0 -2.5)">${CLOUD}</g>`;
 const DROPS = (xs) => xs.map((x) => `<path stroke="#7cc8ff" stroke-width="1.6" d="M${x} 19.5l-.9 2.4"/>`).join('');
@@ -13,11 +13,11 @@ const WEATHER = {
   clear: SUN,
   partly_cloudy: `${SMALL(SUN)}${CLOUD}`,
   cloudy: CLOUD,
-  fog: `${CLOUD_UP}<path stroke="#fff" stroke-opacity=".8" d="M5 19.5h14M7 22h10"/>`,
+  fog: `${CLOUD_UP}<path stroke="var(--icon-line)" stroke-opacity=".8" d="M5 19.5h14M7 22h10"/>`,
   drizzle: `${CLOUD_UP}${DROPS([10, 14])}`,
   rain: `${CLOUD_UP}${DROPS([8.5, 12, 15.5])}`,
   heavy_rain: `${CLOUD_UP}${DROPS([7.5, 10.5, 13.5, 16.5])}`,
-  snow: `${CLOUD_UP}<path d="M8.5 20.5h.01M12 22h.01M15.5 20.5h.01" stroke="#fff" stroke-width="2.4"/>`,
+  snow: `${CLOUD_UP}<path d="M8.5 20.5h.01M12 22h.01M15.5 20.5h.01" stroke="var(--icon-line)" stroke-width="2.4"/>`,
   thunderstorm: `${CLOUD_UP}<path fill="#ffd23f" stroke="none" d="M13 15.5l-3.2 4.3h2.6l-1.4 3.4 3.8-4.6h-2.6l1.6-3.1z"/>`,
   unknown: '<circle cx="12" cy="12" r="8" stroke-opacity=".6" stroke-dasharray="3 3"/>'
 };
@@ -28,7 +28,7 @@ export function weatherIcon(key, { isDay = true, size = 48, label = '' } = {}) {
   if (isDay === false && key === 'clear') body = MOON;
   if (isDay === false && key === 'partly_cloudy') body = `${SMALL(MOON)}${CLOUD}`;
   const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
-  return `<svg class="wx-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" ${a11y}>${body}</svg>`;
+  return `<svg class="wx-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--icon-line)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" ${a11y}>${body}</svg>`;
 }
 
 // אייקוני ממשק (קו בלבד, בצבע הטקסט)

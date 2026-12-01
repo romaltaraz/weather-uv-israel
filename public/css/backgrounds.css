@@ -1,23 +1,25 @@
-/* רקע מונפש: כתמי צבע רכים ("אורורה") שזזים לאט, כוכבים בלילה, גשם/שלג וברקים */
+/* רקע מונפש: כדורי צבע רכים שמרחפים לאט (צבע לפי מזג האוויר), כוכבים בלילה, גשם/שלג וברקים */
 
 .sky { overflow: hidden; }
-.sky > * { position: absolute; pointer-events: none; }
-
-/* ===== כתמי צבע. radial-gradient במקום filter:blur - חסכוני יותר למעבד ===== */
-.bg-blob { width: 75vmax; height: 75vmax; border-radius: 50%; opacity: 0.38; animation: blob 38s ease-in-out infinite alternate; }
-.bg-blob.b1 { top: -30vmax; left: -22vmax; background: radial-gradient(circle, var(--b1) 0%, transparent 65%); }
-.bg-blob.b2 { bottom: -38vmax; right: -25vmax; background: radial-gradient(circle, var(--b2) 0%, transparent 65%); opacity: 0.4; animation-duration: 46s; animation-direction: alternate-reverse; }
-.bg-blob.b3 { top: 20vh; right: -30vmax; background: radial-gradient(circle, var(--b3) 0%, transparent 62%); opacity: 0.25; animation-duration: 54s; }
-@keyframes blob {
+.sky > * { position: absolute; pointer-even/* ===== כדורי צבע: ליבה בהירה, קצוות מטושטשים (radial-gradient - חסכוני למעבד) ===== */
+.bg-orb { border-radius: 50%; background: radial-gradient(circle at 38% 32%, var(--orb-a) 0%, var(--orb-b) 42%, color-mix(in srgb, var(--orb-b) 0%, transparent) 70%); animation: float 22s ease-in-out infinite alternate; }
+.bg-orb.o1 { width: 46vmax; height: 46vmax; top: -14vmax; left: -12vmax; opacity: 0.85; }
+.bg-orb.o2 { width: 26vmax; height: 26vmax; bottom: -8vmax; right: -6vmax; opacity: 0.6; animation-duration: 28s; animation-direction: alternate-reverse; }
+.bg-orb.o3 { width: 9vmax; height: 9vmax; top: 58vh; left: 8vw; opacity: 0.5; animation-duration: 18s; }
+@keyframes float {
   0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(8vw, 6vh) scale(1.12); }
-  100% { transform: translate(-6vw, 10vh) scale(0.95); }
+  100% { transform: translate(3vw, 4vh) scale(1.06); }
 }
-/* UV גבוה ביום: כתם השמש בולט יותר */
-[data-day="true"][data-uv="very_high"] .bg-blob.b1, [data-day="true"][data-uv="extreme"] .bg-blob.b1 { opacity: 0.6; }
+/* בלילה: הכדור הופך לזוהר כחול, כמו בגרף בתמונת ההשראה */
+[data-day="false"] .bg-orb { opacity: 0.55; }
+[data-day="false"] .bg-orb.o1 { opacity: 0.45; }
+/* UV גבוה מאוד ביום: הכדור החם בולט יותר */
+[data-day="true"][data-uv="very_high"] .bg-orb.o1, [data-day="true"][data-uv="extreme"] .bg-orb.o1 { opacity: 1; }
+
+ity: 0.6; }
 
 /* ===== ערפל: שכבה לבנה רכה ===== */
-.bg-haze { inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0.14)); }
+.bg-haze { inset: 0; background: linear-gradient(180deg, transparent 10%, rgba(255, 255, 255, 0.45) 60%, rgba(255, 255, 255, 0.6)); }
 
 /* ===== לילה: כוכבים מנצנצים בעדינות ===== */
 .bg-stars { inset: 0; }
@@ -25,7 +27,7 @@
 @keyframes twinkle { 50% { opacity: 0.2; } }
 
 /* ===== ברקים: הבזק קצר מדי פעם (לא מהבהב) ===== */
-.bg-lightning { inset: 0; background: rgba(220, 225, 255, 0.28); opacity: 0; animation: flash 11s infinite; }
+.bg-lightning { inset: 0; background: rgba(255, 255, 255, 0.5); opacity: 0; animation: flash 11s infinite; }
 @keyframes flash { 0%, 90%, 92.5%, 100% { opacity: 0; } 91% { opacity: 1; } 91.6% { opacity: 0.2; } 92% { opacity: 0.8; } }
 
 /* ===== גשם ושלג (canvas) ===== */

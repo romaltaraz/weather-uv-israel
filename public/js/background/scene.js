@@ -34,7 +34,7 @@ export function updateBackground(data) {
   currentKey = key;
 
   sky.innerHTML = `
-    <div class="bg-blob b1"></div><div class="bg-blob b2"></div><div class="bg-blob b3"></div>
+    <div class="bg-orb o1"></div><div class="bg-orb o2"></div><div class="bg-orb o3"></div>
     ${!isDay && !HEAVY.includes(scene) ? `<div class="bg-stars">${starsHtml()}</div>` : ''}
     ${scene === 'fog' ? '<div class="bg-haze"></div>' : ''}
     ${scene === 'thunderstorm' ? '<div class="bg-lightning"></div>' : ''}
