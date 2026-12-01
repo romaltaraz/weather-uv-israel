@@ -60,3 +60,10 @@ export function animatePage(main) {
   });
   window.ScrollTrigger.refresh();
 }
+
+// גלילה חלקה לאלמנט (במרכז המסך). עם Lenis אם הוא פעיל, אחרת גלילה רגילה של הדפדפן
+export function scrollToElement(el) {
+  const offset = -(window.innerHeight - el.offsetHeight) / 2;
+  if (lenis) lenis.scrollTo(el, { offset: Math.min(offset, 0), duration: 1.2 });
+  else el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+}

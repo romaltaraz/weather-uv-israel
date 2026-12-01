@@ -11,13 +11,13 @@ import { esc } from './format.js';
 import { renderHome } from './pages/home.js';
 import { renderWeather } from './pages/weather.js';
 import { renderUv, afterRenderUv } from './pages/uv.js';
-import { renderAbout } from './pages/about.js';
+import { renderAbout, afterRenderAbout } from './pages/about.js';
 
 const PAGES = {
   '/': { render: renderHome, title: 'ראשי' },
   '/weather': { render: renderWeather, title: 'מזג אוויר' },
   '/uv': { render: renderUv, after: afterRenderUv, title: 'קרינת UV' },
-  '/about': { render: renderAbout, title: 'אודות', noData: true }
+  '/about': { render: renderAbout, after: afterRenderAbout, title: 'אודות', noData: true }
 };
 
 // המצב של האתר
@@ -99,7 +99,7 @@ function render() {
   else if (!state.data) main.innerHTML = loadingView();
   else main.innerHTML = page.render(state.data);
 
-  if (page.after && state.data) page.after(state.data);
+  if (page.after && (state.data || page.noData)) page.after(state.data);
   if (animateNext && (page.noData || (state.data && state.status === 'ready'))) {
     animateNext = false;
     animatePage(main);

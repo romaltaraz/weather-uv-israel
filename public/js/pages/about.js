@@ -1,10 +1,12 @@
 // עמוד אודות: מטרה, מקורות, איך נקבעות הרמות, פרטיות, איפה יש AI ואיפה קוד קבוע, קרדיטים
 
+import { renderGlobeStory, initGlobeStory } from '../components/globe-story.js';
+
 const TEAM = ['רום אלטרץ', 'קורל ועקנין', 'נועה שיפרין', 'אבישג סבן'];
 
 export function renderAbout() {
-  return `
-    <section class="card about">
+  return `${renderGlobeStory()}
+    <section class="card about" id="about-details" tabindex="-1">
       <h2>על האתר</h2>
       <p>האתר מציג את מזג האוויר ואת רמת קרינת ה-UV במיקום שלכם, עם המלצות הגנה ברורות בעברית.
       הוא נבנה כפרויקט בקורס מערכות מידע (הנדסת תעשייה וניהול, אוניברסיטת בן-גוריון),
@@ -74,4 +76,9 @@ export function renderAbout() {
       <h2>הצוות</h2>
       <ul class="team">${TEAM.map((name) => `<li>${name}</li>`).join('')}</ul>
     </section>`;
+}
+
+// אחרי הציור: מפעילים את הסיור עם הגלובוס
+export function afterRenderAbout() {
+  initGlobeStory(document.getElementById('app'));
 }
