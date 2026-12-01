@@ -1,0 +1,6 @@
+# מפתחות סודיים - לעולם לא עולים ל-git
+.env
+.env.local
+node_modules/
+.vercel/
+.DS_Store

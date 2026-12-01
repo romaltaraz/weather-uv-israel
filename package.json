@@ -1,0 +1,14 @@
+{
+  "name": "weather-uv-israel",
+  "version": "1.0.0",
+  "description": "אתר מזג אוויר וקרינת UV בעברית - פרויקט בקורס מערכות מידע, אוניברסיטת בן-גוריון",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node dev-server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
