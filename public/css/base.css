@@ -48,7 +48,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 button { font-family: inherit; }
 img, svg { display: block; }
 
-/* ===== שמיים לפי סצנה (בשלב 4 יתווספו אנימציות) ===== */
+/* ===== שמיים לפי סצנה (האנימציות עצמן ב-backgrounds.css) ===== */
 .sky {
   position: fixed;
   inset: 0;

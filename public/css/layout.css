@@ -75,6 +75,8 @@
 /* ===== נייד: ניווט כסרגל לשוניות בתחתית ===== */
 @media (max-width: 760px) {
   .shell { padding: 10px 12px 96px; }
+  /* טשטוש קל יותר בנייד - חוסך עבודה למעבד כשהרקע זז */
+  .card { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .main-nav {
     position: fixed;

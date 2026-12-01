@@ -4,6 +4,7 @@ import { initialCity, saveCity, requestGps } from './location.js';
 import { renderCityHeader, setupCityPicker } from './components/city-header.js';
 import { renderNav } from './components/nav.js';
 import { initSunscreenTimer } from './components/sunscreen-timer.js';
+import { updateBackground } from './background/scene.js';
 import { esc } from './format.js';
 import { renderHome } from './pages/home.js';
 import { renderWeather } from './pages/weather.js';
@@ -82,6 +83,7 @@ function render() {
     document.body.dataset.scene = state.data.current.scene;
     document.body.dataset.day = String(state.data.current.is_day !== false);
     document.body.dataset.uv = state.data.current.is_day === false ? 'none' : (state.data.uv.level_key || 'none');
+    updateBackground(state.data);
   }
 
   if (page.noData) main.innerHTML = page.render(state.data);

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" role="img" aria-label="אופק כללי: גבעות וים">
+<!-- ציור מקורי ופשוט (אופק כללי: גבעות וים). הצבעים מגיעים ממשתני CSS כדי שישתנו ביום/לילה/גשם -->
+<path class="lm-far" d="M0 150 Q150 95 300 135 T620 125 T900 120 T1200 140 V220 H0z"/>
+<path class="lm-a" d="M0 175 Q200 130 420 165 T820 160 T1200 170 V220 H0z"/>
+<rect class="lm-sea" x="0" y="196" width="1200" height="24"/>
+<path class="lm-wave" d="M0 200 q15 -4 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+</svg>
