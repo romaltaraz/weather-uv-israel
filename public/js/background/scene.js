@@ -1,5 +1,5 @@
 // רקע מונפש מאחורי התוכן. נבחר באופן קבוע (דטרמיניסטי) לפי current.scene, is_day ורמת ה-UV.
-// CSS + SVG לשמש, עננים, ירח, כוכבים וערפל. canvas רק לטיפות גשם ופתיתי שלג (particles.js).
+// CSS לשמש, ירח, כוכבים וערפל, SVG לעננים. canvas רק לטיפות גשם ופתיתי שלג (particles.js).
 import { startParticles, stopParticles } from './particles.js';
 import { showLandmark } from './landmarks.js';
 
@@ -42,21 +42,16 @@ function cloudsHtml(scene) {
 
 function starsHtml() {
   let html = '';
-  for (let i = 0; i < 70; i++) {
-    const size = 1 + seeded(i + 40) * 2;
+  for (let i = 0; i < 40; i++) {
+    const size = 1 + seeded(i + 40) * 1.4;
     html += `<span class="bg-star" style="left:${seeded(i + 50) * 100}%;top:${seeded(i + 60) * 55}%;width:${size}px;height:${size}px;animation-delay:${seeded(i + 70) * 4}s"></span>`;
   }
   return html;
 }
 
-const SUN_SVG = `<svg viewBox="0 0 200 200" aria-hidden="true">
-  <g class="bg-sun-rays">${Array.from({ length: 12 }, (_, i) =>
-    `<rect x="96" y="6" width="8" height="34" rx="4" transform="rotate(${i * 30} 100 100)"/>`).join('')}</g>
-  <circle cx="100" cy="100" r="44" class="bg-sun-core"/></svg>`;
-
-const MOON_SVG = `<svg viewBox="0 0 100 100" aria-hidden="true">
-  <circle cx="50" cy="50" r="34" fill="#f6efc9"/><circle cx="38" cy="42" r="6" fill="#e6dcae"/>
-  <circle cx="60" cy="62" r="4" fill="#e6dcae"/><circle cx="62" cy="36" r="3" fill="#e6dcae"/></svg>`;
+// שמש וירח מינימליים: עיגול רך עם הילה, בלי קרניים ובלי מכתשים
+const SUN_SVG = '<div class="bg-sun-disc"></div>';
+const MOON_SVG = '<div class="bg-moon-disc"></div>';
 
 let currentKey = null;
 

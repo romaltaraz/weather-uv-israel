@@ -25,7 +25,7 @@ export function renderUvGauge({ value, levelKey, label }, size = 'big') {
   const hasValue = typeof value === 'number';
   const color = uvColor(levelKey);
   const segments = SEGMENTS.map(([from, to, key]) =>
-    `<path d="${arc(from + 0.08, to - 0.08, 80)}" stroke="${uvColor(key)}" stroke-width="18" fill="none" stroke-linecap="butt"/>`
+    `<path d="${arc(from + 0.08, to - 0.08, 80)}" stroke="${uvColor(key)}" stroke-width="12" fill="none" stroke-linecap="butt"/>`
   ).join('');
   const ticks = size === 'big'
     ? TICKS.map(([v, text]) => {
@@ -36,8 +36,8 @@ export function renderUvGauge({ value, levelKey, label }, size = 'big') {
   let needle = '';
   if (hasValue) {
     const [nx, ny] = point(value, 66);
-    needle = `<line x1="100" y1="100" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round" class="gauge-needle"/>
-      <circle cx="100" cy="100" r="7" fill="#1d2b3a"/>`;
+    needle = `<line x1="100" y1="100" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#1d2b3a" stroke-width="2.5" stroke-linecap="round" class="gauge-needle"/>
+      <circle cx="100" cy="100" r="5" fill="#1d2b3a"/>`;
   }
   const pulse = levelKey === 'extreme' ? 'uv-pulse' : '';
   const valueText = hasValue ? value.toFixed(1) : 'אין נתון';

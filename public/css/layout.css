@@ -14,50 +14,52 @@
   cursor: pointer;
   color: var(--text);
   font-family: inherit;
-  font-size: clamp(2.6rem, 8vw, 4.4rem);
-  font-weight: 800;
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.1;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 4px 12px;
-  border-radius: 18px;
-  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
 }
-.city-name-btn:hover { background: rgba(255, 255, 255, 0.35); }
-.city-name-btn .chevron { width: 0.45em; height: 0.45em; opacity: 0.6; }
-.city-meta { margin-top: 4px; font-size: 1rem; color: var(--text-soft); }
-[data-day="false"] .city-name-btn { color: #f3f6fb; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); }
-[data-day="false"] .city-meta { color: #d5deea; }
+.city-name-btn:hover { background: rgba(255, 255, 255, 0.5); }
+.city-name-btn .chevron { width: 0.4em; height: 0.4em; opacity: 0.45; }
+.city-meta { margin-top: 2px; font-size: 0.95rem; color: var(--text-soft); }
+[data-day="false"] .city-name-btn { color: #f1f5f9; }
+[data-day="false"] .city-name-btn:hover { background: rgba(255, 255, 255, 0.08); }
+[data-day="false"] .city-meta { color: #a8b5c6; }
 
 /* ===== ניווט ===== */
 .main-nav {
   display: flex;
   justify-content: center;
-  gap: 6px;
-  margin: 14px auto 22px;
-  padding: 6px;
+  gap: 2px;
+  margin: 12px auto 24px;
+  padding: 4px;
   width: fit-content;
   background: var(--glass);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
-  border-radius: 999px;
+  border-radius: 12px;
   box-shadow: var(--shadow);
 }
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  color: var(--text);
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 9px;
+  color: var(--text-soft);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 500;
+  font-size: 0.95rem;
 }
-.nav-link svg { width: 20px; height: 20px; }
-.nav-link:hover { background: rgba(47, 128, 201, 0.1); }
-.nav-link[aria-current="page"] { background: var(--accent); color: #fff; }
+.nav-link svg { width: 18px; height: 18px; }
+.nav-link:hover { color: var(--text); background: rgba(15, 30, 46, 0.04); }
+.nav-link[aria-current="page"] { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(15, 30, 46, 0.12); }
 
 /* ===== רשתות ===== */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
@@ -67,10 +69,10 @@
 .site-footer {
   text-align: center;
   margin-top: 30px;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--text-soft);
 }
-[data-day="false"] .site-footer, [data-day="false"] .site-footer a { color: #d5deea; }
+[data-day="false"] .site-footer, [data-day="false"] .site-footer a { color: #a8b5c6; }
 
 /* ===== נייד: ניווט כסרגל לשוניות בתחתית ===== */
 @media (max-width: 760px) {
@@ -85,12 +87,14 @@
     right: 0;
     width: auto;
     margin: 0;
-    border-radius: 22px 22px 0 0;
+    border-radius: 0;
+    border-width: 1px 0 0;
     justify-content: space-around;
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     z-index: 20;
     background: var(--glass-strong);
   }
-  .nav-link { flex-direction: column; gap: 2px; padding: 6px 10px; font-size: 0.8rem; border-radius: 14px; }
-  .nav-link svg { width: 22px; height: 22px; }
+  .nav-link { flex-direction: column; gap: 2px; padding: 6px 10px; font-size: 0.75rem; border-radius: 8px; }
+  .nav-link[aria-current="page"] { background: transparent; box-shadow: none; color: var(--accent); }
+  .nav-link svg { width: 21px; height: 21px; }
 }

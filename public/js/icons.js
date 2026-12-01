@@ -1,35 +1,34 @@
 // סט אייקונים אחיד (SVG בתוך הקוד, בלי קבצים חיצוניים)
 
-const SUN = '<circle cx="12" cy="12" r="4.6" fill="#ffc83d"/><g stroke="#f5a623" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>';
-const MOON = '<path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z" fill="#f4e7a1" stroke="#d8c46a" stroke-width="1"/>';
-const CLOUD = (fill = '#ffffff', stroke = '#9fb4c8') =>
-  `<path d="M7 18.5h10.2a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.7 1.4A3.3 3.3 0 0 0 7 18.5z" fill="${fill}" stroke="${stroke}" stroke-width="1.3" stroke-linejoin="round"/>`;
-const DROPS = (n) => {
-  const xs = n === 3 ? [8, 12, 16] : [9.5, 14.5];
-  return xs.map((x) => `<path d="M${x} 20.2l-1 2.3" stroke="#3b8fe0" stroke-width="1.8" stroke-linecap="round"/>`).join('');
-};
+// אייקוני מזג אוויר בקו דק אחיד. צבע אחד לקו, ונגיעת צבע עדינה רק לשמש ולטיפות
+const SUN = '<circle cx="12" cy="12" r="4" stroke="#d08a1a"/><path stroke="#d08a1a" d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.6 5.6l1.3 1.3M17.1 17.1l1.3 1.3M5.6 18.4l1.3-1.3M17.1 6.9l1.3-1.3"/>';
+const MOON = '<path d="M16 4.5a7.5 7.5 0 1 0 4 12.4A6.2 6.2 0 0 1 16 4.5z" stroke="#6b7c99"/>';
+const CLOUD = '<path d="M7 18.5h10.2a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.7 1.4A3.3 3.3 0 0 0 7 18.5z" fill="var(--icon-fill, #fff)"/>';
+const CLOUD_UP = `<g transform="translate(0 -2.5)">${CLOUD}</g>`;
+const DROPS = (xs) => xs.map((x) => `<path stroke="#3a7bbf" d="M${x} 19.5l-.9 2.4"/>`).join('');
+const SMALL = (body) => `<g transform="translate(-3.2 -3.2) scale(.75)">${body}</g>`;
 
-// אייקוני מזג אוויר. מפתח = icon מה-API
+// מפתח = icon מה-API
 const WEATHER = {
   clear: SUN,
-  partly_cloudy: `<g transform="translate(-3 -3) scale(.8)">${SUN}</g>${CLOUD()}`,
-  cloudy: CLOUD('#eef3f8', '#8ea3b8'),
-  fog: `${CLOUD('#eef3f8', '#9aa9b8')}<path d="M4 21h16M6 23h12" stroke="#9aa9b8" stroke-width="1.5" stroke-linecap="round"/>`,
-  drizzle: `<g transform="translate(0 -2)">${CLOUD('#e6eef6', '#8297ad')}</g>${DROPS(2)}`,
-  rain: `<g transform="translate(0 -2)">${CLOUD('#dbe5ef', '#71879e')}</g>${DROPS(3)}`,
-  heavy_rain: `<g transform="translate(0 -2)">${CLOUD('#c6d3e0', '#5d7187')}</g>${DROPS(3)}<path d="M10 19.5l-1.4 3.2M14 19.5l-1.4 3.2" stroke="#2f73c0" stroke-width="1.8" stroke-linecap="round"/>`,
-  snow: `<g transform="translate(0 -2)">${CLOUD('#f2f6fa', '#9fb4c8')}</g><g fill="#8fb4d9"><circle cx="8" cy="21" r="1.2"/><circle cx="12" cy="22" r="1.2"/><circle cx="16" cy="21" r="1.2"/></g>`,
-  thunderstorm: `<g transform="translate(0 -2)">${CLOUD('#c2cddb', '#56697e')}</g><path d="M12.5 16.5l-2.5 4h2.4l-1.4 3.2 4-4.8h-2.5l1.4-2.4z" fill="#ffcf3d" stroke="#e0a800" stroke-width=".6"/>`,
-  unknown: '<circle cx="12" cy="12" r="8" fill="none" stroke="#9fb4c8" stroke-width="1.5" stroke-dasharray="3 3"/>'
+  partly_cloudy: `${SMALL(SUN)}${CLOUD}`,
+  cloudy: CLOUD,
+  fog: `${CLOUD_UP}<path d="M5 19.5h14M7 22h10"/>`,
+  drizzle: `${CLOUD_UP}${DROPS([10, 14])}`,
+  rain: `${CLOUD_UP}${DROPS([8.5, 12, 15.5])}`,
+  heavy_rain: `${CLOUD_UP}${DROPS([7.5, 10.5, 13.5, 16.5])}`,
+  snow: `${CLOUD_UP}<path d="M8.5 20.5h.01M12 22h.01M15.5 20.5h.01" stroke-width="2.4"/>`,
+  thunderstorm: `${CLOUD_UP}<path stroke="#d08a1a" d="M12.5 16.5l-2 3.2h3l-2 3"/>`,
+  unknown: '<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>'
 };
 
 // אייקון מזג אוויר. בלילה, שמיים בהירים מקבלים ירח
 export function weatherIcon(key, { isDay = true, size = 48, label = '' } = {}) {
   let body = WEATHER[key] || WEATHER.unknown;
   if (isDay === false && key === 'clear') body = MOON;
-  if (isDay === false && key === 'partly_cloudy') body = `<g transform="translate(-3 -3) scale(.8)">${MOON}</g>${CLOUD()}`;
+  if (isDay === false && key === 'partly_cloudy') body = `${SMALL(MOON)}${CLOUD}`;
   const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
-  return `<svg class="wx-icon" width="${size}" height="${size}" viewBox="0 0 24 24" ${a11y}>${body}</svg>`;
+  return `<svg class="wx-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#56677a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" ${a11y}>${body}</svg>`;
 }
 
 // אייקוני ממשק (קו בלבד, בצבע הטקסט)
@@ -57,7 +56,7 @@ const UI = {
 };
 
 export function uiIcon(name, size = 22) {
-  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI[name] || UI.shield}</svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI[name] || UI.shield}</svg>`;
 }
 
 // בוחר אייקון לכלל הגנה לפי מילות מפתח בטקסט (תצוגה בלבד)

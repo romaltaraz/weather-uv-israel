@@ -2,10 +2,10 @@
 // נעצר כשהלשונית מוסתרת, ולא רץ בכלל כשהמשתמש ביקש "פחות תנועה" (אז מצויר פריים סטטי אחד).
 
 const SETTINGS = {
-  drizzle: { count: 70, speed: [6, 9], length: [6, 10], width: 1, alpha: 0.45 },
-  rain: { count: 150, speed: [10, 15], length: [12, 18], width: 1.3, alpha: 0.55 },
-  heavy: { count: 280, speed: [16, 22], length: [18, 26], width: 1.6, alpha: 0.65 },
-  snow: { count: 110, speed: [0.6, 1.6], size: [1.5, 4], alpha: 0.9 }
+  drizzle: { count: 60, speed: [6, 9], length: [6, 10], width: 0.8, alpha: 0.3 },
+  rain: { count: 120, speed: [10, 15], length: [12, 18], width: 1, alpha: 0.35 },
+  heavy: { count: 220, speed: [16, 22], length: [18, 26], width: 1.1, alpha: 0.42 },
+  snow: { count: 90, speed: [0.6, 1.6], size: [1.2, 3], alpha: 0.8 }
 };
 
 let frameId = null;
@@ -64,7 +64,9 @@ export function startParticles(canvas, kind) {
         ctx.fill();
       }
     } else {
-      ctx.strokeStyle = `rgba(210,228,245,${cfg.alpha})`;
+      // ביום הרקע בהיר - טיפות בגוון כחול-אפור; בלילה - בהירות
+      const rgb = document.body.dataset.day === 'false' ? '200,214,232' : '80,100,125';
+      ctx.strokeStyle = `rgba(${rgb},${cfg.alpha})`;
       ctx.lineWidth = cfg.width;
       ctx.lineCap = 'round';
       ctx.beginPath();
