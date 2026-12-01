@@ -8,7 +8,7 @@ export function renderForecast(daily) {
   }
   const cards = daily.map((d, i) => {
     const uv = typeof d.uv_max === 'number'
-      ? `<span class="fc-uv" style="color:${uvColor(d.uv_level_key)}">UV ${d.uv_max.toFixed(1)} · ${UV_LABELS[d.uv_level_key]}</span>`
+      ? `<span class="fc-uv" style="--lc:${uvColor(d.uv_level_key)}">UV ${d.uv_max.toFixed(1)} · ${UV_LABELS[d.uv_level_key]}</span>`
       : `<span class="fc-uv missing">UV ${MISSING}</span>`;
     return `<li class="fc-day">
       <span class="fc-name">${i === 0 ? 'היום' : esc((d.weekday || '').replace('יום ', ''))}</span>

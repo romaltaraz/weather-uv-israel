@@ -3,7 +3,7 @@
 
 const SETTINGS = {
   drizzle: { count: 60, speed: [6, 9], length: [6, 10], width: 0.8, alpha: 0.3 },
-  rain: { count: 120, speed: [10, 15], length: [12, 18], width: 1, alpha: 0.35 },
+  rain: { count: 120, speed: [10, 15], length: [12, 18], width: 1, alpha: 0.45 },
   heavy: { count: 220, speed: [16, 22], length: [18, 26], width: 1.1, alpha: 0.42 },
   snow: { count: 90, speed: [0.6, 1.6], size: [1.2, 3], alpha: 0.8 }
 };
@@ -64,8 +64,8 @@ export function startParticles(canvas, kind) {
         ctx.fill();
       }
     } else {
-      // ביום הרקע בהיר - טיפות בגוון כחול-אפור; בלילה - בהירות
-      const rgb = document.body.dataset.day === 'false' ? '200,214,232' : '80,100,125';
+      // טיפות בהירות על רקע צבעוני
+      const rgb = '225,238,255';
       ctx.strokeStyle = `rgba(${rgb},${cfg.alpha})`;
       ctx.lineWidth = cfg.width;
       ctx.lineCap = 'round';

@@ -21,7 +21,7 @@ export function renderUv(data) {
     : '<p class="missing">אין נתון</p>';
 
   const peak = typeof uv.max_today === 'number'
-    ? `<p class="peak-value"><strong style="color:${uvColor(levelKeyOf(uv.max_today))}">${uv.max_today.toFixed(1)}</strong>
+    ? `<p class="peak-value"><strong>${uv.max_today.toFixed(1)}</strong>
          <span class="muted">צפוי בשעה</span> <strong>${esc(uv.max_hour)}</strong></p>`
     : `<p class="missing">${esc(uv.hourly_note || 'אין נתוני תחזית לפי שעות')}</p>`;
 
@@ -54,23 +54,13 @@ export function renderUv(data) {
           <li class="${key === uv.level_key ? 'is-current' : ''}">
             <span class="swatch" style="background:${uvColor(key)}"></span>
             <span class="scale-range">${range}</span>
-            <span class="level-text" style="color:${uvColor(key)}">${UV_LABELS[key]}</span>
+            <span class="level-text" style="--lc:${uvColor(key)}">${UV_LABELS[key]}</span>
             ${key === uv.level_key ? '<span class="now-tag">עכשיו</span>' : ''}
           </li>`).join('')}
       </ul>
     </section>
 
     ${renderSunscreenTimer()}`;
-}
-
-// רמה לפי ערך מעוגל - רק לצביעת מספר השיא (הסיווג עצמו נעשה בשרת)
-function levelKeyOf(value) {
-  const r = Math.round(value);
-  if (r <= 2) return 'low';
-  if (r <= 5) return 'moderate';
-  if (r <= 7) return 'high';
-  if (r <= 10) return 'very_high';
-  return 'extreme';
 }
 
 export function afterRenderUv() {

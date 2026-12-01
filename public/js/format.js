@@ -34,7 +34,7 @@ export const UV_LABELS = {
 
 // טקסט רמה בצבע הרמה (צבע + מילים, אף פעם לא רק צבע)
 export function levelSpan(label, color, extraClass = '') {
-  return `<span class="level-text ${extraClass}" style="color:${color}">${esc(label)}</span>`;
+  return `<span class="level-text ${extraClass}" style="--lc:${color}">${esc(label)}</span>`;
 }
 
 // טווח שעות "10:00–14:00". עטוף ב-dir="ltr" כדי שהכיוון מימין לשמאל לא יהפוך את הסדר

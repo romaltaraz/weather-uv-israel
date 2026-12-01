@@ -1,100 +1,35 @@
-/* רקע מונפש: שמש, עננים, ירח וכוכבים, ערפל, ברקים, שכבת UV, וציורי ערים באופק */
+/* רקע מונפש: כתמי צבע רכים ("אורורה") שזזים לאט, כוכבים בלילה, גשם/שלג וברקים */
 
 .sky { overflow: hidden; }
 .sky > * { position: absolute; pointer-events: none; }
 
-/* ===== שמש: עיגול רך עם הילה, בלי קרניים ===== */
-.bg-sun { top: -120px; left: -60px; width: 420px; height: 420px; }
-.bg-sun-disc { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 232, 170, 0.9) 0 14%, rgba(255, 226, 160, 0.35) 15%, rgba(255, 226, 160, 0) 62%); }
-.bg-sun-dim { opacity: 0.45; }
-[data-scene="partly_cloudy"] .bg-sun { opacity: 0.85; }
+/* ===== כתמי צבע. radial-gradient במקום filter:blur - חסכוני יותר למעבד ===== */
+.bg-blob { width: 75vmax; height: 75vmax; border-radius: 50%; opacity: 0.55; animation: blob 38s ease-in-out infinite alternate; }
+.bg-blob.b1 { top: -30vmax; left: -22vmax; background: radial-gradient(circle, var(--b1) 0%, transparent 65%); }
+.bg-blob.b2 { bottom: -38vmax; right: -25vmax; background: radial-gradient(circle, var(--b2) 0%, transparent 65%); opacity: 0.4; animation-duration: 46s; animation-direction: alternate-reverse; }
+.bg-blob.b3 { top: 20vh; right: -30vmax; background: radial-gradient(circle, var(--b3) 0%, transparent 62%); opacity: 0.35; animation-duration: 54s; }
+@keyframes blob {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8vw, 6vh) scale(1.12); }
+  100% { transform: translate(-6vw, 10vh) scale(0.95); }
+}
+/* UV גבוה ביום: כתם השמש בולט יותר */
+[data-day="true"][data-uv="very_high"] .bg-blob.b1, [data-day="true"][data-uv="extreme"] .bg-blob.b1 { opacity: 0.75; }
 
-/* ===== שכבת עוצמת UV (רק ביום) - לעולם לא הדרך היחידה להעביר סיכון ===== */
-.bg-uv-glow { inset: 0; background: radial-gradient(circle at 10% 0%, rgba(255, 236, 190, 0.2), transparent 45%); }
-[data-uv="moderate"] .bg-uv-glow { background: radial-gradient(circle at 12% 0%, rgba(255, 230, 170, 0.28), transparent 55%); }
-[data-uv="high"] .bg-uv-glow { background: radial-gradient(circle at 12% 0%, rgba(255, 205, 140, 0.32), transparent 60%); }
-[data-uv="very_high"] .bg-uv-glow { background: radial-gradient(circle at 12% 0%, rgba(255, 185, 120, 0.36), transparent 65%); }
-[data-uv="extreme"] .bg-uv-glow { background: radial-gradient(circle at 12% 0%, rgba(255, 170, 110, 0.4), transparent 70%); }
-.bg-uv-edge { top: 0; left: 0; right: 0; height: 0; }
-[data-uv="extreme"] .bg-uv-edge { height: 3px; background: var(--uv-extreme); opacity: 0.7; }
+/* ===== ערפל: שכבה לבנה רכה ===== */
+.bg-haze { inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(255, 255, 255, 0.22) 60%, rgba(255, 255, 255, 0.3)); }
 
-/* ===== עננים שנעים ===== */
-.bg-clouds { inset: 0; }
-.bg-cloud { position: absolute; left: -420px; animation: drift linear infinite; opacity: 0.55; filter: blur(6px); }
-.bg-cloud svg { width: 100%; height: auto; }
-.bg-cloud path { fill: #ffffff; }
-.tone-grey path { fill: #e8ecf0; }
-.tone-dark path { fill: #b9c2cc; }
-.tone-storm path { fill: #98a3b0; }
-[data-day="false"] .bg-cloud path { fill: #334055; }
-[data-day="false"] .tone-light path { fill: #3b4860; }
-@keyframes drift { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 840px)); } }
-
-/* ===== לילה: ירח וכוכבים מנצנצים ===== */
+/* ===== לילה: כוכבים מנצנצים בעדינות ===== */
 .bg-stars { inset: 0; }
-.bg-star { position: absolute; background: #fff; border-radius: 50%; opacity: 0.55; animation: twinkle 6s ease-in-out infinite; }
+.bg-star { position: absolute; background: #fff; border-radius: 50%; opacity: 0.7; animation: twinkle 5s ease-in-out infinite; }
 @keyframes twinkle { 50% { opacity: 0.2; } }
-.bg-moon { top: 50px; left: 8%; width: 64px; height: 64px; }
-.bg-moon-disc { width: 100%; height: 100%; border-radius: 50%; background: #e9ecf2; opacity: 0.85; box-shadow: 0 0 40px 8px rgba(233, 236, 242, 0.12); }
-
-/* ===== ערפל ===== */
-.bg-fog { left: -50%; width: 200%; height: 140px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); filter: blur(34px); animation: fog-drift 50s ease-in-out infinite alternate; }
-.bg-fog.f1 { top: 30%; }
-.bg-fog.f2 { top: 50%; animation-duration: 70s; animation-direction: alternate-reverse; }
-.bg-fog.f3 { top: 70%; animation-duration: 60s; }
-@keyframes fog-drift { to { transform: translateX(20%); } }
 
 /* ===== ברקים: הבזק קצר מדי פעם (לא מהבהב) ===== */
-.bg-lightning { inset: 0; background: rgba(255, 255, 255, 0.25); opacity: 0; animation: flash 11s infinite; }
+.bg-lightning { inset: 0; background: rgba(220, 225, 255, 0.28); opacity: 0; animation: flash 11s infinite; }
 @keyframes flash { 0%, 90%, 92.5%, 100% { opacity: 0; } 91% { opacity: 1; } 91.6% { opacity: 0.2; } 92% { opacity: 0.8; } }
 
 /* ===== גשם ושלג (canvas) ===== */
 .bg-particles { inset: 0; width: 100%; height: 100%; }
 
-/* ===== ציורי ערים באופק: צלליות בגוון אחד (רחוק בהיר, קרוב כהה יותר) ===== */
-.bg-horizon {
-  left: 0; right: 0; bottom: 0; height: 26vh; max-height: 220px; min-height: 130px; opacity: 0.35;
-  --lm-far: #9fb3c7; --lm-near: #7f95ab; --lm-win: var(--lm-near);
-}
-.bg-horizon svg { width: 100%; height: 100%; }
-.lm-far, .lm-ground, .lm-sand, .lm-sea, .lm-cliff, .lm-mount { fill: var(--lm-far); }
-.lm-a, .lm-b, .lm-c, .lm-gold, .lm-c1, .lm-c2, .lm-c3, .lm-sail, .lm-dolphin, .lm-crane { fill: var(--lm-near); }
-.lm-crane, .lm-coral { stroke: var(--lm-near); }
-.lm-win rect { fill: var(--lm-win); }
-.lm-wave { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.5; }
-.lm-animal, .lm-animal * { fill: var(--lm-near); stroke: var(--lm-near); }
-
-/* תנועה עדינה: חיה שהולכת, סירה שמתנדנדת, דולפין שקופץ מדי פעם */
-.lm-walk { animation: walk 70s linear infinite; }
-.lm-slow { animation-duration: 110s; }
-@keyframes walk { from { transform: translateX(-120px); } to { transform: translateX(1320px); } }
-.lm-boat { transform-origin: 605px 185px; animation: bob 5s ease-in-out infinite; }
-@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(4px) rotate(2deg); } }
-.lm-dolphin { opacity: 0; animation: jump 14s ease-in-out infinite; }
-@keyframes jump {
-  0%, 70% { opacity: 0; transform: translate(640px, 200px) rotate(0); }
-  72% { opacity: 1; transform: translate(640px, 175px) rotate(-30deg); }
-  78% { opacity: 1; transform: translate(700px, 135px) rotate(0deg); }
-  84% { opacity: 1; transform: translate(760px, 175px) rotate(30deg); }
-  86%, 100% { opacity: 0; transform: translate(780px, 205px) rotate(40deg); }
-}
-
-/* לילה: צלליות כהות, חלונות דולקים בעדינות */
-[data-day="false"] .bg-horizon { --lm-far: #24304a; --lm-near: #1a2338; --lm-win: rgba(255, 214, 130, 0.55); opacity: 0.9; }
-
-/* נייד: פחות עננים כדי שהאנימציה תהיה חלקה */
-@media (max-width: 760px) {
-  .bg-cloud:nth-child(n + 5) { display: none; }
-  .bg-sun { width: 260px; height: 260px; top: -90px; left: -70px; }
-  .bg-moon { width: 44px; height: 44px; top: 14px; left: 14px; }
-  .bg-horizon { height: 18vh; min-height: 110px; }
-}
-
 /* לשונית מוסתרת: עוצרים את כל האנימציות של הרקע */
 .bg-paused .sky *, .bg-paused .sky { animation-play-state: paused !important; }
-
-/* "פחות תנועה": אותה סצנה, סטטית. עננים מפוזרים במקום לזוז */
-@media (prefers-reduced-motion: reduce) {
-  .bg-cloud { animation: none; transform: translateX(calc(var(--static-x, 30vw))); }
-  .lm-dolphin { display: none; }
-}

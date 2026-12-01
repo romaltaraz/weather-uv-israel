@@ -2,34 +2,35 @@
 
 /* ===== בית ===== */
 .now-card { text-decoration: none; color: inherit; display: block; transition: border-color 0.2s ease; }
-.now-card:hover { border-color: rgba(31, 111, 178, 0.35); }
+.now-card:hover { border-color: rgba(255, 255, 255, 0.45); }
 .now-body { display: flex; align-items: center; justify-content: center; gap: 22px; min-height: 150px; }
-.big-number { font-size: 4rem; font-weight: 300; line-height: 1; letter-spacing: -0.02em; }
+.big-number { font-size: 4.4rem; font-weight: 200; line-height: 1; letter-spacing: -0.02em; }
 .now-condition { font-size: 1.15rem; font-weight: 400; color: var(--text-soft); }
-.uv-now-card { border-top: 3px solid var(--level-color); }
+/* פס צבע זוהר בראש כרטיס ה-UV */
+.uv-now-card, .uv-hero { box-shadow: var(--shadow), inset 0 3px 0 var(--level-color); }
 .uv-risk { font-size: 1.15rem; margin-bottom: 4px; }
 
 /* ===== מזג אוויר ===== */
 .weather-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 28px; margin-bottom: var(--gap); }
 .weather-hero .secondary { flex-basis: 100%; }
-.hero-temp { font-size: 5rem; font-weight: 300; line-height: 1; letter-spacing: -0.02em; }
+.hero-temp { font-size: 5.6rem; font-weight: 200; line-height: 1; letter-spacing: -0.02em; }
 .hero-condition { font-size: 1.3rem; font-weight: 400; color: var(--text-soft); }
 .page > .card, .page > section, .page > .grid-2 { margin-bottom: var(--gap); }
 .heat-card { border-inline-start: 4px solid var(--warn-color); }
 
 /* ===== UV ===== */
-.uv-hero { text-align: center; border-top: 3px solid var(--level-color); }
+.uv-hero { text-align: center; }
 .uv-risk-line { font-size: 1.15rem; margin: 10px 0 0; }
 .rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .rules li { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; }
 .rules svg { flex-shrink: 0; color: var(--text-soft); margin-top: 2px; }
 .peak-value { font-size: 1.2rem; margin: 0; }
-.peak-value strong:first-child { font-size: 2.2rem; font-weight: 300; }
-.high-uv-card { border-inline-start: 4px solid var(--uv-very-high); }
-.high-hours { font-size: 1.4rem; font-weight: 500; color: #b8322f; margin: 0; direction: rtl; }
+.peak-value strong:first-child { font-size: 2.4rem; font-weight: 300; }
+.high-uv-card { background: linear-gradient(135deg, rgba(255, 107, 107, 0.22), rgba(255, 159, 67, 0.14)); }
+.high-hours { font-size: 1.4rem; font-weight: 500; color: #ffc2c2; margin: 0; direction: rtl; }
 .uv-scale { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .uv-scale li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 10px; }
-.uv-scale li.is-current { background: #f4f7fa; outline: 1.5px solid var(--text-soft); }
+.uv-scale li.is-current { background: rgba(255, 255, 255, 0.16); outline: 1.5px solid rgba(255, 255, 255, 0.6); }
 .swatch { width: 100%; height: 6px; border-radius: 3px; }
 .scale-range { font-weight: 600; direction: ltr; }
 .now-tag { font-size: 0.72rem; font-weight: 600; color: var(--text-soft); }
@@ -38,10 +39,10 @@
 .about p, .about li { font-size: 1rem; line-height: 1.65; }
 .about ul { padding-inline-start: 20px; margin: 0; }
 .about-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
-.about-table th, .about-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid #dbe5ee; }
+.about-table th, .about-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); }
 .about-table th { color: var(--text-soft); font-weight: 600; font-size: 0.9rem; }
 .team { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0 !important; }
-.team li { background: #f1f4f7; border: 1px solid var(--line); padding: 5px 12px; border-radius: 8px; font-weight: 500; }
+.team li { background: rgba(255, 255, 255, 0.14); border: 1px solid var(--glass-border); padding: 5px 12px; border-radius: 8px; font-weight: 500; }
 
 @media (max-width: 760px) {
   .now-body { flex-direction: column; gap: 8px; min-height: 0; text-align: center; }

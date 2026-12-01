@@ -1,32 +1,33 @@
 /* בסיס: צבעים, גופנים, רקע לפי סצנה, כרטיסי זכוכית */
 
 :root {
-  /* צבעי רמות UV (לפי WHO, עם אדום עז במקום סגול לרמה קיצונית) */
-  --uv-low: #2fae8f;
-  --uv-moderate: #d9a514;
-  --uv-high: #ee7a2b;
-  --uv-very-high: #dc3b3b;
-  --uv-extreme: #a50d27;
+  /* צבעי רמות UV (לפי WHO). גוונים בהירים כדי שייקראו טוב על זכוכית צבעונית */
+  --uv-low: #3ddc97;
+  --uv-moderate: #ffd43b;
+  --uv-high: #ff9f43;
+  --uv-very-high: #ff6b6b;
+  --uv-extreme: #ff3d71;
 
   /* צבעי עומס חום */
-  --heat-caution: #d9a514;
-  --heat-extreme-caution: #ee7a2b;
-  --heat-danger: #dc3b3b;
-  --heat-extreme-danger: #a50d27;
-  --warn-weather: #4f63c9;
+  --heat-caution: #ffd43b;
+  --heat-extreme-caution: #ff9f43;
+  --heat-danger: #ff6b6b;
+  --heat-extreme-danger: #ff3d71;
+  --warn-weather: #a5b4fc;
 
-  /* צבעי בסיס - נייטרליים ומאופקים */
-  --text: #0f1e2e;
-  --text-soft: #5b6b7c;
-  --accent: #1f6fb2;
-  --rain: #3a7bbf;
-  --line: rgba(15, 30, 46, 0.09);
-  --glass: rgba(255, 255, 255, 0.86);
-  --glass-strong: rgba(255, 255, 255, 0.94);
-  --glass-border: rgba(15, 30, 46, 0.08);
-  --shadow: 0 1px 2px rgba(15, 30, 46, 0.05), 0 6px 20px rgba(15, 30, 46, 0.06);
-  --radius: 16px;
-  --radius-sm: 10px;
+  /* צבעי בסיס: טקסט לבן על זכוכית */
+  --text: #ffffff;
+  --text-soft: rgba(255, 255, 255, 0.72);
+  --accent: #ffffff;
+  --rain: #8fd3ff;
+  --line: rgba(255, 255, 255, 0.16);
+  --glass: rgba(255, 255, 255, 0.14);
+  --glass-strong: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.26);
+  --glass-blur: blur(22px) saturate(170%);
+  --shadow: 0 10px 34px rgba(8, 18, 48, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --radius: 24px;
+  --radius-sm: 14px;
   --gap: 16px;
   --font: 'Heebo', 'Segoe UI', Arial, sans-serif;
 }
@@ -41,51 +42,61 @@ body {
   color: var(--text);
   line-height: 1.5;
   min-height: 100vh;
-  background: #eef3f8;
+  background: #1e5fbf;
 }
 
-a { color: var(--accent); }
+a { color: #fff; }
 h1, h2, h3 { margin: 0; line-height: 1.2; }
 button { font-family: inherit; }
 img, svg { display: block; }
 
-/* ===== שמיים לפי סצנה (האנימציות עצמן ב-backgrounds.css) ===== */
+/* ===== שמיים: מעבר צבע לפי סצנה. כתמי הצבע שזזים מעליו - ב-backgrounds.css ===== */
 .sky {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, #cfe2f3 0%, #e4eef8 55%, #f4f7fb 100%);
+  --b1: #ffb86b; --b2: #ff7eb6; --b3: #5ee7ff;
+  background: linear-gradient(165deg, #1b62d1 0%, #3f95ec 55%, #7cc0f4 100%);
   transition: background 0.8s ease;
 }
-[data-scene="partly_cloudy"] .sky { background: linear-gradient(180deg, #d3e2ef 0%, #e6eef6 60%, #f4f7fa 100%); }
-[data-scene="overcast"] .sky,
-[data-scene="fog"] .sky { background: linear-gradient(180deg, #d5dbe2 0%, #e4e8ed 60%, #f2f4f6 100%); }
-[data-scene="drizzle"] .sky,
-[data-scene="rain"] .sky { background: linear-gradient(180deg, #c3ccd6 0%, #d8dee5 60%, #eceff2 100%); }
-[data-scene="heavy_rain"] .sky,
-[data-scene="thunderstorm"] .sky { background: linear-gradient(180deg, #aeb8c4 0%, #c9d0d8 60%, #e2e6ea 100%); }
-[data-scene="snow"] .sky { background: linear-gradient(180deg, #dde5ee 0%, #ebf0f5 60%, #f8fafc 100%); }
-[data-day="false"] .sky { background: linear-gradient(180deg, #0f172a 0%, #172238 60%, #1f2b44 100%); }
-[data-day="false"][data-scene="overcast"] .sky,
-[data-day="false"][data-scene="rain"] .sky,
-[data-day="false"][data-scene="heavy_rain"] .sky,
-[data-day="false"][data-scene="thunderstorm"] .sky { background: linear-gradient(180deg, #141a24 0%, #1e2531 60%, #283040 100%); }
+[data-scene="partly_cloudy"] .sky { --b1: #ffc98a; --b2: #a78bfa; --b3: #7dd3fc; background: linear-gradient(165deg, #2f69bd 0%, #5b93d6 55%, #93bde6 100%); }
+[data-scene="overcast"] .sky, [data-scene="fog"] .sky { --b1: #c4b5fd; --b2: #94a3b8; --b3: #bae6fd; background: linear-gradient(165deg, #4a5d7c 0%, #6f84a3 55%, #9cadc4 100%); }
+[data-scene="drizzle"] .sky, [data-scene="rain"] .sky { --b1: #818cf8; --b2: #38bdf8; --b3: #a78bfa; background: linear-gradient(165deg, #2c3d63 0%, #46608c 55%, #6b84ad 100%); }
+[data-scene="heavy_rain"] .sky, [data-scene="thunderstorm"] .sky { --b1: #8b5cf6; --b2: #2563eb; --b3: #64748b; background: linear-gradient(165deg, #1a2140 0%, #2c3762 55%, #45507a 100%); }
+[data-scene="snow"] .sky { --b1: #e0e7ff; --b2: #a5b4fc; --b3: #bae6fd; background: linear-gradient(165deg, #5a78a8 0%, #84a0c9 55%, #b3c7e3 100%); }
+[data-day="false"] .sky { --b1: #7c3aed; --b2: #2563eb; --b3: #db2777; background: linear-gradient(165deg, #090d24 0%, #161a45 55%, #2a2160 100%); }
+[data-day="false"][data-scene="rain"] .sky, [data-day="false"][data-scene="heavy_rain"] .sky,
+[data-day="false"][data-scene="thunderstorm"] .sky, [data-day="false"][data-scene="overcast"] .sky { --b1: #4f46e5; --b2: #334155; --b3: #6d28d9; background: linear-gradient(165deg, #0b1020 0%, #1a2238 55%, #2a3350 100%); }
+/* UV גבוה ביום: כתם השמש חם וחזק יותר */
+[data-day="true"][data-uv="very_high"] .sky, [data-day="true"][data-uv="extreme"] .sky { --b1: #ff9a5a; --b2: #ff5e9c; }
 
-/* ===== כרטיס זכוכית ===== */
+/* ===== כרטיס זכוכית (כמו באייפון) ===== */
 .card {
+  position: relative;
   background: var(--glass);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 20px;
+  overflow: hidden;
 }
-/* בלילה הרקע כהה - הכרטיסים פחות שקופים כדי שהטקסט יישאר קריא */
-[data-day="false"] .card { background: rgba(255, 255, 255, 0.95); }
+/* זוהר עדין שעוקב אחרי העכבר (effects.js קובע את --mx/--my) */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, -50%), rgba(255, 255, 255, 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card:hover::after { opacity: 1; }
 
-/* כותרות כרטיסים קטנות ושקטות, כמו בדוחות */
-.card h2 { font-size: 0.95rem; font-weight: 600; color: var(--text-soft); margin-bottom: 14px; letter-spacing: 0.01em; }
+/* כותרות כרטיסים קטנות ושקטות, כמו באפליקציית מזג האוויר */
+.card h2 { font-size: 0.9rem; font-weight: 500; color: var(--text-soft); margin-bottom: 14px; letter-spacing: 0.01em; }
 .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
 .card-title-row h2 { margin: 0; }
 
@@ -93,9 +104,12 @@ img, svg { display: block; }
 .small { font-size: 0.88rem; }
 .missing { color: var(--text-soft); font-style: italic; }
 
+/* טקסט על רקע צבעוני: צל עדין לקריאות */
+body { text-shadow: 0 1px 2px rgba(8, 18, 48, 0.12); }
+
 /* "שעת זהב" - תמיד בטקסט זהב עם ניצוץ עדין */
 .gold {
-  background: linear-gradient(100deg, #8a6206 0%, #b8890f 35%, #e2b93a 50%, #b8890f 65%, #8a6206 100%);
+  background: linear-gradient(100deg, #f5c542 0%, #ffe08a 35%, #fff6cf 50%, #ffe08a 65%, #f5c542 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -106,23 +120,25 @@ img, svg { display: block; }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 
 /* טקסט רמה בצבע הרמה (תמיד יחד עם תווית מילולית) */
-.level-text { font-weight: 700; }
+/* תווית רמה: "גלולה" בצבע הרמה עם טקסט כהה - קריאה על כל רקע */
+.level-text { display: inline-block; font-weight: 600; padding: 0 0.6em; border-radius: 999px; background: var(--lc, rgba(255, 255, 255, 0.2)); color: #10224a; text-shadow: none; line-height: 1.6; }
 
 /* כפתורים */
 .btn {
   border: 0;
-  border-radius: 10px;
+  border-radius: 999px;
   padding: 9px 18px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  background: var(--accent);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.92);
+  color: #16306b;
+  text-shadow: none;
 }
 .btn:hover { filter: brightness(1.08); }
-.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #1b5fa0; outline-offset: 2px; }
-.btn-ghost { background: #fff; color: var(--text); border: 1px solid #d3dce5; }
-.btn-danger { background: #b4433c; }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.btn-ghost { background: var(--glass-strong); color: #fff; border: 1px solid var(--glass-border); }
+.btn-danger { background: #ff6b6b; color: #fff; }
 
 /* מעבר עמוד עדין */
 .page-enter { animation: fade-in 0.35s ease both; }

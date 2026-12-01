@@ -5,6 +5,7 @@ import { renderCityHeader, setupCityPicker } from './components/city-header.js';
 import { renderNav } from './components/nav.js';
 import { initSunscreenTimer } from './components/sunscreen-timer.js';
 import { updateBackground } from './background/scene.js';
+import { initCardGlow } from './effects.js';
 import { esc } from './format.js';
 import { renderHome } from './pages/home.js';
 import { renderWeather } from './pages/weather.js';
@@ -122,5 +123,6 @@ function onRouteChange() {
 window.addEventListener('hashchange', onRouteChange);
 setupCityPicker(chooseCity);
 initSunscreenTimer();
+initCardGlow();
 state.manualCity = initialCity(parseHash().city);
 startLoading();
