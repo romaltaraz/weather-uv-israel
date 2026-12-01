@@ -1,0 +1,41 @@
+// אנימציות כותרות וגלילה עם GSAP (נטען מ-/vendor/gsap, בלי npm).
+// עיצוב בלבד: אם GSAP לא נטען, או שהמשתמש ביקש "פחות תנועה" - האתר עובד בלי אנימציות.
+const gsap = window.gsap;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const animationsOn = Boolean(gsap && window.ScrollTrigger && window.SplitText) && !reduceMotion;
+
+if (animationsOn) gsap.registerPlugin(window.ScrollTrigger, window.SplitText);
+
+let lastCityName = null;
+let citySplit = null;
+
+// שם העיר: האותיות עולות אחת אחרי השנייה. רק כשהעיר מתחלפת
+export function animateHeader(header) {
+  if (!animationsOn) return;
+  const nameEl = header.querySelector('.city-name-text');
+  if (!nameEl || nameEl.textContent === lastCityName) return;
+  lastCityName = nameEl.textContent;
+  citySplit?.revert();
+  citySplit = window.SplitText.create(nameEl, { type: 'chars', mask: 'chars' });
+  gsap.from(citySplit.chars, { yPercent: 110, duration: 0.7, ease: 'power3.out', stagger: 0.035 });
+  gsap.from(header.querySelector('.city-meta'), { opacity: 0, y: 8, duration: 0.6, delay: 0.25, ease: 'power2.out' });
+}
+
+// תוכן העמוד: כרטיסים נכנסים בעדינות כשגוללים אליהם, והכותרת שלהם מחליקה פנימה
+export function animatePage(main) {
+  if (!animationsOn) return;
+  window.ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+  const blocks = main.querySelectorAll('.card, .warning, .weather-hero, :scope > .secondary');
+  if (!blocks.length) return;
+  gsap.set(blocks, { opacity: 0, y: 28 });
+  window.ScrollTrigger.batch(blocks, {
+    start: 'top 92%',
+    once: true,
+    onEnter: (batch) => {
+      gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' });
+      const titles = batch.flatMap((block) => [...block.querySelectorAll(':scope > h2, .card-title-row h2')]);
+      gsap.from(titles, { opacity: 0, x: 24, duration: 0.6, delay: 0.15, ease: 'power2.out', stagger: 0.08 });
+    }
+  });
+  window.ScrollTrigger.refresh();
+}

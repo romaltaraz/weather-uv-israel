@@ -6,6 +6,7 @@ import { renderNav } from './components/nav.js';
 import { initSunscreenTimer } from './components/sunscreen-timer.js';
 import { updateBackground } from './background/scene.js';
 import { initCardGlow } from './effects.js';
+import { animationsOn, animateHeader, animatePage } from './animations.js';
 import { esc } from './format.js';
 import { renderHome } from './pages/home.js';
 import { renderWeather } from './pages/weather.js';
@@ -27,6 +28,9 @@ const state = {
   manualCity: null     // מפתח עיר שהמשתמש בחר, או null
 };
 
+// להפעיל אנימציית כניסה ברינדור הבא (מעבר עמוד או עיר חדשה, לא רענון GPS שקט)
+let animateNext = true;
+
 // "#/uv?city=haifa" → { path: '/uv', city: 'haifa' }
 function parseHash() {
   const [path, query = ''] = (location.hash.slice(1) || '/').split('?');
@@ -36,6 +40,7 @@ function parseHash() {
 // טוען נתונים. showLoading=false כשכבר מוצגים נתונים (למשל רענון לפי GPS)
 async function load(params, { showLoading = true } = {}) {
   if (showLoading || !state.data) {
+    animateNext = true;
     state.status = 'loading';
     render();
   }
@@ -77,7 +82,9 @@ function render() {
   const page = PAGES[path];
   document.title = `${page.title} · מזג אוויר וקרינת UV`;
   renderNav(document.getElementById('main-nav'), path, state.manualCity);
-  renderCityHeader(document.getElementById('city-header'), state.data, state.status);
+  const header = document.getElementById('city-header');
+  renderCityHeader(header, state.data, state.status);
+  animateHeader(header);
 
   const main = document.getElementById('app');
   if (state.data) {
@@ -93,6 +100,10 @@ function render() {
   else main.innerHTML = page.render(state.data);
 
   if (page.after && state.data) page.after(state.data);
+  if (animateNext && (page.noData || (state.data && state.status === 'ready'))) {
+    animateNext = false;
+    animatePage(main);
+  }
   main.querySelector('[data-retry]')?.addEventListener('click', startLoading);
 }
 
@@ -112,12 +123,14 @@ function errorView(message) {
 function onRouteChange() {
   const { city } = parseHash();
   if (city && city !== state.manualCity) return chooseCity(city);
+  animateNext = true;
+  window.scrollTo({ top: 0 });
   render();
+  if (animationsOn) return; // GSAP כבר מנפיש את הכניסה
   const main = document.getElementById('app');
   main.classList.remove('page-enter');
   void main.offsetWidth; // מאפשר להפעיל את האנימציה מחדש
   main.classList.add('page-enter');
-  window.scrollTo({ top: 0 });
 }
 
 window.addEventListener('hashchange', onRouteChange);

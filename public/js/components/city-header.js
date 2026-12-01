@@ -11,7 +11,7 @@ export function renderCityHeader(header, data, status) {
     const { location, local } = data;
     header.innerHTML = `
       <button class="city-name-btn" data-open-picker aria-label="${esc(location.name)} - לחצו לבחירת מיקום אחר">
-        ${esc(location.name)}<span class="chevron">${uiIcon('chevron', 28)}</span>
+        <span class="city-name-text">${esc(location.name)}</span><span class="chevron">${uiIcon('chevron', 28)}</span>
       </button>
       <div class="city-meta">${esc(location.source_label)} · ${esc(local.weekday)}, ${esc(local.date)} · ${esc(local.time)}</div>`;
   }
