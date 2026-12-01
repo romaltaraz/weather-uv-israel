@@ -1,0 +1,44 @@
+// עמוד הבית: מזג אוויר עכשיו ו-UV עכשיו זה לצד זה (באותה חשיבות), אזהרות, וטקסטי AI
+import { esc, num, levelSpan, uvColor } from '../format.js';
+import { weatherIcon } from '../icons.js';
+import { renderUvGauge } from '../components/uv-gauge.js';
+import { renderWarnings, renderAiTexts, renderSecondary } from '../components/blocks.js';
+
+export function renderHome(data) {
+  const { current, uv } = data;
+  const color = uvColor(uv.level_key);
+  const peak = typeof uv.max_today === 'number'
+    ? `שיא היום: <strong>${uv.max_today.toFixed(1)}</strong> בשעה ${esc(uv.max_hour)}`
+    : esc(uv.hourly_note || 'אין נתוני תחזית לפי שעות');
+  const night = current.is_day === false
+    ? '<p class="small muted">עכשיו לילה - אין קרינת שמש משמעותית.</p>'
+    : '';
+
+  return `
+    ${renderWarnings(data.warnings)}
+    <section class="grid-2 home-main">
+      <a class="card now-card" href="#/weather" aria-label="מזג אוויר עכשיו - לפרטים נוספים">
+        <h2>מזג אוויר עכשיו</h2>
+        <div class="now-body">
+          ${weatherIcon(current.icon, { isDay: current.is_day, size: 96, label: current.condition })}
+          <div>
+            <div class="big-number">${num(current.temperature_c, '°')}</div>
+            <div class="now-condition">${esc(current.condition)}</div>
+          </div>
+        </div>
+      </a>
+      <a class="card now-card uv-now-card" href="#/uv" style="--level-color:${color}" aria-label="קרינת UV עכשיו - לפרטים נוספים">
+        <h2>קרינת UV עכשיו</h2>
+        <div class="now-body">
+          ${renderUvGauge({ value: uv.index, levelKey: uv.level_key, label: uv.level_label }, 'small')}
+          <div>
+            <div class="uv-risk">רמה: ${levelSpan(uv.level_label, color, uv.level_key === 'extreme' ? 'uv-pulse' : '')}</div>
+            <div class="small muted">${peak}</div>
+            ${night}
+          </div>
+        </div>
+      </a>
+    </section>
+    ${renderSecondary(current)}
+    ${renderAiTexts(data.ai)}`;
+}

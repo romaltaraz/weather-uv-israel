@@ -2,12 +2,46 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="מזג אוויר וקרינת UV בעברית - תחזית, רמת קרינה והמלצות הגנה">
   <title>מזג אוויר וקרינת UV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/app.js"></script>
 </head>
-<body>
-  <!-- עמוד זמני: הממשק המלא ייבנה בשלב 3 -->
-  <h1>מזג אוויר וקרינת UV</h1>
-  <p>האתר בבנייה. שרת הפיתוח עובד.</p>
+<body data-scene="clear" data-day="true">
+  <!-- שכבת הרקע (בשלב 4 יתווספו אנימציות וציורי ערים) -->
+  <div class="sky" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- כותרת העיר: מופיעה בכל העמודים -->
+    <header id="city-header" class="city-header"></header>
+
+    <!-- ניווט: למעלה במחשב, בתחתית המסך בנייד -->
+    <nav id="main-nav" class="main-nav" aria-label="ניווט ראשי"></nav>
+
+    <main id="app" class="page" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      נתוני מזג אוויר: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)
+    </footer>
+  </div>
+
+  <!-- בורר ערים -->
+  <dialog id="city-picker" class="city-picker" aria-labelledby="city-picker-title">
+    <form method="dialog">
+      <h2 id="city-picker-title">בחירת מיקום</h2>
+      <div id="city-picker-list" class="city-picker-list"></div>
+      <button class="btn btn-ghost" value="cancel">סגירה</button>
+    </form>
+  </dialog>
+
+  <!-- תזכורת קרם הגנה בתוך הדף (כשאין התראות דפדפן) -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

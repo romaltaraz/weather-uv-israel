@@ -1,0 +1,94 @@
+/* פריסה: מעטפת, כותרת עיר, ניווט עליון/תחתון, רשתות */
+
+.shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+}
+
+/* ===== כותרת העיר - הטקסט הכי גדול בעמוד ===== */
+.city-header { text-align: center; padding: 18px 8px 8px; }
+.city-name-btn {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  font-size: clamp(2.6rem, 8vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px;
+  border-radius: 18px;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.6);
+}
+.city-name-btn:hover { background: rgba(255, 255, 255, 0.35); }
+.city-name-btn .chevron { width: 0.45em; height: 0.45em; opacity: 0.6; }
+.city-meta { margin-top: 4px; font-size: 1rem; color: var(--text-soft); }
+[data-day="false"] .city-name-btn { color: #f3f6fb; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); }
+[data-day="false"] .city-meta { color: #d5deea; }
+
+/* ===== ניווט ===== */
+.main-nav {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 14px auto 22px;
+  padding: 6px;
+  width: fit-content;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+}
+.nav-link svg { width: 20px; height: 20px; }
+.nav-link:hover { background: rgba(47, 128, 201, 0.1); }
+.nav-link[aria-current="page"] { background: var(--accent); color: #fff; }
+
+/* ===== רשתות ===== */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.stack { display: flex; flex-direction: column; gap: var(--gap); }
+
+.site-footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+[data-day="false"] .site-footer, [data-day="false"] .site-footer a { color: #d5deea; }
+
+/* ===== נייד: ניווט כסרגל לשוניות בתחתית ===== */
+@media (max-width: 760px) {
+  .shell { padding: 10px 12px 96px; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .main-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    margin: 0;
+    border-radius: 22px 22px 0 0;
+    justify-content: space-around;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    z-index: 20;
+    background: var(--glass-strong);
+  }
+  .nav-link { flex-direction: column; gap: 2px; padding: 6px 10px; font-size: 0.8rem; border-radius: 14px; }
+  .nav-link svg { width: 22px; height: 22px; }
+}

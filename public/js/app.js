@@ -1,0 +1,124 @@
+// נקודת הכניסה של האתר: מצב, ניתוב (hash), טעינת נתונים ומיקום
+import { fetchWeather } from './api.js';
+import { initialCity, saveCity, requestGps } from './location.js';
+import { renderCityHeader, setupCityPicker } from './components/city-header.js';
+import { renderNav } from './components/nav.js';
+import { initSunscreenTimer } from './components/sunscreen-timer.js';
+import { esc } from './format.js';
+import { renderHome } from './pages/home.js';
+import { renderWeather } from './pages/weather.js';
+import { renderUv, afterRenderUv } from './pages/uv.js';
+import { renderAbout } from './pages/about.js';
+
+const PAGES = {
+  '/': { render: renderHome, title: 'ראשי' },
+  '/weather': { render: renderWeather, title: 'מזג אוויר' },
+  '/uv': { render: renderUv, after: afterRenderUv, title: 'קרינת UV' },
+  '/about': { render: renderAbout, title: 'אודות', noData: true }
+};
+
+// המצב של האתר
+const state = {
+  data: null,          // התשובה האחרונה מ-/api/weather
+  status: 'loading',   // loading | ready | error
+  error: null,
+  manualCity: null     // מפתח עיר שהמשתמש בחר, או null
+};
+
+// "#/uv?city=haifa" → { path: '/uv', city: 'haifa' }
+function parseHash() {
+  const [path, query = ''] = (location.hash.slice(1) || '/').split('?');
+  return { path: PAGES[path] ? path : '/', city: new URLSearchParams(query).get('city') };
+}
+
+// טוען נתונים. showLoading=false כשכבר מוצגים נתונים (למשל רענון לפי GPS)
+async function load(params, { showLoading = true } = {}) {
+  if (showLoading || !state.data) {
+    state.status = 'loading';
+    render();
+  }
+  const result = await fetchWeather(params);
+  if (result.stale) return; // הגיעה בינתיים בקשה חדשה יותר
+  if (result.error) {
+    // אם יש כבר נתונים ורק רענון ה-GPS נכשל - משאירים את מה שמוצג
+    if (state.data && !showLoading) return;
+    state.status = 'error';
+    state.error = result.error;
+  } else {
+    state.status = 'ready';
+    state.data = result.data;
+    state.error = null;
+  }
+  render();
+}
+
+// טעינה ראשונה: עיר ידנית אם יש. אחרת IP מיד, ובמקביל GPS
+function startLoading() {
+  if (state.manualCity) return load({ city: state.manualCity });
+  load({});
+  requestGps().then((coords) => {
+    if (coords && !state.manualCity) load(coords, { showLoading: false });
+  });
+}
+
+export function chooseCity(key) {
+  state.manualCity = key;
+  saveCity(key);
+  const { path } = parseHash();
+  history.replaceState(null, '', `#${path}${key ? `?city=${key}` : ''}`);
+  if (key) load({ city: key });
+  else startLoading(); // "המיקום שלי"
+}
+
+function render() {
+  const { path } = parseHash();
+  const page = PAGES[path];
+  document.title = `${page.title} · מזג אוויר וקרינת UV`;
+  renderNav(document.getElementById('main-nav'), path, state.manualCity);
+  renderCityHeader(document.getElementById('city-header'), state.data, state.status);
+
+  const main = document.getElementById('app');
+  if (state.data) {
+    document.body.dataset.scene = state.data.current.scene;
+    document.body.dataset.day = String(state.data.current.is_day !== false);
+    document.body.dataset.uv = state.data.current.is_day === false ? 'none' : (state.data.uv.level_key || 'none');
+  }
+
+  if (page.noData) main.innerHTML = page.render(state.data);
+  else if (state.status === 'error' && !state.data) main.innerHTML = errorView(state.error);
+  else if (!state.data) main.innerHTML = loadingView();
+  else main.innerHTML = page.render(state.data);
+
+  if (page.after && state.data) page.after(state.data);
+  main.querySelector('[data-retry]')?.addEventListener('click', startLoading);
+}
+
+function loadingView() {
+  return `<div class="state-view" role="status">
+    <div class="loading-cloud" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p>טוען את מזג האוויר…</p></div>`;
+}
+
+function errorView(message) {
+  return `<div class="state-view card" role="alert">
+    <h2>אופס, משהו השתבש</h2><p>${esc(message)}</p>
+    <button class="btn" data-retry>לנסות שוב</button></div>`;
+}
+
+// מעבר בין עמודים: רינדור מחדש עם אנימציה עדינה
+function onRouteChange() {
+  const { city } = parseHash();
+  if (city && city !== state.manualCity) return chooseCity(city);
+  render();
+  const main = document.getElementById('app');
+  main.classList.remove('page-enter');
+  void main.offsetWidth; // מאפשר להפעיל את האנימציה מחדש
+  main.classList.add('page-enter');
+  window.scrollTo({ top: 0 });
+}
+
+window.addEventListener('hashchange', onRouteChange);
+setupCityPicker(chooseCity);
+initSunscreenTimer();
+state.manualCity = initialCity(parseHash().city);
+startLoading();

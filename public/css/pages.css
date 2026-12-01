@@ -1,0 +1,53 @@
+/* עיצוב ייחודי לעמודים: בית, מזג אוויר, UV, אודות */
+
+/* ===== בית ===== */
+.now-card { text-decoration: none; color: inherit; display: block; transition: transform 0.2s ease; }
+.now-card:hover { transform: translateY(-2px); }
+.now-body { display: flex; align-items: center; justify-content: center; gap: 22px; min-height: 150px; }
+.big-number { font-size: 4rem; font-weight: 800; line-height: 1; }
+.now-condition { font-size: 1.3rem; font-weight: 600; color: var(--text-soft); }
+.uv-now-card { border-top: 5px solid var(--level-color); }
+.uv-risk { font-size: 1.3rem; margin-bottom: 4px; }
+
+/* ===== מזג אוויר ===== */
+.weather-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 28px; margin-bottom: var(--gap); }
+.weather-hero .secondary { flex-basis: 100%; }
+.hero-temp { font-size: 5rem; font-weight: 800; line-height: 1; }
+.hero-condition { font-size: 1.5rem; font-weight: 600; color: var(--text-soft); }
+.page > .card, .page > section, .page > .grid-2 { margin-bottom: var(--gap); }
+.heat-card { border-inline-start: 6px solid var(--warn-color); }
+
+/* ===== UV ===== */
+.uv-hero { text-align: center; border-top: 6px solid var(--level-color); }
+.uv-risk-line { font-size: 1.35rem; margin: 10px 0 0; }
+.rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.rules li { display: flex; gap: 12px; align-items: flex-start; font-size: 1.05rem; }
+.rules svg { flex-shrink: 0; color: var(--accent); margin-top: 2px; }
+.peak-value { font-size: 1.2rem; margin: 0; }
+.peak-value strong:first-child { font-size: 2.2rem; }
+.high-uv-card { background: linear-gradient(135deg, rgba(255, 237, 220, 0.85), rgba(255, 220, 215, 0.8)); }
+.high-hours { font-size: 1.5rem; font-weight: 800; color: #c4472b; margin: 0; direction: rtl; }
+.uv-scale { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.uv-scale li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 14px; }
+.uv-scale li.is-current { background: rgba(255, 255, 255, 0.8); outline: 2px solid var(--accent); }
+.swatch { width: 100%; height: 14px; border-radius: 7px; }
+.scale-range { font-weight: 800; direction: ltr; }
+.now-tag { font-size: 0.75rem; font-weight: 800; color: var(--accent); }
+
+/* ===== אודות ===== */
+.about p, .about li { font-size: 1.02rem; }
+.about ul { padding-inline-start: 20px; margin: 0; }
+.about-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
+.about-table th, .about-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid #dbe5ee; }
+.about-table th { color: var(--text-soft); font-weight: 700; }
+.team { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0 !important; }
+.team li { background: #eaf3fb; padding: 6px 14px; border-radius: 999px; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .now-body { flex-direction: column; gap: 8px; min-height: 0; text-align: center; }
+  .big-number { font-size: 3.4rem; }
+  .hero-temp { font-size: 4rem; }
+  .uv-scale { grid-template-columns: repeat(5, minmax(56px, 1fr)); overflow-x: auto; }
+  .scale-range { font-size: 0.85rem; }
+  .uv-scale .level-text { font-size: 0.78rem; text-align: center; }
+}

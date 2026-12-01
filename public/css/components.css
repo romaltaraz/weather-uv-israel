@@ -1,0 +1,129 @@
+/* רכיבים: אזהרות, טקסטי AI, מד UV, ציר זמן, גרף, תחזית, טיימר, בורר ערים, מצבי טעינה */
+
+/* ===== אזהרות ===== */
+.warnings { display: flex; flex-direction: column; gap: 10px; margin-bottom: var(--gap); }
+.warning {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 18px; border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--warn-color) 14%, white);
+  border-inline-start: 6px solid var(--warn-color);
+  box-shadow: var(--shadow);
+}
+.warning p { margin: 2px 0 0; }
+.warning strong { color: var(--warn-color); font-size: 1.05rem; }
+.warning-icon { color: var(--warn-color); flex-shrink: 0; }
+.warning-extreme { background: color-mix(in srgb, var(--warn-color) 22%, white); }
+
+/* ===== טקסטי AI ===== */
+.ai-texts { margin-top: var(--gap); }
+.ai-text { font-size: 1.08rem; margin: 0 0 10px; }
+.ai-note { margin: 0; font-size: 0.8rem; color: var(--text-soft); display: flex; align-items: center; gap: 4px; }
+
+/* ===== נתונים משניים ===== */
+.secondary { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; margin-top: 14px; color: var(--text-soft); font-size: 0.95rem; }
+.secondary span { display: inline-flex; align-items: center; gap: 6px; }
+.secondary strong { color: var(--text); }
+/* נתונים משניים שמוצגים ישירות על הרקע (לא בתוך כרטיס) */
+.page > .secondary { background: var(--glass); border-radius: 999px; padding: 8px 20px; width: fit-content; margin-inline: auto; }
+
+/* ===== מד UV ===== */
+.uv-gauge { display: flex; flex-direction: column; align-items: center; }
+.uv-gauge svg { width: 100%; height: auto; }
+.uv-gauge-big { max-width: 380px; margin: 0 auto; }
+.uv-gauge-small { width: 150px; flex-shrink: 0; }
+.gauge-tick { font-size: 10px; fill: var(--text-soft); font-weight: 700; }
+.gauge-readout { text-align: center; margin-top: -6px; }
+.gauge-value { font-size: 3.4rem; font-weight: 800; line-height: 1; }
+.uv-gauge-small .gauge-value { font-size: 1.9rem; }
+.gauge-label { font-size: 1.4rem; }
+.uv-gauge-small .gauge-label { font-size: 1rem; }
+.gauge-needle { transition: all 0.6s ease; }
+.uv-pulse { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.6; } }
+
+/* ===== ציר זמן יומי ===== */
+.tl-scroll { overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 6px; scrollbar-width: thin; }
+.tl-inner { position: relative; }
+.tl-line { position: absolute; top: 74px; inset-inline-start: 0; pointer-events: none; }
+.tl-path { fill: none; stroke: #f08a3c; stroke-width: 2.5; }
+.tl-path.night { stroke: #6f86c9; }
+.tl-dot { fill: #fff; stroke: #f08a3c; stroke-width: 2; }
+.tl-temp { font-size: 12px; font-weight: 700; fill: var(--text); }
+.tl-cols { display: flex; list-style: none; margin: 0; padding: 0; }
+.tl-col {
+  width: 68px; flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 6px 0; border-radius: 14px;
+}
+.tl-hour { height: 22px; font-size: 0.85rem; font-weight: 700; color: var(--text-soft); }
+.tl-icon { height: 46px; display: flex; align-items: center; }
+.tl-line-space { height: 74px; }
+.tl-uv { min-width: 38px; text-align: center; padding: 2px 6px; border-radius: 999px; color: #fff; font-size: 0.8rem; font-weight: 800; }
+.tl-uv.tl-missing { background: #d7dee5; color: var(--text-soft); }
+.tl-rain { height: 52px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; margin-top: 6px; }
+.tl-rain-bar { width: 14px; background: var(--rain); border-radius: 4px 4px 0 0; opacity: 0.75; }
+.tl-rain-text { font-size: 0.75rem; color: var(--rain); font-weight: 700; }
+.tl-col.is-high-uv { background: linear-gradient(180deg, rgba(238, 122, 43, 0.06), rgba(220, 59, 59, 0.16)); }
+.tl-col.is-current { outline: 2.5px solid var(--accent); background-color: rgba(47, 128, 201, 0.1); }
+.tl-col.is-current .tl-hour { color: var(--accent); }
+.legend-band { display: inline-block; width: 18px; height: 10px; border-radius: 3px; vertical-align: middle; background: rgba(220, 59, 59, 0.25); }
+.tl-key { margin: 8px 0 0; }
+
+/* ===== גרף UV שעתי ===== */
+.uv-chart svg { width: 100%; height: auto; }
+.chart-hour { font-size: 11px; fill: var(--text-soft); }
+.chart-now { fill: rgba(47, 128, 201, 0.12); stroke: var(--accent); stroke-width: 1.5; }
+.chart-now-label { font-size: 11px; font-weight: 800; fill: var(--accent); }
+.chart-guide { stroke: #c0392b; stroke-dasharray: 4 4; stroke-width: 1; opacity: 0.6; }
+.chart-guide-label { font-size: 10px; fill: #c0392b; }
+
+/* ===== תחזית 7 ימים ===== */
+.forecast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.fc-day { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.55); text-align: center; }
+.fc-name { font-weight: 800; }
+.fc-temps strong { font-size: 1.15rem; }
+.fc-uv { font-size: 0.78rem; font-weight: 800; }
+.fc-rain { font-size: 0.8rem; color: var(--rain); display: inline-flex; align-items: center; gap: 2px; }
+
+/* ===== רשימת עובדות (אתמול, שמש) ===== */
+.facts { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.facts li { display: flex; align-items: center; gap: 8px; }
+.facts li strong { margin-inline-start: auto; }
+.past-badge { font-size: 0.78rem; font-weight: 700; background: #e7ecf2; color: #4a5d70; padding: 3px 10px; border-radius: 999px; }
+.compare-main { font-size: 1.15rem; font-weight: 700; margin: 0 0 4px; }
+
+/* ===== טיימר קרם הגנה ===== */
+.timer-display { font-size: 2.6rem; font-weight: 800; letter-spacing: 1px; direction: ltr; text-align: center; color: var(--text-soft); margin: 8px 0; }
+.timer-display.running { color: var(--accent); }
+.timer-buttons { display: flex; gap: 10px; justify-content: center; }
+
+/* ===== התראה בתוך הדף ===== */
+.toast {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50;
+  background: #fff8e1; border: 2px solid #e8b923; color: var(--text);
+  padding: 14px 22px; border-radius: 16px; box-shadow: var(--shadow); font-weight: 700;
+}
+
+/* ===== בורר ערים ===== */
+.city-picker { border: 0; border-radius: var(--radius); padding: 24px; width: min(460px, 92vw); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); font-family: var(--font); }
+.city-picker::backdrop { background: rgba(20, 40, 60, 0.35); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.city-picker h2 { margin-bottom: 16px; }
+.city-picker-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.city-option { padding: 14px; border-radius: 14px; border: 1px solid #d5e2ee; background: #f4f9fd; font-size: 1.05rem; font-weight: 700; cursor: pointer; color: var(--text); }
+.city-option:hover { background: #e3f0fb; border-color: var(--accent); }
+.city-option-gps { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; background: #e8f3fc; color: var(--accent); }
+
+/* ===== טעינה ושגיאה ===== */
+.state-view { text-align: center; padding: 50px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.loading-cloud { position: relative; width: 120px; height: 64px; animation: float 2.5s ease-in-out infinite; }
+.loading-cloud span { position: absolute; background: #fff; border-radius: 50%; box-shadow: 0 6px 20px rgba(30, 70, 110, 0.15); }
+.loading-cloud span:nth-child(1) { width: 56px; height: 56px; left: 14px; bottom: 0; }
+.loading-cloud span:nth-child(2) { width: 70px; height: 70px; left: 42px; bottom: 6px; }
+.loading-cloud span:nth-child(3) { width: 46px; height: 46px; right: 0; bottom: 0; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+
+@media (max-width: 760px) {
+  .forecast { grid-template-columns: repeat(7, 92px); overflow-x: auto; padding-bottom: 6px; }
+  .city-picker-list { grid-template-columns: 1fr 1fr; }
+  .gauge-value { font-size: 2.8rem; }
+}

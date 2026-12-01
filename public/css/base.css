@@ -1,0 +1,132 @@
+/* בסיס: צבעים, גופנים, רקע לפי סצנה, כרטיסי זכוכית */
+
+:root {
+  /* צבעי רמות UV (לפי WHO, עם אדום עז במקום סגול לרמה קיצונית) */
+  --uv-low: #2fae8f;
+  --uv-moderate: #d9a514;
+  --uv-high: #ee7a2b;
+  --uv-very-high: #dc3b3b;
+  --uv-extreme: #a50d27;
+
+  /* צבעי עומס חום */
+  --heat-caution: #d9a514;
+  --heat-extreme-caution: #ee7a2b;
+  --heat-danger: #dc3b3b;
+  --heat-extreme-danger: #a50d27;
+  --warn-weather: #4f63c9;
+
+  /* צבעי בסיס */
+  --text: #17293b;
+  --text-soft: #4a5d70;
+  --accent: #2f80c9;
+  --rain: #3b8fe0;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --shadow: 0 8px 30px rgba(30, 70, 110, 0.12);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --gap: 18px;
+  --font: 'Assistant', 'Heebo', 'Segoe UI', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  background: #cfe8fb;
+}
+
+a { color: var(--accent); }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+button { font-family: inherit; }
+img, svg { display: block; }
+
+/* ===== שמיים לפי סצנה (בשלב 4 יתווספו אנימציות) ===== */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #8ecdf7 0%, #c4e5fb 55%, #eef8ff 100%);
+  transition: background 0.8s ease;
+}
+[data-scene="partly_cloudy"] .sky { background: linear-gradient(180deg, #9bcff2 0%, #cfe7f8 60%, #f1f8fd 100%); }
+[data-scene="overcast"] .sky { background: linear-gradient(180deg, #a9b8c7 0%, #cdd7e1 60%, #e9eef3 100%); }
+[data-scene="fog"] .sky { background: linear-gradient(180deg, #c4ccd4 0%, #dde2e7 60%, #f0f2f4 100%); }
+[data-scene="drizzle"] .sky,
+[data-scene="rain"] .sky { background: linear-gradient(180deg, #8195ab 0%, #b2c1d0 60%, #dbe3ea 100%); }
+[data-scene="heavy_rain"] .sky,
+[data-scene="thunderstorm"] .sky { background: linear-gradient(180deg, #5d6d82 0%, #8c9bad 60%, #c3ccd6 100%); }
+[data-scene="snow"] .sky { background: linear-gradient(180deg, #c9d9ea 0%, #e3edf6 60%, #f8fbfe 100%); }
+[data-day="false"] .sky { background: linear-gradient(180deg, #1c2a4a 0%, #34466e 60%, #56688f 100%); }
+[data-day="false"][data-scene="overcast"] .sky,
+[data-day="false"][data-scene="rain"] .sky,
+[data-day="false"][data-scene="heavy_rain"] .sky,
+[data-day="false"][data-scene="thunderstorm"] .sky { background: linear-gradient(180deg, #232a38 0%, #3a4456 60%, #586275 100%); }
+
+/* ===== כרטיס זכוכית ===== */
+.card {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+/* בלילה הרקע כהה - הכרטיסים פחות שקופים כדי שהטקסט יישאר קריא */
+[data-day="false"] .card { background: rgba(255, 255, 255, 0.88); }
+
+.card h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; }
+.card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.card-title-row h2 { margin: 0; }
+
+.muted { color: var(--text-soft); }
+.small { font-size: 0.88rem; }
+.missing { color: var(--text-soft); font-style: italic; }
+
+/* "שעת זהב" - תמיד בטקסט זהב עם ניצוץ עדין */
+.gold {
+  background: linear-gradient(100deg, #9a6b05 0%, #d4a017 30%, #ffe27a 50%, #d4a017 70%, #9a6b05 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+/* טקסט רמה בצבע הרמה (תמיד יחד עם תווית מילולית) */
+.level-text { font-weight: 800; }
+
+/* כפתורים */
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+.btn:hover { filter: brightness(1.07); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #1b5fa0; outline-offset: 2px; }
+.btn-ghost { background: rgba(255, 255, 255, 0.7); color: var(--text); border: 1px solid #c9d8e6; }
+.btn-danger { background: #c4473f; }
+
+/* מעבר עמוד עדין */
+.page-enter { animation: fade-in 0.35s ease both; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* כיבוד העדפת "פחות תנועה" */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
