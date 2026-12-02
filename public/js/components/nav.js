@@ -4,8 +4,8 @@ import { uiIcon } from '../icons.js';
 const LINKS = [
   { path: '/', label: 'ראשי', icon: 'home' },
   { path: '/weather', label: 'מזג אוויר', icon: 'weather' },
-  { path: '/uv', label: 'קרינת UV', icon: 'uv' },
-  { path: '/about', label: 'אודות', icon: 'about' }
+  { path: '/uv', label: 'קרינת UV', icon: 'uv' }
+  // אודות לא בתפריט: מגיעים אליו מעמוד הפתיחה
 ];
 
 export function renderNav(nav, currentPath, cityKey) {

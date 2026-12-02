@@ -10,7 +10,10 @@
   border: 1px solid var(--glass-border);
   border-radius: 999px;
   box-shadow: var(--shadow);
+  transition: top 0.35s ease, opacity 0.35s ease;
 }
+/* בגלילה למטה הפס מתחבא כדי לא להסתיר את שם העיר והתוכן; בגלילה למעלה הוא חוזר */
+.site-bar.bar-hidden { top: -90px; opacity: 0; pointer-events: none; }
 
 /* הלוגו: סמל שמש זורחת מעל קשת של מד UV, ושם האתר */
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; padding-inline-end: 8px; border-radius: 999px; }
@@ -45,6 +48,8 @@ body[data-page="welcome"] .site-bar { display: none; }
 @media (max-width: 760px) {
   /* בלי טשטוש כאן: טשטוש על הפס היה "תופס" את הניווט הקבוע ומושך אותו למעלה */
   .site-bar { top: 8px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* בנייד הניווט התחתון יושב בתוך הפס, לכן מזיזים רק את הפס ולא מעלימים אותו */
+  .site-bar.bar-hidden { top: -80px; opacity: 1; pointer-events: auto; }
   .site-bar .main-nav { position: fixed; background: var(--bar-bg); border-top: 1px solid var(--glass-border); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
   .brand-text strong { font-size: 0.95rem; }
   .back-btn { padding: 0 12px 0 8px; font-size: 0.85rem; }

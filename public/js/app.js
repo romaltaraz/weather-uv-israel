@@ -3,6 +3,7 @@ import { fetchWeather } from './api.js';
 import { initialCity, saveCity, requestGps } from './location.js';
 import { renderCityHeader, setupCityPicker } from './components/city-header.js';
 import { renderNav } from './components/nav.js';
+import { initSiteBar } from './components/site-bar.js';
 import { initSunscreenTimer } from './components/sunscreen-timer.js';
 import { updateBackground } from './background/scene.js';
 import { initCardGlow } from './effects.js';
@@ -148,6 +149,7 @@ document.querySelector('[data-skip]')?.addEventListener('click', (event) => {
 setupCityPicker(chooseCity);
 initSunscreenTimer();
 initCardGlow();
+initSiteBar();
 state.manualCity = initialCity(parseHash().city);
 // כניסה לכתובת האתר בלי עמוד מסוים: מתחילים בעמוד הפתיחה (הנתונים נטענים ברקע)
 if (!location.hash) history.replaceState(null, '', '#/welcome');
