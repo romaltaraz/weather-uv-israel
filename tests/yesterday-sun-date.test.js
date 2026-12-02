@@ -50,15 +50,15 @@ test('אתמול לא מתערבב עם התחזית', () => {
   assert.equal(weather.yesterday_daily.date, '2026-07-14');
 });
 
-test('שעת זהב בקירוב', () => {
+test('שעת זהב בקירוב: שעה אחת לפני השקיעה בלבד', () => {
   const sun = computeSun('2026-07-15T05:45', '2026-07-15T19:48');
   assert.equal(sun.sunrise, '05:45');
   assert.equal(sun.sunset, '19:48');
-  assert.deepEqual(sun.golden_morning, { from: '05:45', to: '06:45' });
-  assert.deepEqual(sun.golden_evening, { from: '18:48', to: '19:48' });
+  assert.deepEqual(sun.golden_hour, { from: '18:48', to: '19:48' });
+  assert.equal(sun.golden_morning, undefined);
   const missing = computeSun(null, null);
   assert.equal(missing.sunrise, null);
-  assert.equal(missing.golden_evening, null);
+  assert.equal(missing.golden_hour, null);
 });
 
 test('יום בשבוע, תאריך ושעה מזמן מקומי', () => {

@@ -26,6 +26,7 @@ body[data-page="welcome"] .story-chapter[data-chapter="0"] { min-height: 100vh; 
 .story-card h1.story-title { font-size: clamp(2.8rem, 7vw, 4.6rem); }
 .story-card .story-title span { display: block; font-weight: 300; color: var(--text-soft); font-size: 0.7em; margin-top: 4px; }
 .story-text { font-size: 1.08rem; line-height: 1.7; margin: 0; }
+.story-lines { margin: 14px 0 0; color: var(--text-soft); line-height: 1.7; }
 
 .story-features { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; text-align: start; }
 .story-features li { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--tint); }

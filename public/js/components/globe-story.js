@@ -17,28 +17,30 @@ const MOBILE_POSITIONS = [
   { left: 50, top: 50, scale: 2.4 }
 ];
 
+// label: שם הפרק לקוראי מסך ולנקודות הניווט (לא מוצג על המסך)
 const CHAPTERS = [
   {
     label: 'פתיחה', title: 'מזג אוויר וקרינה', subtitle: 'בכל מקום בישראל', align: 'start',
-    text: 'האתר מראה את מזג האוויר ואת רמת קרינת ה-UV במיקום שלכם, ואומר בעברית פשוטה איך להתגונן מהשמש היום.',
+    text: 'קבלו תמונת מצב עדכנית של מזג האוויר ומדד קרינת ה-UV במיקומכם, לצד המלצות להתנהלות נכונה ולהגנה מפני השמש לאורך היום.',
     actions: [{ label: 'לתחזית עכשיו', href: '#/now', primary: true }, { label: 'אודות', href: '#/about' }]
   },
   {
-    badge: 'נתונים אמיתיים', title: 'נתונים מכל העולם', align: 'center',
-    text: 'הנתונים מגיעים מ-Open-Meteo, שמחבר מודלים של שירותי מזג אוויר לאומיים מכל העולם. כשחסר נתון, כתוב "אין נתון". האתר לא ממציא ערכים.'
+    label: 'נתונים', title: 'נתונים מכל העולם', align: 'center',
+    text: 'הנתונים מבוססים על Open-Meteo, המשלב מודלים של שירותי מזג אוויר לאומיים מרחבי העולם. במקרה של מידע חסר, תוצג ההודעה "אין נתון". האתר אינו ממציא או משלים נתונים.'
   },
   {
-    badge: 'איך זה עובד', title: 'חישובים בקוד', subtitle: 'ו-AI רק לניסוח', align: 'start',
-    text: 'כל מה שקשור לבטיחות מחושב בקוד קבוע. הבינה המלאכותית רק מנסחת טקסט קצר, וכל טקסט נבדק לפני שהוא מוצג.',
+    label: 'חישובים', title: 'חישובים בקוד', subtitle: 'AI לניסוח בלבד', align: 'start',
+    text: 'כל חישובי הבטיחות מתבצעים בקוד לפי כללים קבועים. הבינה המלאכותית משמשת לניסוח בלבד, וכל טקסט נבדק לפני הצגתו.',
     features: [
-      ['רמות UV לפי WHO', 'הצבעים וכללי ההגנה לכל רמה כתובים בקוד ולא נוצרים על ידי AI.'],
-      ['אזהרות חום וגשם', 'מחושבות מהנתונים לפי ספים קבועים וידועים.'],
-      ['AI שנבדק', 'טקסט שלא עובר את הבדיקה מוחלף בטקסט קבוע, וליד כל טקסט כתוב מאיפה הגיע.']
+      ['רמות UV לפי WHO', 'סיווג הרמות, הצבעים והנחיות ההגנה מוגדרים בקוד ואינם נקבעים על ידי AI.'],
+      ['אזהרות חום וגשם', 'מחושבות מנתוני מזג האוויר לפי ספים מוגדרים מראש.'],
+      ['בקרת AI', 'טקסט שאינו עובר את הבדיקה מוחלף בנוסח קבוע. מקור המידע מצוין לצד כל טקסט.']
     ]
   },
   {
-    badge: 'הצוות', title: 'פרויקט בקורס', subtitle: 'מערכות מידע', align: 'center',
-    text: 'נבנה בהנדסת תעשייה וניהול, אוניברסיטת בן-גוריון: רום אלטרץ, קורל ועקנין, נועה שיפרין ואבישג סבן.',
+    label: 'הצוות', title: 'הצוות', align: 'center',
+    text: 'רום אלטרץ | קורל ועקנין | נועה שיפרין | אבישג סבן',
+    lines: ['הפרויקט פותח במסגרת קורס מערכות מידע', 'המחלקה להנדסת תעשייה וניהול', 'אוניברסיטת בן-גוריון'],
     actions: [{ label: 'לתחזית עכשיו', href: '#/now', primary: true }, { label: 'לקרינת UV', href: '#/uv' }]
   }
 ];
@@ -55,11 +57,11 @@ function renderChapter(c, i) {
     ? `<ul class="story-features">${c.features.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ul>`
     : '';
   const actions = c.actions ? `<div class="story-actions">${c.actions.map(renderAction).join('')}</div>` : '';
-  return `<section class="story-chapter align-${c.align}" id="chapter-${i}" data-chapter="${i}" aria-label="${c.badge || c.label}">
+  return `<section class="story-chapter align-${c.align}" id="chapter-${i}" data-chapter="${i}" aria-label="${c.label}">
     <div class="card story-card">
-      ${c.badge ? `<span class="story-badge">${c.badge}</span>` : ''}
       ${i === 0 ? '<h1' : '<h2'} class="story-title">${c.title}${c.subtitle ? `<span>${c.subtitle}</span>` : ''}${i === 0 ? '</h1>' : '</h2>'}
       <p class="story-text">${c.text}</p>
+      ${c.lines ? `<p class="story-lines">${c.lines.join('<br>')}</p>` : ''}
       ${features}${actions}
     </div>
   </section>`;
@@ -67,7 +69,7 @@ function renderChapter(c, i) {
 
 export function renderGlobeStory() {
   const dots = CHAPTERS.map((c, i) =>
-    `<li><button type="button" class="story-dot" data-dot="${i}" aria-label="מעבר לפרק: ${c.badge || c.label}"><span class="story-dot-label">${c.badge || c.label}</span></button></li>`
+    `<li><button type="button" class="story-dot" data-dot="${i}" aria-label="מעבר לפרק: ${c.label}"></button></li>`
   ).join('');
   return `<div class="story" data-story>
     <div class="story-progress" aria-hidden="true"><span></span></div>

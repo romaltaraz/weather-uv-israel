@@ -42,9 +42,8 @@ export function renderSun(sun) {
     <ul class="facts">
       <li>${uiIcon('sunrise')} <span class="muted">זריחה</span> <strong>${sun.sunrise ? esc(sun.sunrise) : MISSING}</strong></li>
       <li>${uiIcon('sunset')} <span class="muted">שקיעה</span> <strong>${sun.sunset ? esc(sun.sunset) : MISSING}</strong></li>
-      <li><span class="gold">שעת זהב</span> <span class="muted">בבוקר</span> <strong>${range(sun.golden_morning)}</strong></li>
-      <li><span class="gold">שעת זהב</span> <span class="muted">בערב</span> <strong>${range(sun.golden_evening)}</strong></li>
+      <li><span class="gold">שעת זהב</span> <strong>${range(sun.golden_hour)}</strong></li>
     </ul>
-    <p class="small muted">שעת הזהב מחושבת בקירוב: השעה הראשונה אחרי הזריחה והשעה האחרונה לפני השקיעה.</p>
+    <p class="small muted">שעת הזהב (Golden Hour) מחושבת בקירוב: השעה האחרונה לפני השקיעה.</p>
   </section>`;
 }

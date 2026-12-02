@@ -60,8 +60,9 @@ test('קואורדינטות לא תקינות', () => {
 });
 
 test('עיר קרובה רק בתוך 15 ק"מ', () => {
-  assert.equal(nearestCity(32.1, 34.8).key, 'tel-aviv');
-  assert.equal(nearestCity(30.6, 34.8), null); // מצפה רמון - רחוק מכולן
+  assert.equal(nearestCity(32.08, 34.78).key, 'tel-aviv');
+  assert.equal(nearestCity(32.1, 34.8).key, 'ramat-gan'); // עכשיו כל הערים ברשימה, גם רמת גן
+  assert.equal(nearestCity(30.2, 34.9), null); // באמצע הנגב - רחוק מכל העיירות
 });
 
 test('כותרות IP חסרות או שבורות', () => {

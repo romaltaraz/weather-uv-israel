@@ -43,7 +43,7 @@ export function renderAbout() {
 
     <section class="card about">
       <h2><span class="gold">שעת זהב</span></h2>
-      <p>מחושבת בקירוב: השעה הראשונה אחרי הזריחה והשעה האחרונה לפני השקיעה.</p>
+      <p>שעת הזהב (Golden Hour) היא השעה האחרונה לפני השקיעה, ומחושבת בקירוב לפי שעת השקיעה.</p>
     </section>
 
     <section class="card about">

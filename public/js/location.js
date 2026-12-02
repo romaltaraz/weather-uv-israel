@@ -1,17 +1,11 @@
 // מיקום בצד הדפדפן: העיר שנבחרה ידנית (נשמרת ב-URL וב-localStorage) ומיקום GPS
 
+import { CITIES } from './cities-data.js';
+
 const STORAGE_KEY = 'weather-uv:city';
 
-export const CITY_OPTIONS = [
-  { key: 'tel-aviv', name: 'תל אביב-יפו' },
-  { key: 'jerusalem', name: 'ירושלים' },
-  { key: 'haifa', name: 'חיפה' },
-  { key: 'beer-sheva', name: 'באר שבע' },
-  { key: 'eilat', name: 'אילת' },
-  { key: 'tiberias', name: 'טבריה' },
-  { key: 'ashdod', name: 'אשדוד' },
-  { key: 'netanya', name: 'נתניה' }
-];
+// כל הערים בישראל, מסודרות לפי הא"ב לבחירה ידנית
+export const CITY_OPTIONS = [...CITIES].sort((a, b) => a.name.localeCompare(b.name, 'he'));
 
 const isKnownCity = (key) => CITY_OPTIONS.some((c) => c.key === key);
 

@@ -115,7 +115,13 @@
 html:has(.city-picker[open]) { overflow: hidden; }
 .city-picker::backdrop { background: rgba(8, 18, 48, 0.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .city-picker h2 { margin-bottom: 16px; font-size: 1.15rem; font-weight: 600; }
-.city-picker-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.city-picker-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+/* רשימת כל הערים: נגללת בתוך החלון */
+.city-picker-cities { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: min(46vh, 420px); overflow-y: auto; overscroll-behavior: contain; padding-inline-end: 4px; }
+.city-search { min-height: 44px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--glass-border); background: var(--glass-strong); color: var(--text); font: inherit; font-size: 1rem; }
+.city-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.city-search-empty { margin: 0; text-align: center; color: var(--text-soft); }
+.city-option[hidden] { display: none; }
 .city-option { min-height: 44px; padding: 11px 14px; transition: background-color 0.2s ease; border-radius: 14px; border: 1px solid var(--glass-border); background: var(--tint); font-size: 0.98rem; font-weight: 500; cursor: pointer; color: var(--text); text-align: start; }
 .city-option:hover { background: var(--glass-strong); border-color: var(--text-soft); }
 .city-option-gps { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--accent); }
@@ -131,6 +137,6 @@ html:has(.city-picker[open]) { overflow: hidden; }
 
 @media (max-width: 760px) {
   .forecast { grid-template-columns: repeat(7, 86px); overflow-x: auto; padding-bottom: 6px; }
-  .city-picker-list { grid-template-columns: 1fr 1fr; }
+  .city-picker-cities { max-height: 42vh; }
   .gauge-value { font-size: 2.8rem; }
 }
