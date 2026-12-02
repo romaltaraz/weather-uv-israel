@@ -17,12 +17,12 @@ import { renderWelcome, afterRenderWelcome } from './pages/welcome.js';
 
 const PAGES = {
   // הדף הראשי (דף הנחיתה) הוא עמוד הפתיחה עם הגלובוס
-  '/': { render: renderWelcome, after: afterRenderWelcome, title: 'ברוכים הבאים', noData: true },
-  '/now': { render: renderHome, title: 'עכשיו' },
+  '/': { render: renderWelcome, after: afterRenderWelcome, title: 'דף ראשי', noData: true },
+  '/now': { render: renderHome, title: 'סקירה כללית' },
   '/weather': { render: renderWeather, title: 'מזג אוויר' },
   '/uv': { render: renderUv, after: afterRenderUv, title: 'קרינת UV' },
   '/about': { render: renderAbout, title: 'אודות', noData: true },
-  '/welcome': { render: renderWelcome, after: afterRenderWelcome, title: 'ברוכים הבאים', noData: true } // כתובת ישנה
+  '/welcome': { render: renderWelcome, after: afterRenderWelcome, title: 'דף ראשי', noData: true } // כתובת ישנה
 };
 
 // המצב של האתר

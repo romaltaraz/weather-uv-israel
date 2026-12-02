@@ -2,7 +2,7 @@
 import { uiIcon } from '../icons.js';
 
 const LINKS = [
-  { path: '/now', label: 'עכשיו', icon: 'home' },
+  { path: '/now', label: 'סקירה כללית', icon: 'home' },
   { path: '/weather', label: 'מזג אוויר', icon: 'weather' },
   { path: '/uv', label: 'קרינת UV', icon: 'uv' }
   // אודות לא בתפריט: מגיעים אליו מעמוד הפתיחה

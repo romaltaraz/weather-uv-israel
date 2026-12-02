@@ -19,7 +19,7 @@ const MOBILE_POSITIONS = [
 
 const CHAPTERS = [
   {
-    badge: 'ברוכים הבאים', title: 'מזג אוויר וקרינה', subtitle: 'בכל מקום בישראל', align: 'start',
+    label: 'פתיחה', title: 'מזג אוויר וקרינה', subtitle: 'בכל מקום בישראל', align: 'start',
     text: 'האתר מראה את מזג האוויר ואת רמת קרינת ה-UV במיקום שלכם, ואומר בעברית פשוטה איך להתגונן מהשמש היום.',
     actions: [{ label: 'לתחזית עכשיו', href: '#/now', primary: true }, { label: 'אודות', href: '#/about' }]
   },
@@ -55,9 +55,9 @@ function renderChapter(c, i) {
     ? `<ul class="story-features">${c.features.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ul>`
     : '';
   const actions = c.actions ? `<div class="story-actions">${c.actions.map(renderAction).join('')}</div>` : '';
-  return `<section class="story-chapter align-${c.align}" id="chapter-${i}" data-chapter="${i}" aria-label="${c.badge}">
+  return `<section class="story-chapter align-${c.align}" id="chapter-${i}" data-chapter="${i}" aria-label="${c.badge || c.label}">
     <div class="card story-card">
-      <span class="story-badge">${c.badge}</span>
+      ${c.badge ? `<span class="story-badge">${c.badge}</span>` : ''}
       ${i === 0 ? '<h1' : '<h2'} class="story-title">${c.title}${c.subtitle ? `<span>${c.subtitle}</span>` : ''}${i === 0 ? '</h1>' : '</h2>'}
       <p class="story-text">${c.text}</p>
       ${features}${actions}
@@ -67,7 +67,7 @@ function renderChapter(c, i) {
 
 export function renderGlobeStory() {
   const dots = CHAPTERS.map((c, i) =>
-    `<li><button type="button" class="story-dot" data-dot="${i}" aria-label="מעבר לפרק: ${c.badge}"><span class="story-dot-label">${c.badge}</span></button></li>`
+    `<li><button type="button" class="story-dot" data-dot="${i}" aria-label="מעבר לפרק: ${c.badge || c.label}"><span class="story-dot-label">${c.badge || c.label}</span></button></li>`
   ).join('');
   return `<div class="story" data-story>
     <div class="story-progress" aria-hidden="true"><span></span></div>
