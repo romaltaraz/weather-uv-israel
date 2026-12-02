@@ -21,7 +21,7 @@ const CHAPTERS = [
   {
     badge: 'ברוכים הבאים', title: 'מזג אוויר וקרינה', subtitle: 'בכל מקום בישראל', align: 'start',
     text: 'האתר מראה את מזג האוויר ואת רמת קרינת ה-UV במיקום שלכם, ואומר בעברית פשוטה איך להתגונן מהשמש היום.',
-    actions: [{ label: 'כניסה לאתר', href: '#/', primary: true }, { label: 'גללו לסיור', target: 'chapter-1' }]
+    actions: [{ label: 'לתחזית עכשיו', href: '#/', primary: true }, { label: 'אודות', href: '#/about' }]
   },
   {
     badge: 'נתונים אמיתיים', title: 'נתונים מכל העולם', align: 'center',
@@ -77,6 +77,10 @@ export function renderGlobeStory() {
   </div>`;
 }
 
+// מעבר רך בין שני מספרים (t בין 0 ל-1)
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = (t) => t * t * (3 - 2 * t); // מאט בהתחלה ובסוף
+
 // מפעיל את הסיור אחרי שהעמוד צויר. מנקה את עצמו כשעוברים לעמוד אחר
 export function initGlobeStory(main) {
   const story = main.querySelector('[data-story]');
@@ -85,43 +89,71 @@ export function initGlobeStory(main) {
   const dots = [...story.querySelectorAll('[data-dot]')];
   const globe = story.querySelector('.story-globe');
   const bar = story.querySelector('.story-progress span');
+  const last = chapters.length - 1;
   let active = -1;
-  let ticking = false;
+  let target = null;   // איפה הגלובוס צריך להיות לפי הגלילה
+  let current = null;  // איפה הוא עכשיו (מתקרב ליעד בהדרגה)
+  let running = false;
 
-  function update() {
-    ticking = false;
-    if (!document.body.contains(story)) return window.removeEventListener('scroll', onScroll);
+  // מיקום הגלובוס לפי הגלילה: באמצע בין שני פרקים - באמצע הדרך ביניהם
+  function readScroll() {
+    if (!document.body.contains(story)) { window.removeEventListener('scroll', onScroll); return false; }
     const box = story.getBoundingClientRect();
     const center = window.innerHeight / 2;
-    // התקדמות: 0 בתחילת הסיור, 1 בסופו
     const progress = Math.min(Math.max(-box.top / (box.height - window.innerHeight), 0), 1);
     bar.style.transform = `scaleX(${progress})`;
     story.classList.toggle('in-view', box.top < center && box.bottom > center);
 
-    // הפרק הפעיל: זה שהמרכז שלו הכי קרוב למרכז המסך
-    let best = 0;
-    let bestDistance = Infinity;
-    chapters.forEach((ch, i) => {
-      const r = ch.getBoundingClientRect();
-      const distance = Math.abs(r.top + r.height / 2 - center);
-      if (distance < bestDistance) { bestDistance = distance; best = i; }
-    });
-    if (best === active) return;
-    active = best;
-    const p = (window.innerWidth <= 760 ? MOBILE_POSITIONS : POSITIONS)[best];
-    globe.style.transform = `translate3d(${p.left}vw, ${p.top}vh, 0) translate3d(-50%, -50%, 0) scale(${p.scale})`;
-    globe.classList.toggle('backdrop', best === POSITIONS.length - 1);
-    dots.forEach((d, i) => d.toggleAttribute('aria-current', i === best));
+    // מספר פרק "שבור": 1.5 = באמצע בין פרק 1 לפרק 2
+    const centers = chapters.map((ch) => { const r = ch.getBoundingClientRect(); return r.top + r.height / 2; });
+    let f = 0;
+    if (center >= centers[last]) f = last;
+    else if (center > centers[0]) {
+      const i = centers.findIndex((c, k) => center >= c && center < centers[k + 1]);
+      f = i + (center - centers[i]) / (centers[i + 1] - centers[i]);
+    }
+    const list = window.innerWidth <= 760 ? MOBILE_POSITIONS : POSITIONS;
+    const i = Math.min(Math.floor(f), last - 1);
+    const t = ease(Math.min(Math.max(f - i, 0), 1));
+    const a = list[i];
+    const b = list[i + 1];
+    target = {
+      left: mix(a.left, b.left, t), top: mix(a.top, b.top, t), scale: mix(a.scale, b.scale, t),
+      alpha: f > last - 1 ? mix(1, 0.4, t) : 1 // בפרק האחרון הגלובוס נהיה רקע שקוף
+    };
+    if (!current) current = { ...target };
+
+    const nearest = Math.round(f);
+    if (nearest !== active) {
+      active = nearest;
+      dots.forEach((d, k) => d.toggleAttribute('aria-current', k === nearest));
+    }
+    return true;
+  }
+
+  // כל פריים: הגלובוס מתקרב קצת ליעד, כך שהתנועה רכה גם בגלילה מהירה
+  function frame() {
+    let moving = false;
+    for (const key of Object.keys(target)) {
+      const diff = target[key] - current[key];
+      current[key] += diff * 0.08;
+      if (Math.abs(diff) > 0.001) moving = true;
+    }
+    globe.style.transform = `translate3d(${current.left}vw, ${current.top}vh, 0) translate3d(-50%, -50%, 0) scale(${current.scale})`;
+    globe.style.setProperty('--globe-alpha', current.alpha.toFixed(3));
+    running = moving;
+    if (moving) requestAnimationFrame(frame);
   }
 
   function onScroll() {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    if (!readScroll()) return;
+    if (!running) { running = true; requestAnimationFrame(frame); }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => { active = -1; onScroll(); }, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   dots.forEach((d) => d.addEventListener('click', () => scrollToElement(chapters[Number(d.dataset.dot)])));
   story.querySelectorAll('[data-story-goto]').forEach((b) =>
     b.addEventListener('click', () => scrollToElement(document.getElementById(b.dataset.storyGoto))));
-  update();
+  onScroll();
 }

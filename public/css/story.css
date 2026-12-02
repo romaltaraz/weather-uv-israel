@@ -39,21 +39,22 @@ body[data-page="welcome"] .story-chapter[data-chapter="0"] { min-height: 100vh; 
 /* הגלובוס: קבוע במסך, נראה רק כשהסיור במרכז המסך */
 .story-globe {
   position: fixed; top: 0; left: 0; z-index: 1; pointer-events: none;
-  opacity: 0; transition: transform 1.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s ease;
+  opacity: 0; transition: opacity 0.6s ease; will-change: transform;
   transform: translate3d(24vw, 52vh, 0) translate3d(-50%, -50%, 0) scale(1.4);
 }
 .story.in-view .story-globe { opacity: 0.95; }
-.story.in-view .story-globe.backdrop { opacity: 0.35; }
 .globe {
   width: 250px; height: 250px; border-radius: 50%;
   background: url('/img/earth.jpg') 0 0 / auto 100% repeat-x;
-  animation: earth-rotate 40s linear infinite;
+  animation: earth-rotate 24s linear infinite;
+  opacity: var(--globe-alpha, 1);
   /* צללים פנימיים שיוצרים מראה של כדור, והילה כחולה של אטמוספרה */
   box-shadow: 0 30px 60px -20px rgba(20, 40, 90, 0.45), 0 0 40px rgba(80, 150, 255, 0.3),
     -5px 0 8px #c3f4ff inset, 15px 2px 25px rgba(0, 0, 0, 0.55) inset,
     -24px -2px 34px #c3f4ff88 inset, 250px 0 44px rgba(0, 0, 0, 0.25) inset, 150px 0 38px rgba(0, 0, 0, 0.35) inset;
 }
 @keyframes earth-rotate { to { background-position: -500px 0; } }
+@keyframes earth-rotate-sm { to { background-position: -320px 0; } }
 
 /* פס התקדמות דק בראש המסך */
 .story-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; opacity: 0; transition: opacity 0.3s; }
@@ -84,12 +85,14 @@ body[data-page="welcome"] .story-chapter[data-chapter="0"] { min-height: 100vh; 
 @media (max-width: 760px) {
   .story-chapter { min-height: 86vh; justify-content: flex-end !important; padding-bottom: 12vh; }
   .story-nav { display: none; }
-  .globe { width: 160px; height: 160px; background-size: auto 100%; }
-  @keyframes earth-rotate { to { background-position: -320px 0; } }
+  .globe { width: 160px; height: 160px; animation-name: earth-rotate-sm; }
   .story.in-view .story-globe { opacity: 0.85; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .globe { animation: none; }
-  .story-globe, .story-progress span { transition: none; }
+  /* הגלובוס ממשיך להסתובב לאט גם כשהמחשב מוגדר ל"פחות אנימציות" - זו תנועה עדינה ורציפה */
+  .globe { animation: earth-rotate 24s linear infinite !important; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  .globe { animation-name: earth-rotate-sm !important; }
 }
