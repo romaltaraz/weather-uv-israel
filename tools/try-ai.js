@@ -1,0 +1,58 @@
+// כלי בדיקה ל-AI: שולח את אותה בקשה לכל ספק שמוגדר ב-.env (NVIDIA ואז Gemini)
+// ומדפיס מה קרה: האם הייתה תשובה, כמה זמן לקח, והאם הטקסט עבר את הבדיקה.
+// הרצה: node tools/try-ai.js
+// המפתחות עצמם לא מודפסים אף פעם.
+import { readFileSync, existsSync } from 'node:fs';
+import { SYSTEM_PROMPT, USER_TEMPLATE, fillTemplate } from '../lib/ai/prompt-template.js';
+import { callChatCompletion } from '../lib/ai/client.js';
+import { parseAiJson, validateAll } from '../lib/ai/validate.js';
+import { configuredProviders, promptParams } from '../lib/ai/generate.js';
+
+// טוען את .env (כמו dev-server.js)
+if (existsSync('.env')) {
+  for (const line of readFileSync('.env', 'utf8').split(/\r?\n/)) {
+    const match = /^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/.exec(line);
+    if (!match || line.trim().startsWith('#')) continue;
+    if (process.env[match[1]] === undefined) process.env[match[1]] = match[2].replace(/^["']|["']$/g, '');
+  }
+} else {
+  console.log('לא נמצא קובץ .env בתיקייה הזאת. צריך להריץ מתוך תיקיית הפרויקט.');
+}
+
+// נתוני דוגמה קבועים: יום שמשי בתל אביב, UV גבוה
+const input = {
+  location_name: 'תל אביב', weekday: 'יום רביעי', local_time: '12:00', is_day: true,
+  condition: 'בהיר', temperature_c: 29, feels_like_c: 31, humidity_pct: 50, wind_kmh: 12, rain_prob: 0,
+  uv_index: 7, uv_label: 'גבוה', uv_level_key: 'high', is_precipitation: false,
+  protection_rules: ['מומלץ להימנע מחשיפה ישירה לשמש בשעות הצהריים.', 'הגנה מלאה: קרם הגנה, כובע ומשקפי שמש.'],
+  heat_label: null
+};
+const messages = [
+  { role: 'system', content: SYSTEM_PROMPT },
+  { role: 'user', content: fillTemplate(USER_TEMPLATE, promptParams(input)) }
+];
+const ctx = { uvLevelKey: 'high', isDay: true, isPrecipitation: false, rainProb: 0 };
+
+const providers = configuredProviders(process.env);
+if (providers.length === 0) console.log('אין אף ספק AI מוגדר ב-.env (צריך כתובת, מפתח ומודל).');
+
+for (const p of providers) {
+  console.log(`\n=== ${p.name === 'primary' ? 'ספק ראשי' : 'ספק גיבוי'}: ${p.model} (${new URL(p.baseUrl).host}) ===`);
+  const started = Date.now();
+  try {
+    const raw = await callChatCompletion({ ...p, messages });
+    console.log(`תשובה התקבלה אחרי ${((Date.now() - started) / 1000).toFixed(1)} שניות`);
+    const parsed = parseAiJson(raw);
+    if (!parsed.ok) {
+      console.log('❌ התשובה לא במבנה הנכון:', parsed.reason);
+      console.log('תחילת התשובה:', raw.slice(0, 300));
+      continue;
+    }
+    for (const [field, result] of Object.entries(validateAll(parsed.data, ctx))) {
+      console.log(result.ok ? `✅ ${field}: עבר` : `❌ ${field}: נפסל - ${result.reasons.join(', ')}`);
+      if (!result.ok) console.log('   הטקסט:', parsed.data[field]);
+    }
+  } catch (error) {
+    console.log(`❌ שגיאה אחרי ${((Date.now() - started) / 1000).toFixed(1)} שניות: ${error.kind || 'error'} - ${error.message}`);
+  }
+}
