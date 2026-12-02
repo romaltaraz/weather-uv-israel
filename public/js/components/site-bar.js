@@ -1,39 +1,25 @@
-// הפס העליון נשאר תמיד במקום. כששם העיר הגדול נגלל אל מתחת לפס,
-// שם העיר מופיע בתוך הפס (במקום שם האתר) - כך הוא אף פעם לא מוסתר
-import { openPicker } from './city-header.js';
-
+// שם העיר נדבק מתחת לפס העליון, ובגלילה מתכווץ לגלולה קטנה (ראו site-bar.css).
+// כאן רק מחשבים איפה הפס נגמר, ומדליקים את מצב "מכווץ" כשהעמוד נגלל
 export function initSiteBar() {
   const bar = document.querySelector('.site-bar');
   const header = document.getElementById('city-header');
   if (!bar || !header) return;
-  const cityButton = bar.querySelector('.bar-city');
-  const cityName = bar.querySelector('.bar-city-name');
 
-  // שם העיר בפס מתעדכן בכל פעם שכותרת העיר מצוירת מחדש
-  const syncName = () => {
-    cityName.textContent = header.querySelector('.city-name-text')?.textContent || '';
+  // שם העיר נדבק בדיוק מתחת לפס, בלי לעלות עליו
+  const placeHeader = () => {
+    const barBottom = parseFloat(getComputedStyle(bar).top) + bar.offsetHeight;
+    header.style.setProperty('--city-top', `${Math.round(barBottom + 6)}px`);
   };
-  new MutationObserver(syncName).observe(header, { childList: true, subtree: true });
-  syncName();
 
-  // בודקים אם שם העיר הגדול כבר מוסתר מאחורי הפס
   let ticking = false;
   function update() {
     ticking = false;
-    const name = header.querySelector('.city-name-btn');
-    const hidden = Boolean(name) && name.getBoundingClientRect().bottom < bar.getBoundingClientRect().bottom + 4;
-    const show = hidden && cityName.textContent !== '' && document.body.dataset.page !== 'welcome';
-    bar.classList.toggle('show-city', show);
-    // קוראי מסך ומקלדת: הכפתור בפס פעיל רק כשהוא מוצג
-    cityButton.tabIndex = show ? 0 : -1;
-    cityButton.setAttribute('aria-hidden', String(!show));
-    cityButton.setAttribute('aria-label', `${cityName.textContent} - לחצו לבחירת מיקום אחר`);
+    header.classList.toggle('compact', window.scrollY > 10);
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  window.addEventListener('hashchange', onScroll);
-  cityButton.addEventListener('click', openPicker);
+  window.addEventListener('resize', () => { placeHeader(); onScroll(); }, { passive: true });
+  placeHeader();
   update();
 }

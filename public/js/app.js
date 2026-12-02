@@ -16,11 +16,13 @@ import { renderAbout } from './pages/about.js';
 import { renderWelcome, afterRenderWelcome } from './pages/welcome.js';
 
 const PAGES = {
-  '/': { render: renderHome, title: 'ראשי' },
+  // הדף הראשי (דף הנחיתה) הוא עמוד הפתיחה עם הגלובוס
+  '/': { render: renderWelcome, after: afterRenderWelcome, title: 'ברוכים הבאים', noData: true },
+  '/now': { render: renderHome, title: 'עכשיו' },
   '/weather': { render: renderWeather, title: 'מזג אוויר' },
   '/uv': { render: renderUv, after: afterRenderUv, title: 'קרינת UV' },
   '/about': { render: renderAbout, title: 'אודות', noData: true },
-  '/welcome': { render: renderWelcome, after: afterRenderWelcome, title: 'ברוכים הבאים', noData: true }
+  '/welcome': { render: renderWelcome, after: afterRenderWelcome, title: 'ברוכים הבאים', noData: true } // כתובת ישנה
 };
 
 // המצב של האתר
@@ -84,7 +86,7 @@ function render() {
   const { path } = parseHash();
   const page = PAGES[path];
   // בעמוד הפתיחה מסתירים את כותרת העיר ואת הניווט (ב-CSS)
-  document.body.dataset.page = path === '/welcome' ? 'welcome' : 'site';
+  document.body.dataset.page = page.render === renderWelcome ? 'welcome' : 'site';
   document.title = `${page.title} · מזג אוויר וקרינת UV`;
   renderNav(document.getElementById('main-nav'), path, state.manualCity);
   const header = document.getElementById('city-header');
@@ -151,6 +153,4 @@ initSunscreenTimer();
 initCardGlow();
 initSiteBar();
 state.manualCity = initialCity(parseHash().city);
-// כניסה לכתובת האתר בלי עמוד מסוים: מתחילים בעמוד הפתיחה (הנתונים נטענים ברקע)
-if (!location.hash) history.replaceState(null, '', '#/welcome');
 startLoading();

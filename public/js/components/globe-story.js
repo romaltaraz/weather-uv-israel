@@ -21,7 +21,7 @@ const CHAPTERS = [
   {
     badge: 'ברוכים הבאים', title: 'מזג אוויר וקרינה', subtitle: 'בכל מקום בישראל', align: 'start',
     text: 'האתר מראה את מזג האוויר ואת רמת קרינת ה-UV במיקום שלכם, ואומר בעברית פשוטה איך להתגונן מהשמש היום.',
-    actions: [{ label: 'לתחזית עכשיו', href: '#/', primary: true }, { label: 'אודות', href: '#/about' }]
+    actions: [{ label: 'לתחזית עכשיו', href: '#/now', primary: true }, { label: 'אודות', href: '#/about' }]
   },
   {
     badge: 'נתונים אמיתיים', title: 'נתונים מכל העולם', align: 'center',
@@ -39,7 +39,7 @@ const CHAPTERS = [
   {
     badge: 'הצוות', title: 'פרויקט בקורס', subtitle: 'מערכות מידע', align: 'center',
     text: 'נבנה בהנדסת תעשייה וניהול, אוניברסיטת בן-גוריון: רום אלטרץ, קורל ועקנין, נועה שיפרין ואבישג סבן.',
-    actions: [{ label: 'לתחזית עכשיו', href: '#/', primary: true }, { label: 'לקרינת UV', href: '#/uv' }]
+    actions: [{ label: 'לתחזית עכשיו', href: '#/now', primary: true }, { label: 'לקרינת UV', href: '#/uv' }]
   }
 ];
 

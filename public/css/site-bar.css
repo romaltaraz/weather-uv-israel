@@ -12,23 +12,24 @@
   box-shadow: var(--shadow);
 }
 
-/* מימין: שם האתר, ובמקומו שם העיר כשגוללים (שני הפריטים באותו מקום, אחד מתחלף בשני) */
-.bar-title { position: relative; display: grid; align-items: center; min-width: 150px; }
-.bar-title > * { grid-area: 1 / 1; transition: opacity 0.3s ease, transform 0.3s ease; }
+/* מימין: שם האתר */
 .brand { display: flex; align-items: center; color: var(--text); text-decoration: none; padding: 4px 12px; border-radius: 999px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-text strong { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
 .brand-text small { font-size: 0.75rem; color: var(--text-soft); font-weight: 500; letter-spacing: 0.04em; }
-.bar-city {
-  display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 44px; padding: 0 14px;
-  border: 0; border-radius: 999px; background: none; color: var(--text); font: inherit;
-  font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; cursor: pointer;
-  opacity: 0; transform: translateY(8px); pointer-events: none;
+
+/* שם העיר נדבק מתחת לפס. כשגוללים הוא מתכווץ לגלולה קטנה ונשאר גלוי - הפס אף פעם לא מסתיר אותו.
+   ההקטנה נעשית ב-transform, כך שהעמוד לא "קופץ" */
+.city-header {
+  position: sticky; top: var(--city-top, 80px); z-index: 25;
+  pointer-events: none; transform-origin: 50% 0; transition: transform 0.35s ease;
 }
-.bar-city:hover { background: var(--tint); }
-.bar-city svg { opacity: 0.6; }
-.site-bar.show-city .brand { opacity: 0; transform: translateY(-8px); pointer-events: none; }
-.site-bar.show-city .bar-city { opacity: 1; transform: none; pointer-events: auto; }
+.city-header > * { pointer-events: auto; }
+.city-header .city-meta { transition: opacity 0.25s ease; }
+.city-header .city-name-btn { transition: background-color 0.3s ease, box-shadow 0.3s ease; }
+.city-header.compact { transform: scale(0.5); }
+.city-header.compact .city-meta { opacity: 0; pointer-events: none; }
+.city-header.compact .city-name-btn { background: var(--bar-bg); box-shadow: var(--shadow), 0 0 0 2px var(--line); border-radius: 999px; padding: 4px 30px; }
 
 /* הניווט יושב בתוך הפס, בלי רקע משלו */
 .site-bar .main-nav { margin: 0; background: none; border: 0; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -48,7 +49,6 @@ body[data-page="welcome"] .site-bar { display: none; }
 
 @media (max-width: 960px) {
   .brand-text small { display: none; }
-  .bar-title { min-width: 120px; }
   .site-bar .nav-link { padding: 8px 12px; }
 }
 
