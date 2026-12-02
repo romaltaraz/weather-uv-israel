@@ -139,6 +139,3 @@ img, svg { display: block; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* אייקון מזג אוויר: צל עדין ביום כדי שהענן הלבן יבלוט על רקע בהיר */
-.wx-icon { filter: drop-shadow(0 2px 6px rgba(90, 60, 30, 0.22)); }
-[data-day="false"] .wx-icon, .ink .wx-icon { filter: none; }

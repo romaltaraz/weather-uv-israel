@@ -1,0 +1,46 @@
+/* תנועה של אייקוני מזג האוויר (js/weather-icons.js).
+   כל אלמנט מונפש מקבל wx-a ועוד מחלקה שבוחרת את התנועה. --d = השהיה בשניות */
+
+.wx-icon { display: inline-block; overflow: visible; }
+.wx-a { animation: var(--wx-anim); animation-delay: var(--d, 0s); }
+/* סיבוב והגדלה סביב מרכז הציור (24,24 או 16,16) */
+.wx-spin12, .wx-breathe { transform-origin: 24px 24px; }
+.wx-spin20 { transform-origin: 16px 16px; }
+/* כוכבים: גדלים סביב המרכז של עצמם */
+.wx-twinkle { transform-box: fill-box; transform-origin: center; }
+
+.wx-spin12 { --wx-anim: wx-spin 12s linear infinite; }
+.wx-spin20 { --wx-anim: wx-spin 20s linear infinite; }
+.wx-glow { --wx-anim: wx-glow 2s ease-in-out infinite; }
+.wx-breathe { --wx-anim: wx-breathe 3s ease-in-out infinite; }
+.wx-twinkle { --wx-anim: wx-twinkle 2s ease-in-out infinite; }
+.wx-drift { --wx-anim: wx-drift 6s ease-in-out infinite; }
+.wx-drift-sm { --wx-anim: wx-drift-sm 5s ease-in-out infinite; }
+.wx-fall-fast { --wx-anim: wx-fall 0.8s ease-in infinite; }
+.wx-fall-slow { --wx-anim: wx-fall 1.4s ease-in infinite; }
+.wx-pour { --wx-anim: wx-pour 0.6s ease-in infinite; }
+.wx-snow-r { --wx-anim: wx-snow-r 2s ease-in infinite; }
+.wx-snow-l { --wx-anim: wx-snow-l 2s ease-in infinite; }
+.wx-flash { --wx-anim: wx-flash 3s linear infinite; opacity: 0; }
+.wx-flash-fill { --wx-anim: wx-flash-fill 3s linear infinite; opacity: 0; }
+.wx-mist { --wx-anim: wx-mist 3s ease-in-out infinite; }
+
+@keyframes wx-spin { to { transform: rotate(360deg); } }
+@keyframes wx-glow { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+@keyframes wx-breathe { 50% { transform: scale(1.15); } }
+@keyframes wx-twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 0.9; transform: scale(1.2); } }
+@keyframes wx-drift { 25% { transform: translateX(2px); } 75% { transform: translateX(-2px); } }
+@keyframes wx-drift-sm { 25% { transform: translateX(1.5px); } 75% { transform: translateX(-1.5px); } }
+@keyframes wx-fall { from { transform: translateY(0); opacity: 0.8; } to { transform: translateY(12px); opacity: 0; } }
+@keyframes wx-pour { from { transform: translateY(0); opacity: 1; } to { transform: translateY(16px); opacity: 0; } }
+@keyframes wx-snow-r { from { transform: translate(0, 0); opacity: 0.8; } 50% { transform: translate(3px, 7px); } to { transform: translate(0, 14px); opacity: 0; } }
+@keyframes wx-snow-l { from { transform: translate(0, 0); opacity: 0.8; } 50% { transform: translate(-3px, 7px); } to { transform: translate(0, 14px); opacity: 0; } }
+/* ברק: מופיע, נעלם, ומהבהב שוב פעם קצרה */
+@keyframes wx-flash { 0%, 33%, 100% { opacity: 0; } 11%, 22% { opacity: 1; } 66% { opacity: 1; } 55%, 77% { opacity: 0; } }
+@keyframes wx-flash-fill { 0%, 22%, 55%, 77%, 100% { opacity: 0; } 11% { opacity: 0.3; } 66% { opacity: 0.2; } }
+@keyframes wx-mist { 0%, 100% { opacity: 0.2; transform: translateX(0); } 50% { opacity: 0.6; transform: translateX(3px); } }
+
+/* גם במצב "פחות אנימציות" האייקונים ממשיכים לזוז בעדינות, כמו הגלובוס בעמוד הפתיחה */
+@media (prefers-reduced-motion: reduce) {
+  .wx-icon .wx-a { animation: var(--wx-anim) !important; animation-delay: var(--d, 0s) !important; }
+}
