@@ -1,17 +1,16 @@
 // עמוד אודות: מטרה, מקורות, איך נקבעות הרמות, פרטיות, איפה יש AI ואיפה קוד קבוע, קרדיטים
 
-import { renderGlobeStory, initGlobeStory } from '../components/globe-story.js';
-
 const TEAM = ['רום אלטרץ', 'קורל ועקנין', 'נועה שיפרין', 'אבישג סבן'];
 
 export function renderAbout() {
-  return `${renderGlobeStory()}
-    <section class="card about" id="about-details" tabindex="-1">
+  return `
+    <section class="card about">
       <h2>על האתר</h2>
       <p>האתר מציג את מזג האוויר ואת רמת קרינת ה-UV במיקום שלכם, עם המלצות הגנה ברורות בעברית.
       הוא נבנה כפרויקט בקורס מערכות מידע (הנדסת תעשייה וניהול, אוניברסיטת בן-גוריון),
       כדי להדגים תהליך מסודר וחוזר של שימוש בבינה מלאכותית: נתונים אמיתיים, חישובים קבועים בקוד,
       ובינה מלאכותית רק לניסוח טקסט - עם בדיקה אוטומטית של כל טקסט.</p>
+      <a class="btn btn-ghost" href="#/welcome">לסיור בעמוד הפתיחה</a>
     </section>
 
     <section class="card about">
@@ -78,7 +77,3 @@ export function renderAbout() {
     </section>`;
 }
 
-// אחרי הציור: מפעילים את הסיור עם הגלובוס
-export function afterRenderAbout() {
-  initGlobeStory(document.getElementById('app'));
-}

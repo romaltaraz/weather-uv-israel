@@ -21,7 +21,7 @@ const CHAPTERS = [
   {
     badge: 'ברוכים הבאים', title: 'מזג אוויר וקרינה', subtitle: 'בכל מקום בישראל', align: 'start',
     text: 'האתר מראה את מזג האוויר ואת רמת קרינת ה-UV במיקום שלכם, ואומר בעברית פשוטה איך להתגונן מהשמש היום.',
-    actions: [{ label: 'לתחזית עכשיו', href: '#/', primary: true }, { label: 'פרטים על הפרויקט', target: 'about-details' }]
+    actions: [{ label: 'כניסה לאתר', href: '#/', primary: true }, { label: 'גללו לסיור', target: 'chapter-1' }]
   },
   {
     badge: 'נתונים אמיתיים', title: 'נתונים מכל העולם', align: 'center',
@@ -39,7 +39,7 @@ const CHAPTERS = [
   {
     badge: 'הצוות', title: 'פרויקט בקורס', subtitle: 'מערכות מידע', align: 'center',
     text: 'נבנה בהנדסת תעשייה וניהול, אוניברסיטת בן-גוריון: רום אלטרץ, קורל ועקנין, נועה שיפרין ואבישג סבן.',
-    actions: [{ label: 'לקרינת UV', href: '#/uv', primary: true }, { label: 'למזג אוויר', href: '#/weather' }]
+    actions: [{ label: 'לתחזית עכשיו', href: '#/', primary: true }, { label: 'לקרינת UV', href: '#/uv' }]
   }
 ];
 
@@ -55,10 +55,10 @@ function renderChapter(c, i) {
     ? `<ul class="story-features">${c.features.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ul>`
     : '';
   const actions = c.actions ? `<div class="story-actions">${c.actions.map(renderAction).join('')}</div>` : '';
-  return `<section class="story-chapter align-${c.align}" data-chapter="${i}" aria-label="${c.badge}">
+  return `<section class="story-chapter align-${c.align}" id="chapter-${i}" data-chapter="${i}" aria-label="${c.badge}">
     <div class="card story-card">
       <span class="story-badge">${c.badge}</span>
-      <h2 class="story-title">${c.title}${c.subtitle ? `<span>${c.subtitle}</span>` : ''}</h2>
+      ${i === 0 ? '<h1' : '<h2'} class="story-title">${c.title}${c.subtitle ? `<span>${c.subtitle}</span>` : ''}${i === 0 ? '</h1>' : '</h2>'}
       <p class="story-text">${c.text}</p>
       ${features}${actions}
     </div>
