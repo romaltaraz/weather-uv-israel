@@ -32,7 +32,7 @@ export function aiBlock(title, text, generatedBy) {
 export function renderAiTexts(ai) {
   return `<section class="grid-3 ai-texts" aria-label="סיכום והמלצות">
     ${aiBlock('סיכום היום', ai.daily_summary, ai.generated_by.summary)}
-    ${aiBlock('מה זה אומר על הקרינה', ai.uv_explanation, ai.generated_by.uv)}
+    ${aiBlock('משמעות רמת הקרינה', ai.uv_explanation, ai.generated_by.uv)}
     ${aiBlock('המלצה להיום', ai.daily_recommendation, ai.generated_by.recommendation)}
   </section>`;
 }
