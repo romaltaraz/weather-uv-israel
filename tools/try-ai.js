@@ -54,5 +54,30 @@ for (const p of providers) {
     }
   } catch (error) {
     console.log(`❌ שגיאה אחרי ${((Date.now() - started) / 1000).toFixed(1)} שניות: ${error.kind || 'error'} - ${error.message}`);
+    if (error.kind === 'http') await explain(p);
+  }
+}
+
+// כשיש שגיאת HTTP: מדפיסים את הסבר השרת, ואת המודלים שזמינים עכשיו אצל הספק
+async function explain(p) {
+  const base = p.baseUrl.replace(/\/+$/, '');
+  const headers = { Authorization: `Bearer ${p.apiKey}`, 'Content-Type': 'application/json' };
+  try {
+    const res = await fetch(`${base}/chat/completions`, {
+      method: 'POST', headers,
+      body: JSON.stringify({ model: p.model, messages: [{ role: 'user', content: 'hi' }], max_tokens: 5 })
+    });
+    console.log('   הסבר מהשרת:', (await res.text()).slice(0, 300).replace(/\s+/g, ' '));
+  } catch { /* לא חשוב */ }
+  try {
+    const res = await fetch(`${base}/models`, { headers });
+    const data = await res.json();
+    const ids = (data.data || []).map((m) => String(m.id).replace(/^models\//, ''));
+    const wanted = /gemini.*flash|llama|qwen|mistral|nemotron|gemma|deepseek|gpt-oss/i;
+    const shown = ids.filter((id) => wanted.test(id) && !/embed|vision|guard|reward|tts|audio|image/i.test(id)).sort();
+    console.log(`   מודלים זמינים לצ'אט (${shown.length} מתוך ${ids.length}):`);
+    for (const id of shown.slice(0, 60)) console.log('    -', id);
+  } catch (e) {
+    console.log('   לא הצלחתי להביא את רשימת המודלים:', e.message);
   }
 }
