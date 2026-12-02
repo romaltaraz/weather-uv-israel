@@ -60,6 +60,8 @@ test('UV נמוך: בלי מילות אזהרה מפחידות', () => {
 });
 
 test('מטרייה כשלא צפוי גשם / גשם שלא הוזכר', () => {
+  // שלילה ("אין צורך במטרייה") אינה המלצה על מטרייה
+  assert.doesNotMatch(reasonsOf('daily_recommendation', 'התלבשו בבגדים קלים, ואין צורך במטרייה היום. הקפידו על קרם הגנה וכובע.'), /מטרייה/);
   assert.match(reasonsOf('daily_recommendation', 'כדאי לקחת מטרייה ליתר ביטחון, וגם קרם הגנה וכובע.'), /מטרייה/);
   const raining = { ...dayHigh, isPrecipitation: true, rainProb: 90 };
   assert.match(reasonsOf('daily_recommendation', 'מומלץ ללבוש שכבות ולמרוח קרם הגנה לפני היציאה מהבית.', raining), /גשם/);
