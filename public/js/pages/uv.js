@@ -37,7 +37,7 @@ export function renderUv(data) {
     </section>
 
     <div class="grid-2">
-      <section class="card"><h2>איך להתגונן ברמה הזו</h2>${rules}</section>
+      <section class="card"><h2>הנחיות הגנה מומלצות</h2>${rules}</section>
       <div class="stack">
         ${aiBlock('משמעות רמת הקרינה', ai.uv_explanation, ai.generated_by.uv)}
         <section class="card"><h2>שיא ה-UV היום</h2>${peak}</section>

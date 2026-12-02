@@ -37,12 +37,14 @@ export function renderYesterday(y) {
 const range = (g) => (g ? timeRange(g.from, g.to) : `<span class="missing">${MISSING}</span>`);
 
 export function renderSun(sun) {
+  // golden_evening: השם הישן מהשרת, למקרה שהשרת עוד לא הופעל מחדש אחרי העדכון
+  const golden = sun.golden_hour || sun.golden_evening;
   return `<section class="card sun-card">
     <h2>זריחה, שקיעה ו<span class="gold">שעת זהב</span></h2>
     <ul class="facts">
       <li>${uiIcon('sunrise')} <span class="muted">זריחה</span> <strong>${sun.sunrise ? esc(sun.sunrise) : MISSING}</strong></li>
       <li>${uiIcon('sunset')} <span class="muted">שקיעה</span> <strong>${sun.sunset ? esc(sun.sunset) : MISSING}</strong></li>
-      <li><span class="gold">שעת זהב</span> <strong>${range(sun.golden_hour)}</strong></li>
+      <li><span class="gold">שעת זהב</span> <strong>${range(golden)}</strong></li>
     </ul>
     <p class="small muted">שעת הזהב (Golden Hour) מחושבת בקירוב: השעה האחרונה לפני השקיעה.</p>
   </section>`;
