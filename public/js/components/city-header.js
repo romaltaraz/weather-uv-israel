@@ -18,7 +18,7 @@ export function renderCityHeader(header, data, status) {
   header.querySelector('[data-open-picker]').addEventListener('click', openPicker);
 }
 
-function openPicker() {
+export function openPicker() {
   const dialog = document.getElementById('city-picker');
   if (typeof dialog.showModal === 'function') dialog.showModal();
   else dialog.setAttribute('open', '');

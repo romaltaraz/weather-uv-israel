@@ -33,16 +33,16 @@
   <div class="shell">
     <!-- פס עליון: לוגו מימין, ניווט באמצע, כפתור חזרה לעמוד הפתיחה משמאל -->
     <header class="site-bar">
-      <a class="brand" href="#/welcome" aria-label="מזג אוויר וקרינה - לעמוד הפתיחה">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <rect width="40" height="40" rx="12" fill="var(--pill)"/>
-          <circle cx="20" cy="22" r="9" fill="url(#brand-sun)"/>
-          <path d="M8.5 27a11.5 11.5 0 0 1 23 0" fill="none" stroke="var(--on-pill)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4.6 2.6"/>
-          <path d="M7 30.5h26" stroke="var(--on-pill)" stroke-width="2.4" stroke-linecap="round"/>
-          <defs><radialGradient id="brand-sun" cx=".38" cy=".32"><stop offset="0" stop-color="#ffe3a3"/><stop offset=".55" stop-color="#ffa62b"/><stop offset="1" stop-color="#ff6a1a"/></radialGradient></defs>
-        </svg>
-        <span class="brand-text"><strong>מזג אוויר וקרינה</strong><small>UV · ישראל</small></span>
-      </a>
+      <!-- מימין: שם האתר. כששם העיר הגדול נגלל מתחת לפס - שם העיר מופיע כאן במקומו -->
+      <div class="bar-title">
+        <a class="brand" href="#/welcome" aria-label="מזג אוויר וקרינה - לעמוד הפתיחה">
+          <span class="brand-text"><strong>מזג אוויר וקרינה</strong><small>UV · ישראל</small></span>
+        </a>
+        <button class="bar-city" type="button" tabindex="-1" aria-hidden="true">
+          <span class="bar-city-name"></span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
       <!-- ניווט: בפס העליון במחשב, בתחתית המסך בנייד -->
       <nav id="main-nav" class="main-nav" aria-label="ניווט ראשי"></nav>
       <a class="back-btn" href="#/welcome">
