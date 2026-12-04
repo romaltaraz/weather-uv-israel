@@ -76,6 +76,14 @@
 .chart-hour { font-size: 11px; fill: var(--text-soft); }
 .chart-now { fill: var(--tint-strong); stroke: var(--text-soft); stroke-width: 1; }
 .chart-now-label { font-size: 11px; font-weight: 600; fill: var(--accent); }
+.chart-now-hint { font-size: 10px; font-weight: 600; fill: var(--text-soft); }
+/* משטח הלחיצה של כל שעה: שקוף, ומקבל מסגרת במעבר עכבר או בבחירה במקלדת */
+.chart-hit { fill: transparent; cursor: pointer; outline: none; }
+.chart-hit:hover { fill: color-mix(in srgb, var(--text) 6%, transparent); }
+.chart-hit:focus-visible { stroke: var(--text); stroke-width: 2; }
+.uv-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 10px; }
+.uv-pick-text { font-size: 1.05rem; }
+.uv-pick-back[hidden] { display: none; }
 .chart-guide { stroke: var(--uv-very-high); stroke-dasharray: 4 4; stroke-width: 1; opacity: 0.6; }
 .chart-guide-label { font-size: 10px; fill: var(--uv-very-high); }
 

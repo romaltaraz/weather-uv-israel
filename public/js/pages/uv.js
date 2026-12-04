@@ -3,7 +3,7 @@ import { esc, levelSpan, uvColor, windowsText, UV_LABELS } from '../format.js';
 import { ruleIcon } from '../icons.js';
 import { renderUvGauge } from '../components/uv-gauge.js';
 import { aiBlock } from '../components/blocks.js';
-import { renderUvChart } from '../components/uv-chart.js';
+import { renderUvChart, currentHourIndex } from '../components/uv-chart.js';
 import { renderSunscreenTimer, bindSunscreenTimer } from '../components/sunscreen-timer.js';
 
 // סולם WHO המלא (טווחים לפי הערך המעוגל)
@@ -31,8 +31,7 @@ export function renderUv(data) {
 
   return `
     <section class="card uv-hero" style="--level-color:${color}">
-      ${renderUvGauge({ value: uv.index, levelKey: uv.level_key, label: uv.level_label }, 'big')}
-      <p class="uv-risk-line">רמת הסיכון כרגע: ${levelSpan(uv.level_label, color, uv.level_key === 'extreme' ? 'uv-pulse' : '')}</p>
+      <div class="uv-hero-now">${heroNow(uv)}</div>
       ${isNight ? '<p class="muted">עכשיו לילה, ולכן אין קרינת שמש משמעותית. הנתונים למטה הם לשעות היום.</p>' : ''}
     </section>
 
@@ -45,7 +44,14 @@ export function renderUv(data) {
       </div>
     </div>
 
-    <section class="card"><h2>מדד UV לפי שעה - היום</h2>${renderUvChart(data.timeline)}</section>
+    <section class="card uv-chart-card">
+      <h2>מדד UV לפי שעה - היום</h2>
+      <div class="uv-pick">
+        <span class="uv-pick-text muted">לחצו על שעה בגרף כדי לראות את הקרינה בה</span>
+        <button type="button" class="btn btn-ghost uv-pick-back" hidden>חזרה לעכשיו</button>
+      </div>
+      <div class="uv-chart-box">${renderUvChart(data.timeline)}</div>
+    </section>
 
     <section class="card">
       <h2>סולם מדד ה-UV (ארגון הבריאות העולמי)</h2>
@@ -63,6 +69,68 @@ export function renderUv(data) {
     ${renderSunscreenTimer()}`;
 }
 
-export function afterRenderUv() {
-  bindSunscreenTimer(document.getElementById('app'));
+// החלק העליון: המד ושורת הסיכון. hour = שעה שנבחרה בגרף, או כלום עבור "עכשיו"
+function heroNow(uv, hour = null) {
+  const value = hour ? hour.uv : uv.index;
+  const key = hour ? hour.uv_level_key : uv.level_key;
+  const label = hour ? UV_LABELS[key] || '' : uv.level_label;
+  const when = hour ? `בשעה <span dir="ltr">${esc(hour.hour)}</span>` : 'כרגע';
+  return `${renderUvGauge({ value, levelKey: key, label }, 'big')}
+    <p class="uv-risk-line">רמת הסיכון ${when}: ${levelSpan(label, uvColor(key), key === 'extreme' ? 'uv-pulse' : '')}</p>`;
+}
+
+export function afterRenderUv(data) {
+  const app = document.getElementById('app');
+  bindSunscreenTimer(app);
+  bindHourPicker(app, data);
+}
+
+// בחירת שעה בגרף: לחיצה (או Enter/רווח במקלדת) מעדכנת את הגרף, את המד ואת רמת הסיכון
+function bindHourPicker(app, data) {
+  const box = app.querySelector('.uv-chart-box');
+  if (!box || !data) return;
+  const timeline = data.timeline || [];
+  const nowIndex = currentHourIndex(timeline);
+  const hero = app.querySelector('.uv-hero-now');
+  const heroCard = app.querySelector('.uv-hero');
+  const text = app.querySelector('.uv-pick-text');
+  const back = app.querySelector('.uv-pick-back');
+  const hint = text.textContent;
+
+  function select(i, keepFocus = false) {
+    const isNow = i === nowIndex || i < 0;
+    const hour = isNow ? null : timeline[i];
+    box.innerHTML = renderUvChart(timeline, isNow ? nowIndex : i);
+    hero.innerHTML = heroNow(data.uv, hour);
+    heroCard.style.setProperty('--level-color', uvColor(hour ? hour.uv_level_key : data.uv.level_key));
+    back.hidden = isNow;
+    text.classList.toggle('muted', isNow);
+    text.innerHTML = isNow
+      ? esc(hint)
+      : `בשעה <strong dir="ltr">${esc(hour.hour)}</strong>: UV <strong>${hour.uv.toFixed(1)}</strong> · ${levelSpan(UV_LABELS[hour.uv_level_key] || '', uvColor(hour.uv_level_key))}`;
+    // אחרי ציור מחדש, הפוקוס חוזר לאותה עמודה (חשוב למי שמשתמש במקלדת)
+    if (keepFocus) box.querySelector(`.chart-hit[data-i="${i}"]`)?.focus();
+  }
+
+  box.addEventListener('click', (e) => {
+    const hit = e.target.closest('.chart-hit');
+    if (hit) select(Number(hit.dataset.i));
+  });
+  box.addEventListener('keydown', (e) => {
+    const hit = e.target.closest('.chart-hit');
+    if (!hit) return;
+    const i = Number(hit.dataset.i);
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      select(i, true);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      // השעות מסודרות מימין לשמאל: חץ שמאלה = השעה הבאה
+      e.preventDefault();
+      const step = e.key === 'ArrowLeft' ? 1 : -1;
+      let next = i + step;
+      while (timeline[next] && typeof timeline[next].uv !== 'number') next += step;
+      if (timeline[next]) select(next, true);
+    }
+  });
+  back.addEventListener('click', () => select(nowIndex));
 }
