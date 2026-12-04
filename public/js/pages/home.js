@@ -28,7 +28,7 @@ export function renderHome(data) {
         </div>
         ${cta('תחזית מלאה')}
       </a>
-      <a class="card ink now-card uv-now-card" href="#/uv" style="--level-color:${color}" aria-label="קרינת UV עכשיו - לפרטים נוספים">
+      <a class="card now-card uv-now-card" href="#/uv" style="--level-color:${color}" aria-label="קרינת UV עכשיו - לפרטים נוספים">
         <h2>קרינת UV עכשיו</h2>
         <div class="now-body">
           ${renderUvGauge({ value: uv.index, levelKey: uv.level_key, label: uv.level_label }, 'small')}

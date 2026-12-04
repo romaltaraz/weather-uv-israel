@@ -36,8 +36,8 @@ export function renderUvGauge({ value, levelKey, label }, size = 'big') {
   let needle = '';
   if (hasValue) {
     const [nx, ny] = point(value, 66);
-    needle = `<line x1="100" y1="100" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#fff" stroke-width="2.5" stroke-linecap="round" class="gauge-needle"/>
-      <circle cx="100" cy="100" r="5" fill="#fff"/>`;
+    needle = `<line x1="100" y1="100" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" style="stroke: var(--text)" stroke-width="2.5" stroke-linecap="round" class="gauge-needle"/>
+      <circle cx="100" cy="100" r="5" style="fill: var(--text)"/>`;
   }
   const pulse = levelKey === 'extreme' ? 'uv-pulse' : '';
   const valueText = hasValue ? value.toFixed(1) : 'אין נתון';
