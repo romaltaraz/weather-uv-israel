@@ -16,7 +16,13 @@ uniform vec3 u_colorMid;
 uniform vec3 u_colorTop;
 uniform float u_speed;
 
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+// hash בלי sin: בכרטיסים גרפיים רבים sin של מספר גדול לא מדויק, וזה יצר "ריבועים" בעננים
+float hash(vec2 p) {
+  p = mod(p, 289.0); // שומרים על מספרים קטנים גם אחרי הרבה זמן (הרעש חוזר על עצמו כל 289 משבצות)
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
 
 float noise(vec2 p) {
   vec2 i = floor(p);
@@ -64,8 +70,8 @@ const COLORS = {
   grey: ['#9fb3c4', '#e9edf1', '#ffffff']
 };
 
-// הציור ברזולוציה של חצי מהמסך: העננים רכים ממילא, וזה חוסך הרבה עבודה למעבד הגרפי
-const RESOLUTION = 0.5;
+// הציור ברזולוציה מלאה של המסך (בלי פיקסלים כפולים של מסכי רטינה), כדי שלא ייראו קצוות מרובעים
+const RESOLUTION = 1;
 
 let stop = null;
 
