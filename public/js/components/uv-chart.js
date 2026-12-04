@@ -4,7 +4,7 @@ import { esc, uvColor, UV_LABELS } from '../format.js';
 
 const BAR = 24;     // רוחב משבצת לשעה
 const H = 150;      // גובה אזור העמודות
-const TOP = 22;     // מקום לתוויות מעל העמודות
+const TOP = 40;     // מקום לתוויות מעל העמודות (ערך ה-UV והשעה שנבחרה)
 
 // המיקום של השעה הנוכחית ברשימה (או -1 אם אין)
 export function currentHourIndex(timeline) {
@@ -33,14 +33,20 @@ export function renderUvChart(timeline, selected = currentHourIndex(timeline)) {
     const y = TOP + H - height;
     const level = UV_LABELS[h.uv_level_key] || '';
 
-    // העמודה שנבחרה: מסגרת ותווית מעליה ("עכשיו" או השעה)
+    // העמודה שנבחרה: מסגרת, ומעליה ערך ה-UV (גדול) והשעה או "עכשיו" (קטן)
     let mark = '';
     if (i === selected) {
+      // ליד הקצוות של הגרף התווית נצמדת פנימה, כדי שלא תיחתך
+      const anchor = x < 30 ? 'start' : x > width - 50 ? 'end' : 'middle';
+      const labelX = anchor === 'start' ? x - 2 : anchor === 'end' ? x + BAR - 4 : middle;
       mark = `<rect x="${x - 2}" y="${TOP - 4}" width="${BAR - 2}" height="${H + 6}" rx="6" class="chart-now"/>
-        <text x="${middle}" y="${TOP - 8}" text-anchor="middle" class="chart-now-label">${h.is_current ? 'עכשיו' : esc(h.hour)}</text>`;
+        <text x="${labelX}" y="${TOP - 22}" text-anchor="${anchor}" class="chart-pick-value">UV ${h.uv.toFixed(1)}</text>
+        <text x="${labelX}" y="${TOP - 8}" text-anchor="${anchor}" class="chart-now-label">${h.is_current ? 'עכשיו' : esc(h.hour)}</text>`;
     } else if (h.is_current) {
-      // השעה הנוכחית נשארת מסומנת בעדינות גם כשבוחרים שעה אחרת
-      mark = `<text x="${middle}" y="${TOP - 8}" text-anchor="middle" class="chart-now-hint">עכשיו</text>`;
+      // השעה הנוכחית נשארת מסומנת גם כשבוחרים שעה אחרת: נקודה ו"עכשיו" מתחת לציר,
+      // כך שהיא אף פעם לא עולה על התווית של השעה שנבחרה
+      mark = `<circle cx="${middle}" cy="${TOP + H + 22}" r="2.5" class="chart-now-dot"/>
+        <text x="${middle}" y="${TOP + H + 34}" text-anchor="middle" class="chart-now-hint">עכשיו</text>`;
     }
 
     // משטח לחיצה שקוף לכל גובה העמודה, כדי שקל לפגוע בו גם בעמודה נמוכה
@@ -58,7 +64,7 @@ export function renderUvChart(timeline, selected = currentHourIndex(timeline)) {
     <text x="${width - 2}" y="${y6 - 4}" text-anchor="end" class="chart-guide-label">6</text>`;
 
   return `<div class="uv-chart">
-    <svg viewBox="0 0 ${width} ${TOP + H + 22}" direction="ltr" role="group"
+    <svg viewBox="0 0 ${width} ${TOP + H + 38}" direction="ltr" role="group"
       aria-label="גרף מדד UV לפי שעה להיום. לחצו על שעה כדי לראות את הקרינה בה">${guide}${bars}</svg>
   </div>`;
 }
