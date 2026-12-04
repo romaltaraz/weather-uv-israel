@@ -13,9 +13,9 @@
 .now-icon::before {
   content: ''; position: absolute; z-index: -1; inset: -30px; border-radius: 50%;
   background: radial-gradient(circle closest-side,
-    color-mix(in srgb, var(--orb-b) 30%, transparent) 0%,
-    color-mix(in srgb, var(--orb-b) 16%, transparent) 45%,
-    color-mix(in srgb, var(--orb-b) 5%, transparent) 75%,
+    color-mix(in srgb, var(--orb-b) 58%, transparent) 0%,
+    color-mix(in srgb, var(--orb-b) 34%, transparent) 45%,
+    color-mix(in srgb, var(--orb-b) 10%, transparent) 75%,
     transparent 100%);
   filter: blur(14px);
 }
