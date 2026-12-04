@@ -30,6 +30,8 @@ img, svg { display: block; }
 [data-scene="overcast"] .sky, [data-scene="fog"] .sky { background: radial-gradient(120% 80% at 50% 0%, #f1efec 0%, #e5e2dd 55%, #d9d4ce 100%); }
 [data-scene="drizzle"] .sky, [data-scene="rain"] .sky, [data-scene="heavy_rain"] .sky,
 [data-scene="thunderstorm"] .sky, [data-scene="snow"] .sky { background: radial-gradient(120% 80% at 50% 0%, #eef1f7 0%, #e1e6ef 55%, #d3dae6 100%); }
+/* יום: שמיים תכולים (מאחורי העננים, וגם כשאין WebGL) */
+[data-day="true"] .sky { background: linear-gradient(180deg, #87ceeb 0%, #cfe9f5 60%, #f8f8f8 100%); }
 [data-day="false"] .sky { background: radial-gradient(120% 80% at 50% 0%, #142050 0%, #0a1030 45%, #060914 100%); }
 
 /* ===== כרטיס זכוכית חלבית ===== */

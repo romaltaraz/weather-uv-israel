@@ -18,6 +18,9 @@
 
 ity: 0.6; }
 
+/* ===== יום: עננים מונפשים (cloudscape.js). בלי WebGL נשאר מעבר צבע של שמיים מ-base.css ===== */
+.bg-clouds { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
 /* ===== ערפל: שכבה לבנה רכה ===== */
 .bg-haze { inset: 0; background: linear-gradient(180deg, transparent 10%, rgba(255, 255, 255, 0.45) 60%, rgba(255, 255, 255, 0.6)); }
 
