@@ -19,6 +19,11 @@
     transparent 100%);
   filter: blur(14px);
 }
+/* האייקון בולט מעל ההילה: קווים עבים יותר, צבע עמוק יותר וצל עדין שמפריד אותו מהרקע */
+.now-icon .wx-icon { filter: saturate(1.35) brightness(0.82) drop-shadow(0 2px 4px rgba(15, 23, 42, 0.28)); }
+.now-icon .wx-icon [stroke] { stroke-width: 2.6px; }
+/* בלילה ההפך: האייקון בהיר יותר, עם הילה לבנה דקה סביב הקווים */
+[data-day="false"] .now-icon .wx-icon { filter: saturate(1.2) brightness(1.25) drop-shadow(0 0 3px rgba(255, 255, 255, 0.45)); }
 .uv-risk { font-size: 1.15rem; margin-bottom: 6px; }
 .uv-now-card .now-body { justify-content: center; }
 /* מספר UV גדול ומודגש בכרטיס הכהה (כמו "400%") */
