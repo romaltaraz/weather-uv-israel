@@ -40,6 +40,19 @@ test('טקסט שאינו בעברית', () => {
   assert.match(reasonsOf('daily_summary', 'יום שמשי ונעים, great weather for the beach today.'), /עברית/);
 });
 
+test('אותיות משפה אחרת בתוך הטקסט נפסלות', () => {
+  // הבאג שנמצא: "بلבוש" - אותיות ערביות בתוך מילה עברית
+  const bug = 'מומלץ להצטייד במטרייה עקב הגשם היורד ולבחור بلבוש מתאים לעונה הגשומה.';
+  const rainy = { uvLevelKey: 'low', isDay: true, isPrecipitation: true, rainProb: 90 };
+  assert.match(reasonsOf('daily_recommendation', bug, rainy), /אינן בעברית/);
+  assert.equal(validateField('daily_recommendation', bug.replace('بل', 'ל'), rainy).ok, true);
+  // רוסית וסינית
+  assert.match(reasonsOf('daily_summary', 'יום שמשי ונעים עם קרינה חזקה, привет בצהריים.'), /אינן בעברית/);
+  assert.match(reasonsOf('daily_summary', 'יום שמשי ונעים עם קרינה חזקה 晴 בצהריים.'), /אינן בעברית/);
+  // ניקוד, סימני פיסוק ו-UV באנגלית מותרים
+  assert.doesNotMatch(reasonsOf('daily_summary', 'יוֹם שמשי ונעים – עם UV חזק בצהריים!'), /אינן בעברית/);
+});
+
 test('אורך', () => {
   assert.match(reasonsOf('daily_summary', 'יום יפה'), /אורך/);
   assert.match(reasonsOf('daily_recommendation', 'כדאי לצאת עם קרם הגנה. '.repeat(20)), /אורך/);
