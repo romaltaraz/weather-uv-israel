@@ -1,7 +1,7 @@
 // בדיקות לרמות UV ולכללי ההגנה
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getUvLevel, getProtectionRules, REAPPLY_RULE, levelRank } from '../lib/uv.js';
+import { getUvLevel, getProtectionRules, REAPPLY_RULE, LOW_UV_NOTE, levelRank } from '../lib/uv.js';
 
 test('גבולות רמות UV (על הערך המעוגל)', () => {
   assert.equal(getUvLevel(0).key, 'low');
@@ -28,8 +28,11 @@ test('ערכים לא תקינים זורקים שגיאה', () => {
   }
 });
 
-test('כללי הגנה לכל רמה כוללים תמיד מריחה מחדש', () => {
-  for (const key of ['low', 'moderate', 'high', 'very_high', 'extreme']) {
+test('מריחה מחדש רק מרמה בינונית ומעלה', () => {
+  const low = getProtectionRules('low');
+  assert.ok(!low.includes(REAPPLY_RULE));
+  assert.equal(low.at(-1), LOW_UV_NOTE);
+  for (const key of ['moderate', 'high', 'very_high', 'extreme']) {
     const rules = getProtectionRules(key);
     assert.ok(rules.length >= 2);
     assert.equal(rules.at(-1), REAPPLY_RULE);
