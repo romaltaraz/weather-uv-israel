@@ -8,12 +8,16 @@
 /* טיפוגרפיה גדולה: מספר מודגש + שורה שנייה אפורה ודקה (כמו "Thu / 24th") */
 .big-number { font-size: 5rem; font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; }
 .now-condition { font-size: 1.7rem; font-weight: 300; color: var(--text-soft); letter-spacing: -0.01em; }
-/* כדור צבע מטושטש בכרטיס מזג האוויר - בצבע של מזג האוויר עכשיו */
-.weather-now { isolation: isolate; }
-.weather-now::before {
-  content: ''; position: absolute; z-index: -1; width: 220px; height: 220px; inset-inline-end: 20px; top: 40px; filter: blur(6px); border-radius: 50%;
-  background: radial-gradient(circle at 38% 32%, var(--orb-a) 0%, var(--orb-b) 45%, color-mix(in srgb, var(--orb-b) 0%, transparent) 70%);
-  opacity: 0.8;
+/* הילה רכה בצבע של מזג האוויר עכשיו, במרכז מאחורי האייקון */
+.now-icon { position: relative; isolation: isolate; display: grid; place-items: center; width: 180px; height: 180px; flex-shrink: 0; }
+.now-icon::before {
+  content: ''; position: absolute; z-index: -1; inset: -30px; border-radius: 50%;
+  background: radial-gradient(circle closest-side,
+    color-mix(in srgb, var(--orb-b) 30%, transparent) 0%,
+    color-mix(in srgb, var(--orb-b) 16%, transparent) 45%,
+    color-mix(in srgb, var(--orb-b) 5%, transparent) 75%,
+    transparent 100%);
+  filter: blur(14px);
 }
 .uv-risk { font-size: 1.15rem; margin-bottom: 6px; }
 .uv-now-card .now-body { justify-content: center; }
@@ -70,8 +74,8 @@
   .now-body { flex-direction: column; gap: 8px; min-height: 0; text-align: center; justify-content: center; }
   .now-card .card-cta { align-self: center; }
   .big-number { font-size: 4rem; }
-  /* בטלפון הכדור יושב מאחורי האייקון ולא מאחורי הטקסט */
-  .weather-now::before { width: 140px; height: 140px; top: auto; bottom: 62px; left: 50%; right: auto; inset-inline-end: auto; transform: translateX(-50%); }
+  .now-icon { width: 140px; height: 140px; }
+  .now-icon .wx-icon { width: 104px; height: 104px; }
   .hero-temp { font-size: 4.4rem; }
   .uv-scale { grid-template-columns: repeat(5, minmax(64px, 1fr)); overflow-x: auto; padding: 6px 4px; }
   .scale-range { font-size: 0.85rem; }

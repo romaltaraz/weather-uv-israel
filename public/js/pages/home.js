@@ -24,7 +24,7 @@ export function renderHome(data) {
             <div class="big-number">${num(current.temperature_c, '°')}</div>
             <div class="now-condition">${esc(current.condition)}</div>
           </div>
-          ${weatherIcon(current.icon, { isDay: current.is_day, size: 96, label: current.condition })}
+          <div class="now-icon">${weatherIcon(current.icon, { isDay: current.is_day, size: 132, label: current.condition })}</div>
         </div>
         ${cta('תחזית מלאה')}
       </a>
