@@ -60,7 +60,7 @@ test('הצלחה מלאה: מבנה JSON קבוע, טקסט AI מהספק הרא
   assert.equal(data.timeline.length, 24);
   assert.deepEqual(data.ai.generated_by, { summary: 'ai', uv: 'ai', recommendation: 'ai' });
   assert.equal(data.ai.provider, 'primary');
-  assert.equal(data.ai.prompt_version, '2.0');
+  assert.equal(data.ai.prompt_version, '2.1');
   assert.equal(data.meta.weather_source, 'open-meteo');
   assert.equal(calls.filter((u) => u.includes('backup.test')).length, 0);
 
@@ -100,6 +100,29 @@ test('שדה אחד נכשל בתוכן → רק הוא מוחלף, בלי לפ�
   assert.deepEqual(data.ai.generated_by, { summary: 'fallback', uv: 'ai', recommendation: 'ai' });
   assert.equal(data.ai.validation.daily_summary.ok, false);
   assert.equal(calls.filter((u) => u.includes('backup.test')).length, 0);
+});
+
+test('המלצה שנפסלה → ניסיון תיקון אחד מול אותו ספק, וההמלצה המתוקנת מוצגת', async () => {
+  // תקלה אמיתית: המודל כתב מקדם הגנה במספרים, וההמלצה תמיד הוחלפה בטקסט קבוע
+  const bad = { ...AI_TEXTS, daily_recommendation: 'מומלץ ביגוד קל. מרחו קרם הגנה SPF 50 וחבשו כובע ומשקפי שמש.' };
+  let call = 0;
+  const { data, calls, logs } = await run({ cityKey: 'ashdod' }, ENV, {
+    primary: () => chat(JSON.stringify(call++ === 0 ? bad : AI_TEXTS))
+  });
+  assert.deepEqual(data.ai.generated_by, { summary: 'ai', uv: 'ai', recommendation: 'ai' });
+  assert.equal(data.ai.daily_recommendation, AI_TEXTS.daily_recommendation);
+  assert.equal(data.ai.validation.daily_recommendation.repaired, true);
+  assert.equal(calls.filter((u) => u.includes('primary.test')).length, 2);
+  assert.equal(calls.filter((u) => u.includes('backup.test')).length, 0);
+  assert.deepEqual(logs.find((l) => l.type === 'ai_run').attempts.at(-1).repair, ['daily_recommendation']);
+});
+
+test('אחרי תיקון שגם הוא נכשל → טקסט קבוע, בלי ניסיון שלישי', async () => {
+  const bad = { ...AI_TEXTS, daily_recommendation: 'מומלץ ביגוד קל. מרחו קרם הגנה SPF 50 וחבשו כובע ומשקפי שמש.' };
+  const { data, calls } = await run({ cityKey: 'ashkelon' }, ENV, { primary: () => chat(JSON.stringify(bad)) });
+  assert.equal(data.ai.generated_by.recommendation, 'fallback');
+  assert.equal(data.ai.generated_by.summary, 'ai');
+  assert.equal(calls.filter((u) => u.includes('primary.test')).length, 2);
 });
 
 test('אין מפתח AI → טקסט קבוע, בלי שום קריאה למודל', async () => {
