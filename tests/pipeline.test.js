@@ -14,7 +14,7 @@ const ENV = {
 const AI_TEXTS = {
   daily_summary: 'יום חם ושמשי, עם קרינה חזקה בשעות הצהריים.',
   uv_explanation: 'רמת הקרינה גבוהה מאוד, והעור עלול להיפגע מהר. כדאי למעט בשהייה בשמש ולחפש צל.',
-  daily_recommendation: 'מומלץ ביגוד קל ובהיר וכובע רחב. הקפידו על קרם הגנה ומשקפי שמש, ושתו הרבה מים.'
+  daily_recommendation: 'מומלץ ביגוד קל ובהיר וכובע רחב. מרחו קרם הגנה מחדש כל שעתיים, ושתו הרבה מים.'
 };
 const chat = (content) => jsonResponse({ choices: [{ message: { content } }] });
 
@@ -60,7 +60,7 @@ test('הצלחה מלאה: מבנה JSON קבוע, טקסט AI מהספק הרא
   assert.equal(data.timeline.length, 24);
   assert.deepEqual(data.ai.generated_by, { summary: 'ai', uv: 'ai', recommendation: 'ai' });
   assert.equal(data.ai.provider, 'primary');
-  assert.equal(data.ai.prompt_version, '2.1');
+  assert.equal(data.ai.prompt_version, '2.2');
   assert.equal(data.meta.weather_source, 'open-meteo');
   assert.equal(calls.filter((u) => u.includes('backup.test')).length, 0);
 

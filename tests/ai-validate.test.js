@@ -8,7 +8,7 @@ import { fillTemplate, USER_TEMPLATE } from '../lib/ai/prompt-template.js';
 const GOOD = {
   daily_summary: 'יום שמשי ונעים, עם קרינת שמש חזקה בשעות הצהריים.',
   uv_explanation: 'רמת הקרינה גבוהה, ולכן העור עלול להיפגע מהר. כדאי להשתמש בקרם הגנה ולחפש צל.',
-  daily_recommendation: 'מומלץ ללבוש בגדים קלים ולחבוש כובע. הקפידו על קרם הגנה ומשקפי שמש.'
+  daily_recommendation: 'מומלץ ללבוש בגדים קלים ולחבוש כובע. הקפידו על קרם הגנה ומשקפי שמש, ומרחו אותו מחדש כל שעתיים.'
 };
 const dayHigh = { uvLevelKey: 'high', isDay: true, isPrecipitation: false, rainProb: 10 };
 const reasonsOf = (field, text, ctx = dayHigh) => validateField(field, text, ctx).reasons.join(' | ');
@@ -81,11 +81,30 @@ test('UV נמוך: בלי מילות אזהרה מפחידות', () => {
 
 test('מטרייה כשלא צפוי גשם / גשם שלא הוזכר', () => {
   // שלילה ("אין צורך במטרייה") אינה המלצה על מטרייה
-  assert.doesNotMatch(reasonsOf('daily_recommendation', 'התלבשו בבגדים קלים, ואין צורך במטרייה היום. הקפידו על קרם הגנה וכובע.'), /מטרייה/);
+  assert.doesNotMatch(reasonsOf('daily_recommendation', 'התלבשו בבגדים קלים, ואין צורך במטרייה היום. הקפידו על קרם הגנה כל שעתיים וכובע.'), /מטרייה/);
   assert.match(reasonsOf('daily_recommendation', 'כדאי לקחת מטרייה ליתר ביטחון, וגם קרם הגנה וכובע.'), /מטרייה/);
   const raining = { ...dayHigh, isPrecipitation: true, rainProb: 90 };
   assert.match(reasonsOf('daily_recommendation', 'מומלץ ללבוש שכבות ולמרוח קרם הגנה לפני היציאה מהבית.', raining), /גשם/);
-  assert.equal(validateField('daily_recommendation', 'קחו מטרייה ומעיל, ואל תשכחו קרם הגנה בהפוגות.', raining).ok, true);
+  assert.equal(validateField('daily_recommendation', 'קחו מטרייה ומעיל, ואל תשכחו לחדש קרם הגנה כל שעתיים בהפוגות.', raining).ok, true);
+});
+
+test('קרם הגנה: "כל שעתיים" מעל רמה נמוכה, בלי "מדי פעם"', () => {
+  // הבאג שרום מצאה: "למרוח קרם הגנה מדי פעם"
+  const vague = 'מומלץ ביגוד קל וכובע. כדאי למרוח קרם הגנה מדי פעם ולשתות מים.';
+  assert.match(reasonsOf('daily_recommendation', vague), /עמום/);
+  assert.match(reasonsOf('daily_recommendation', vague), /כל שעתיים/);
+  assert.match(reasonsOf('uv_explanation', 'הקרינה גבוהה, ולכן כדאי לחדש קרם הגנה לפעמים במהלך היום.'), /עמום/);
+  // ניסוח נכון עובר ברמה בינונית ומעלה
+  const good = 'מומלץ ביגוד קל וכובע. מרחו קרם הגנה ומרחו אותו מחדש כל שעתיים.';
+  for (const uvLevelKey of ['moderate', 'high', 'very_high', 'extreme']) {
+    assert.equal(validateField('daily_recommendation', good, { ...dayHigh, uvLevelKey }).ok, true, uvLevelKey);
+  }
+  // UV נמוך: אין צורך במריחה חוזרת, לכן "כל שעתיים" נפסל
+  const low = { uvLevelKey: 'low', isDay: true, isPrecipitation: false, rainProb: 0 };
+  assert.match(reasonsOf('daily_recommendation', good, low), /נמוך/);
+  assert.equal(validateField('daily_recommendation', 'מומלץ ביגוד נוח. הקרינה נמוכה ואמצעי זהירות רגילים מספיקים.', low).ok, true);
+  // "מדי פעם" בלי קשר לקרם (למשל גשם) מותר
+  assert.equal(validateField('daily_summary', 'יום מעונן עם טפטוף מדי פעם, וקרינה נמוכה.', low).ok, true);
 });
 
 test('"בטוח לחלוטין" אסור ב-UV בינוני ומעלה ביום', () => {
