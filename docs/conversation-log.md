@@ -1849,13 +1849,14 @@ _בחירה בכרטיס החלטה: "כעמוד פתיחה חדש" (השאלה:
 
 ````text
 :3000/#/now:1 Uncaught (in promise) Error: A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received
-הAI לא עובד לי הוא כותב באתר  טקסט קבוע (ה-AI לא היה זמין)
-למה?
-הרי עשינו הAPI מאינבידיה ואם הוא לא עובד אז מAPI של גמיני אז למה הגיבוי לא עובד זה היה בדיוק למקרים האלה
 ````
 
 </div>
 </details>
+
+הAI לא עובד לי הוא כותב באתר  טקסט קבוע (ה-AI לא היה זמין)
+למה?
+הרי עשינו הAPI מאינבידיה ואם הוא לא עובד אז מAPI של גמיני אז למה הגיבוי לא עובד זה היה בדיוק למקרים האלה
 
 ### **Claude** · 21:24
 
