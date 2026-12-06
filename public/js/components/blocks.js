@@ -16,24 +16,28 @@ export function renderWarnings(warnings) {
 
 const AI_NOTE = {
   ai: `${uiIcon('sparkle', 14)} נוסח בעזרת בינה מלאכותית`,
-  fallback: 'טקסט קבוע (ה-AI לא היה זמין)'
+  fallback: 'טקסט קבוע (ה-AI לא היה זמין)',
+  // ה-AI ענה, אבל הטקסט לא עבר את הבדיקה האוטומטית
+  rejected: 'טקסט קבוע (הטקסט של ה-AI לא עבר בדיקה)'
 };
 
 // טקסט AI אחד עם הערה קטנה על המקור שלו
-export function aiBlock(title, text, generatedBy) {
+// provider = הספק שענה ('none' אם אף ספק לא ענה)
+export function aiBlock(title, text, generatedBy, provider = 'none') {
+  const note = generatedBy === 'ai' ? AI_NOTE.ai : provider && provider !== 'none' ? AI_NOTE.rejected : AI_NOTE.fallback;
   return `<article class="card ai-card">
     <h2>${esc(title)}</h2>
     <p class="ai-text">${esc(text)}</p>
-    <p class="ai-note">${AI_NOTE[generatedBy] || AI_NOTE.fallback}</p>
+    <p class="ai-note">${note}</p>
   </article>`;
 }
 
 // שלושת טקסטי ה-AI
 export function renderAiTexts(ai) {
   return `<section class="grid-3 ai-texts" aria-label="סיכום והמלצות">
-    ${aiBlock('סיכום היום', ai.daily_summary, ai.generated_by.summary)}
-    ${aiBlock('משמעות רמת הקרינה', ai.uv_explanation, ai.generated_by.uv)}
-    ${aiBlock('המלצה להיום', ai.daily_recommendation, ai.generated_by.recommendation)}
+    ${aiBlock('סיכום היום', ai.daily_summary, ai.generated_by.summary, ai.provider)}
+    ${aiBlock('משמעות רמת הקרינה', ai.uv_explanation, ai.generated_by.uv, ai.provider)}
+    ${aiBlock('המלצה להיום', ai.daily_recommendation, ai.generated_by.recommendation, ai.provider)}
   </section>`;
 }
 

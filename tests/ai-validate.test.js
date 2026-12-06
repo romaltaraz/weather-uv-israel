@@ -53,6 +53,13 @@ test('אותיות משפה אחרת בתוך הטקסט נפסלות', () => {
   assert.doesNotMatch(reasonsOf('daily_summary', 'יוֹם שמשי ונעים – עם UV חזק בצהריים!'), /אינן בעברית/);
 });
 
+test('ניסוחים טבעיים של גשם ושל "בלי מטרייה" עוברים', () => {
+  const rainy = { uvLevelKey: 'low', isDay: true, isPrecipitation: true, rainProb: 90 };
+  const dry = { uvLevelKey: 'low', isDay: true, isPrecipitation: false, rainProb: 5 };
+  assert.equal(validateField('daily_recommendation', 'צפויים גשמים לאורך היום, לכן כדאי ללבוש מעיל ולהצטייד בנעליים סגורות.', rainy).ok, true);
+  assert.equal(validateField('daily_recommendation', 'מומלץ ביגוד קל ונוח. היום לא תצטרכו מטרייה, ואמצעי זהירות רגילים מספיקים.', dry).ok, true);
+});
+
 test('אורך', () => {
   assert.match(reasonsOf('daily_summary', 'יום יפה'), /אורך/);
   assert.match(reasonsOf('daily_recommendation', 'כדאי לצאת עם קרם הגנה. '.repeat(20)), /אורך/);
