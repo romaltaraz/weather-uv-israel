@@ -4,7 +4,8 @@ import { uiIcon } from '../icons.js';
 const LINKS = [
   { path: '/now', label: 'סקירה כללית', icon: 'home' },
   { path: '/weather', label: 'מזג אוויר', icon: 'weather' },
-  { path: '/uv', label: 'קרינת UV', icon: 'uv' }
+  { path: '/uv', label: 'קרינת UV', icon: 'uv' },
+  { path: '/subscribe', label: 'מייל בוקר', icon: 'mail' }
   // אודות לא בתפריט: מגיעים אליו מעמוד הפתיחה
 ];
 

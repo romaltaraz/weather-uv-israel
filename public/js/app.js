@@ -12,6 +12,7 @@ import { esc } from './format.js';
 import { renderHome } from './pages/home.js';
 import { renderWeather } from './pages/weather.js';
 import { renderUv, afterRenderUv } from './pages/uv.js';
+import { renderSubscribe, afterRenderSubscribe } from './pages/subscribe.js';
 import { renderAbout } from './pages/about.js';
 import { renderWelcome, afterRenderWelcome } from './pages/welcome.js';
 
@@ -21,6 +22,8 @@ const PAGES = {
   '/now': { render: renderHome, title: 'סקירה כללית' },
   '/weather': { render: renderWeather, title: 'מזג אוויר' },
   '/uv': { render: renderUv, after: afterRenderUv, title: 'קרינת UV' },
+  // keep: לא לצייר מחדש כשמגיעים נתונים, כדי שלא יימחק מה שכבר הוקלד בטופס
+  '/subscribe': { render: renderSubscribe, after: afterRenderSubscribe, title: 'מייל בוקר', noData: true, keep: true },
   '/about': { render: renderAbout, title: 'אודות', noData: true },
   '/welcome': { render: renderWelcome, after: afterRenderWelcome, title: 'דף ראשי', noData: true } // כתובת ישנה
 };
@@ -35,6 +38,8 @@ const state = {
 
 // להפעיל אנימציית כניסה ברינדור הבא (מעבר עמוד או עיר חדשה, לא רענון GPS שקט)
 let animateNext = true;
+// הנתיב של העמוד שמוצג עכשיו
+let shownPath = null;
 
 // "#/uv?city=haifa" → { path: '/uv', city: 'haifa' }
 function parseHash() {
@@ -100,6 +105,9 @@ function render() {
     document.body.dataset.uv = state.data.current.is_day === false ? 'none' : (state.data.uv.level_key || 'none');
     updateBackground(state.data);
   }
+
+  if (page.keep && shownPath === path) return;
+  shownPath = path;
 
   if (page.noData) main.innerHTML = page.render(state.data);
   else if (state.status === 'error' && !state.data) main.innerHTML = errorView(state.error);

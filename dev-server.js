@@ -1,7 +1,7 @@
 // שרת פיתוח מקומי - מריץ את כל האתר במחשב בלי Vercel: npm start
 // 1. טוען משתני סביבה מקובץ .env (בלי ספריית dotenv)
 // 2. מגיש את הקבצים מתיקיית public
-// 3. מפנה כל בקשה ל-/api/<שם> לפונקציה GET בקובץ api/<שם>.js - אותו קוד שרץ ב-Vercel
+// 3. מפנה כל בקשה ל-/api/<שם> לפונקציה GET או POST בקובץ api/<שם>.js - אותו קוד שרץ ב-Vercel
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
@@ -42,12 +42,12 @@ async function handleApi(req, res, url) {
     return sendText(res, 404, 'נקודת API לא קיימת');
   }
   const module = await import(pathToFileURL(file).href);
-  if (req.method !== 'GET' || typeof module.GET !== 'function') {
-    return sendText(res, 405, 'רק GET נתמך');
-  }
-  // בונים Request סטנדרטי (כמו ב-Vercel) כולל הכותרות
-  const request = new Request(url.href, { method: 'GET', headers: req.headers });
-  const response = await module.GET(request);
+  const handler = ['GET', 'POST'].includes(req.method) ? module[req.method] : null;
+  if (!handler) return sendText(res, 405, 'השיטה לא נתמכת');
+  // בונים Request סטנדרטי (כמו ב-Vercel) כולל הכותרות והגוף
+  const body = req.method === 'POST' ? Buffer.concat(await req.toArray()) : undefined;
+  const request = new Request(url.href, { method: req.method, headers: req.headers, body });
+  const response = await handler(request);
   res.writeHead(response.status, Object.fromEntries(response.headers));
   res.end(Buffer.from(await response.arrayBuffer()));
 }
