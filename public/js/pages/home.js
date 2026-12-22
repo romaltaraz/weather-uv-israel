@@ -42,7 +42,11 @@ export function renderHome(data) {
       </a>
     </section>
     ${renderSecondary(current)}
-    ${renderAiTexts(data.ai)}`;
+    ${renderAiTexts(data.ai)}
+    <section class="card subscribe-cta">
+      <p><strong>רוצים לקבל את זה כל בוקר?</strong><br><span class="muted">מייל יומי ב-07:00 עם מזג האוויר והקרינה בעיר שלכם.</span></p>
+      <a class="btn" href="#/subscribe">${uiIcon('mail', 18)}הרשמה למייל הבוקר</a>
+    </section>`;
 }
 
 // "גלולה" שחורה עם עיגול חץ בתחתית כרטיס (כל הכרטיס הוא קישור)

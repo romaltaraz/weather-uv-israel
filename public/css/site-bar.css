@@ -52,6 +52,12 @@ body[data-page="welcome"] .site-bar { display: none; }
   .site-bar .nav-link { padding: 8px 12px; }
 }
 
+/* טאבלט: ארבעה קישורים בשורה אחת, בלי אייקונים כדי שייכנסו */
+@media (min-width: 761px) and (max-width: 900px) {
+  .site-bar .nav-link { white-space: nowrap; }
+  .site-bar .nav-link svg { display: none; }
+}
+
 /* נייד: הניווט עובר לתחתית המסך (layout.css), בפס נשארים הלוגו והחזרה */
 @media (max-width: 760px) {
   /* בלי טשטוש כאן: טשטוש על הפס היה "תופס" את הניווט הקבוע ומושך אותו למעלה */
