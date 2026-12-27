@@ -38,7 +38,7 @@
 /* ברק: מופיע, נעלם, ומהבהב שוב פעם קצרה */
 @keyframes wx-flash { 0%, 33%, 100% { opacity: 0; } 11%, 22% { opacity: 1; } 66% { opacity: 1; } 55%, 77% { opacity: 0; } }
 @keyframes wx-flash-fill { 0%, 22%, 55%, 77%, 100% { opacity: 0; } 11% { opacity: 0.3; } 66% { opacity: 0.2; } }
-@keyframes wx-mist { 0%, 100% { opacity: 0.2; transform: translateX(0); } 50% { opacity: 0.6; transform: translateX(3px); } }
+@keyframes wx-mist { 0%, 100% { opacity: 0.55; transform: translateX(0); } 50% { opacity: 1; transform: translateX(3px); } }
 
 /* גם במצב "פחות אנימציות" האייקונים ממשיכים לזוז בעדינות, כמו הגלובוס בעמוד הפתיחה */
 @media (prefers-reduced-motion: reduce) {

@@ -50,9 +50,10 @@ const THUNDER = `${cloud(CLOUD_HIGH, '#94A3B8', '#F59E0B', 0.08)}
   <path d="${BOLT}" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" ${a('flash')}/>
   <path d="${BOLT}" fill="#F59E0B" ${a('flash-fill')}/>`;
 
-// קווי ערפל שנעים ומתעמעמים
-const FOG = [[16, 28, 0], [22, 32, 0.5], [28, 24, 1], [34, 30, 1.5]].map(([y, w, d]) =>
-  `<line x1="${24 - w / 2}" y1="${y}" x2="${24 + w / 2}" y2="${y}" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" ${a('mist', d)}/>`).join('');
+// ערפל: ענן ומתחתיו פסי ערפל שנעים לאט (רק פסים, בלי ענן, לא נראו כמו מזג אוויר)
+const FOG = `${cloud(CLOUD_MID, '#94A3B8')}
+  ${[[28, 30, 0], [34, 24, 0.5], [40, 16, 1]].map(([y, w, d]) =>
+    `<line x1="${24 - w / 2}" y1="${y}" x2="${24 + w / 2}" y2="${y}" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" ${a('mist', d)}/>`).join('')}`;
 
 // שמש קטנה (או ירח קטן בלילה) מאחורי ענן
 const SMALL_SUN = `<g ${a('spin20')}>${[0, 60, 120, 180, 240, 300].map((deg) =>
