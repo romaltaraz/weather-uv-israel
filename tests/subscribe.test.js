@@ -108,3 +108,12 @@ test('שורת לוג אחת לכל בקשה: עיר ותוצאה, בלי כתו
   assert.equal(line.result, 'ok');
   assert.doesNotMatch(logs[0], /dana|example\.com/);
 });
+
+test('תשובה של n8n שאינה JSON: קוד ה-HTTP נרשם ביומן, כדי לדעת מה התקלה', async () => {
+  const { status, body, logs } = await post(VALID, {
+    n8n: () => new Response('Authorization data is wrong!', { status: 403 })
+  });
+  assert.equal(status, 502);
+  assert.deepEqual(body, { status: 'error', field: null });
+  assert.equal(JSON.parse(logs[0]).result, 'n8n_http_403');
+});
