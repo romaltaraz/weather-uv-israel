@@ -15,11 +15,18 @@ export function renderCityHeader(header, data, status) {
       </button>
       <div class="city-meta">${esc(location.source_label)} · ${esc(local.weekday)}, ${esc(local.date)} · ${esc(local.time)}</div>`;
   }
-  header.querySelector('[data-open-picker]').addEventListener('click', openPicker);
+  header.querySelector('[data-open-picker]').addEventListener('click', () => openPicker());
 }
 
-export function openPicker() {
+// מי מקבל את הבחירה הנוכחית. null = ברירת המחדל: החלפת העיר של האתר
+let customChoose = null;
+
+// בלי פרמטרים: בחירת העיר של האתר. עמוד ההרשמה מעביר onChoose משלו,
+// ו-gps=false מסתיר את "המיקום שלי" (המייל היומי צריך עיר מהרשימה)
+export function openPicker({ onChoose = null, gps = true } = {}) {
   const dialog = document.getElementById('city-picker');
+  customChoose = onChoose;
+  dialog.querySelector('.city-option-gps').hidden = !gps;
   if (typeof dialog.showModal === 'function') dialog.showModal();
   else dialog.setAttribute('open', '');
 }
@@ -69,7 +76,7 @@ export function setupCityPicker(onChoose) {
     const button = event.target.closest('[data-city]');
     if (!button) return;
     dialog.close();
-    onChoose(button.dataset.city || null);
+    (customChoose || onChoose)(button.dataset.city || null);
   });
   // בכל סגירה מנקים את החיפוש, כדי שבפעם הבאה תוצג הרשימה המלאה
   dialog.addEventListener('close', () => { search.value = ''; filter(); });
