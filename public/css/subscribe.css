@@ -1,5 +1,10 @@
 /* עמוד ההרשמה למייל הבוקר, והקריאה להרשמה בסקירה הכללית */
 
+/* עמוד עצמאי: בלי הטאבים של התחזיות ובלי כותרת העיר. בפס נשארים שם האתר והחזרה */
+body[data-page="subscribe"] #main-nav,
+body[data-page="subscribe"] #city-header { display: none; }
+body[data-page="subscribe"] #app { margin-top: 32px; }
+
 .subscribe { max-width: 560px; margin-inline: auto; padding: 28px; }
 .subscribe h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; }
 .subscribe-intro { margin: 10px 0 22px; }

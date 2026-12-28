@@ -52,7 +52,7 @@ body[data-page="welcome"] .site-bar { display: none; }
   .site-bar .nav-link { padding: 8px 12px; }
 }
 
-/* טאבלט: ארבעה קישורים בשורה אחת, בלי אייקונים כדי שייכנסו */
+/* טאבלט: שלושה קישורים בשורה אחת, בלי אייקונים כדי שייכנסו */
 @media (min-width: 761px) and (max-width: 900px) {
   .site-bar .nav-link { white-space: nowrap; }
   .site-bar .nav-link svg { display: none; }
