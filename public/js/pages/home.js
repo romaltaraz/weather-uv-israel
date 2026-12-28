@@ -44,7 +44,7 @@ export function renderHome(data) {
     ${renderSecondary(current)}
     ${renderAiTexts(data.ai)}
     <section class="card subscribe-cta">
-      <p><strong>רוצים לקבל את זה כל בוקר?</strong><br><span class="muted">מייל יומי ב-07:00 עם מזג האוויר והקרינה בעיר שלכם.</span></p>
+      <p><strong>רוצים לקבל את תחזית מזג האוויר והקרינה בכל בוקר?</strong><br><span class="muted">הדוח היומי יישלח לדואר האלקטרוני שלכם בשעה 07:00, בהתאם לעיר שתבחרו.</span></p>
       <a class="btn" href="#/subscribe">${uiIcon('mail', 18)}הרשמה למייל הבוקר</a>
     </section>`;
 }
