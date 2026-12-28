@@ -22,7 +22,7 @@ const CHAPTERS = [
   {
     label: 'פתיחה', title: 'מזג אוויר וקרינה', subtitle: 'בכל מקום בישראל', align: 'start',
     text: 'קבלו תמונת מצב עדכנית של מזג האוויר ומדד קרינת ה-UV במיקומכם, לצד המלצות להתנהלות נכונה ולהגנה מפני השמש לאורך היום.',
-    actions: [{ label: 'לתחזית עכשיו', href: '#/now', primary: true }, { label: 'אודות', href: '#/about' }]
+    actions: [{ label: 'לתחזית עכשיו', href: '#/now', primary: true }, { label: 'הרשמה למייל הבוקר', href: '#/subscribe' }, { label: 'אודות', href: '#/about' }]
   },
   {
     label: 'נתונים', title: 'נתונים מכל העולם', align: 'center',
