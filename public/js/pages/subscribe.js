@@ -1,5 +1,7 @@
 // עמוד הרשמה למייל הבוקר: טופס, בדיקה לפני שליחה, ושליחה ל-/api/subscribe (לא ל-n8n ישירות)
 import { esc } from '../format.js';
+import { uiIcon } from '../icons.js';
+import { openPicker } from '../components/city-header.js';
 import { CITY_OPTIONS, loadSavedCity } from '../location.js';
 import { isValidEmail } from '../email.js';
 
@@ -18,8 +20,6 @@ const EMPTY_EMAIL = 'צריך למלא כתובת מייל.';
 
 export function renderSubscribe() {
   const saved = loadSavedCity();
-  const options = CITY_OPTIONS.map((city) =>
-    `<option value="${city.key}" ${city.key === saved ? 'selected' : ''}>${esc(city.name)}</option>`).join('');
 
   return `<section class="card subscribe">
     <h1>מייל בוקר עם מזג האוויר והקרינה</h1>
@@ -31,10 +31,12 @@ export function renderSubscribe() {
         ${errorLine('email')}
       </div>
       <div class="field">
-        <label for="sub-city_key">עיר</label>
-        <select id="sub-city_key" name="city_key" required aria-describedby="sub-city_key-error">
-          <option value="">בחרו עיר</option>${options}
-        </select>
+        <!-- פותח את אותו חלון בחירת ערים של האתר. הערך שנשלח נשמר בשדה הנסתר -->
+        <label id="sub-city-label" for="sub-city_key">עיר</label>
+        <button type="button" id="sub-city_key" class="city-field" aria-haspopup="dialog" aria-labelledby="sub-city-label sub-city-name" aria-describedby="sub-city_key-error">
+          <span id="sub-city-name">${saved ? esc(cityName(saved)) : 'בחרו עיר'}</span>${uiIcon('chevron', 20)}
+        </button>
+        <input type="hidden" name="city_key" value="${saved || ''}">
         ${errorLine('city_key')}
       </div>
       <div class="field">
@@ -56,6 +58,8 @@ export function renderSubscribe() {
   </section>`;
 }
 
+const cityName = (key) => CITY_OPTIONS.find((city) => city.key === key).name;
+
 const errorLine = (field) => `<p class="field-error" id="sub-${field}-error"></p>`;
 
 export function afterRenderSubscribe() {
@@ -63,15 +67,28 @@ export function afterRenderSubscribe() {
   const result = document.getElementById('subscribe-result');
   const button = form.querySelector('button[type="submit"]');
 
+  // מה שרואים ומקבל פוקוס. בעיר זה הכפתור, לא השדה הנסתר
+  const fieldElement = (field) => document.getElementById(`sub-${field}`);
+
   // message ריק = השדה תקין
   function setError(field, message) {
     document.getElementById(`sub-${field}-error`).textContent = message;
-    form.elements[field].setAttribute('aria-invalid', String(Boolean(message)));
+    fieldElement(field).setAttribute('aria-invalid', String(Boolean(message)));
   }
 
   for (const field of Object.keys(FIELD_ERRORS)) {
     form.elements[field].addEventListener('input', () => setError(field, ''));
   }
+
+  // הבחירה כאן היא רק למייל, ולא מחליפה את העיר שמוצגת באתר
+  fieldElement('city_key').addEventListener('click', () => openPicker({
+    gps: false,
+    onChoose: (key) => {
+      form.elements.city_key.value = key;
+      document.getElementById('sub-city-name').textContent = cityName(key);
+      setError('city_key', '');
+    }
+  }));
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -91,7 +108,7 @@ export function afterRenderSubscribe() {
     };
     for (const [field, message] of Object.entries(errors)) setError(field, message);
     const firstInvalid = Object.keys(errors).find((field) => errors[field]);
-    if (firstInvalid) return form.elements[firstInvalid].focus();
+    if (firstInvalid) return fieldElement(firstInvalid).focus();
 
     setLoading(true);
     const reply = await send(input);
@@ -105,7 +122,7 @@ export function afterRenderSubscribe() {
       result.focus();
     } else if (Object.hasOwn(FIELD_ERRORS, reply.field ?? '')) {
       setError(reply.field, FIELD_ERRORS[reply.field]);
-      form.elements[reply.field].focus();
+      fieldElement(reply.field).focus();
     } else {
       result.textContent = GENERAL_ERROR; // הטופס נשאר, כדי שאפשר יהיה לנסות שוב
     }
