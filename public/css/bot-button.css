@@ -10,7 +10,7 @@
 
 @media (max-width: 760px) {
   /* מעל הניווט שבתחתית המסך. בעמוד הפתיחה אין ניווט, ולכן הכפתור נשאר למטה */
-  body:not([data-page="welcome"]) .bot-btn { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body[data-page="site"] .bot-btn { bottom: calc(80px + env(safe-area-inset-bottom)); }
   /* מקום פנוי בסוף העמוד, כדי שאפשר יהיה לגלול את התוכן אל מעל הכפתור */
   .shell { padding-bottom: 144px; }
 }

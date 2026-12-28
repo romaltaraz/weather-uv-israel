@@ -22,7 +22,12 @@ const CHAPTERS = [
   {
     label: 'פתיחה', title: 'מזג אוויר וקרינה', subtitle: 'בכל מקום בישראל', align: 'start',
     text: 'קבלו תמונת מצב עדכנית של מזג האוויר ומדד קרינת ה-UV במיקומכם, לצד המלצות להתנהלות נכונה ולהגנה מפני השמש לאורך היום.',
-    actions: [{ label: 'לתחזית עכשיו', href: '#/now', primary: true }, { label: 'אודות', href: '#/about' }]
+    // tone: לכל כפתור צבע משלו (story.css)
+    actions: [
+      { label: 'לתחזית עכשיו', href: '#/now', tone: 'black' },
+      { label: 'הרשמה למייל הבוקר', href: '#/subscribe', tone: 'gray' },
+      { label: 'אודות', href: '#/about', tone: 'white' }
+    ]
   },
   {
     label: 'נתונים', title: 'נתונים מכל העולם', align: 'center',
@@ -46,7 +51,7 @@ const CHAPTERS = [
 ];
 
 function renderAction(a) {
-  const cls = a.primary ? 'btn' : 'btn btn-ghost';
+  const cls = a.tone ? `btn btn-${a.tone}` : a.primary ? 'btn' : 'btn btn-ghost';
   return a.href
     ? `<a class="${cls}" href="${a.href}">${a.label}</a>`
     : `<button type="button" class="${cls}" data-story-goto="${a.target}">${a.label}</button>`;

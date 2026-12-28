@@ -18,14 +18,14 @@ import { renderWelcome, afterRenderWelcome } from './pages/welcome.js';
 
 const PAGES = {
   // הדף הראשי (דף הנחיתה) הוא עמוד הפתיחה עם הגלובוס
-  '/': { render: renderWelcome, after: afterRenderWelcome, title: 'דף ראשי', noData: true },
+  '/': { render: renderWelcome, after: afterRenderWelcome, title: 'דף ראשי', layout: 'welcome', noData: true },
   '/now': { render: renderHome, title: 'סקירה כללית' },
   '/weather': { render: renderWeather, title: 'מזג אוויר' },
   '/uv': { render: renderUv, after: afterRenderUv, title: 'קרינת UV' },
   // keep: לא לצייר מחדש כשמגיעים נתונים, כדי שלא יימחק מה שכבר הוקלד בטופס
-  '/subscribe': { render: renderSubscribe, after: afterRenderSubscribe, title: 'מייל בוקר', noData: true, keep: true },
+  '/subscribe': { render: renderSubscribe, after: afterRenderSubscribe, title: 'הרשמה למייל הבוקר', layout: 'subscribe', noData: true, keep: true },
   '/about': { render: renderAbout, title: 'אודות', noData: true },
-  '/welcome': { render: renderWelcome, after: afterRenderWelcome, title: 'דף ראשי', noData: true } // כתובת ישנה
+  '/welcome': { render: renderWelcome, after: afterRenderWelcome, title: 'דף ראשי', layout: 'welcome', noData: true } // כתובת ישנה
 };
 
 // המצב של האתר
@@ -90,8 +90,8 @@ export function chooseCity(key) {
 function render() {
   const { path } = parseHash();
   const page = PAGES[path];
-  // בעמוד הפתיחה מסתירים את כותרת העיר ואת הניווט (ב-CSS)
-  document.body.dataset.page = page.render === renderWelcome ? 'welcome' : 'site';
+  // בעמוד הפתיחה ובעמוד ההרשמה מסתירים את כותרת העיר ואת הניווט (ב-CSS)
+  document.body.dataset.page = page.layout || 'site';
   document.title = `${page.title} · מזג אוויר וקרינת UV`;
   renderNav(document.getElementById('main-nav'), path, state.manualCity);
   const header = document.getElementById('city-header');
