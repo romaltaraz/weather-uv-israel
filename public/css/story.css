@@ -38,7 +38,7 @@ body[data-page="welcome"] .story-chapter[data-chapter="0"] { min-height: 100vh; 
 .story-actions .btn { text-decoration: none; }
 /* שלושת הכפתורים בדף הכניסה: אותם צבעים ביום ובלילה. המסגרת מפרידה את השחור מרקע הלילה ואת הלבן מרקע היום */
 .story-actions .btn-black { background: #141414; color: #fff; border: 1px solid transparent; }
-.story-actions .btn-gray { background: #666b73; color: #fff; border: 1px solid transparent; }
+.story-actions .btn-gray { background: #c4c8ce; color: #141414; border: 1px solid transparent; }
 .story-actions .btn-white { background: #fff; color: #141414; border: 1px solid rgba(20, 20, 20, 0.22); }
 [data-day="false"] .story-actions .btn-black { border-color: rgba(255, 255, 255, 0.5); }
 
