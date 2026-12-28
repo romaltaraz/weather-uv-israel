@@ -42,7 +42,7 @@ export function renderSubscribe() {
       <div class="field">
         <label class="consent" for="sub-consent">
           <input id="sub-consent" name="consent" type="checkbox" required aria-describedby="sub-consent-error">
-          <span>אני מסכים/ה לקבל מייל יומי. אפשר להסיר את עצמי בכל רגע מקישור שבכל מייל.</span>
+          <span>אני מסכים/ה לקבל מייל יומי.<br>ניתן להסיר את ההרשמה בכל עת דרך הקישור שמופיע בכל מייל.</span>
         </label>
         ${errorLine('consent')}
       </div>
