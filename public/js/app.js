@@ -4,6 +4,7 @@ import { initialCity, saveCity, requestGps } from './location.js';
 import { renderCityHeader, setupCityPicker } from './components/city-header.js';
 import { renderNav } from './components/nav.js';
 import { initSiteBar } from './components/site-bar.js';
+import { initChat } from './components/chat.js';
 import { initSunscreenTimer } from './components/sunscreen-timer.js';
 import { updateBackground } from './background/scene.js';
 import { initCardGlow } from './effects.js';
@@ -160,5 +161,10 @@ setupCityPicker(chooseCity);
 initSunscreenTimer();
 initCardGlow();
 initSiteBar();
+// הבוט עונה על העיר שמוצגת באתר, אלא אם שואלים אותו על מקום אחר
+initChat(() => {
+  const place = state.data?.location;
+  return place ? { name: place.name, lat: place.latitude, lon: place.longitude } : null;
+});
 state.manualCity = initialCity(parseHash().city);
 startLoading();
