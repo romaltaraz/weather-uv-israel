@@ -22,11 +22,11 @@ export function renderSubscribe() {
   const saved = loadSavedCity();
 
   return `<section class="card subscribe">
-    <h1>מייל בוקר עם מזג האוויר והקרינה</h1>
-    <p class="subscribe-intro">כל יום ב-07:00 תקבלו מייל קצר עם הטמפרטורות, מדד ה-UV של היום והמלצות להגנה, לעיר שבחרתם.</p>
+    <h1>מייל בוקר</h1>
+    <p class="subscribe-intro">כל יום ב-07:00 תקבלו למייל סיכום עם הטמפרטורות, מדד ה-UV של היום והמלצות להגנה, לעיר שבחרתם.</p>
     <form id="subscribe-form" novalidate>
       <div class="field">
-        <label for="sub-email">כתובת מייל</label>
+        <label for="sub-email">כתובת דואר אלקטרוני</label>
         <input id="sub-email" name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required aria-describedby="sub-email-error">
         ${errorLine('email')}
       </div>
