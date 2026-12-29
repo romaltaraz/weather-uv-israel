@@ -1,19 +1,43 @@
 /* כפתור צף שפותח את הצ'אט עם הבוט: למטה משמאל, בכל העמודים, מתחת לפס העליון ולחלונות */
 .bot-btn {
+  --planet: 84px;
   position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 22;
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px;
-  border-radius: 999px; background: var(--pill); color: var(--on-pill); border: 0; font-family: inherit; cursor: pointer;
-  font-size: 0.9rem; font-weight: 600; box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.45);
-  transition: transform 0.2s ease;
+  padding: 0 calc(var(--planet) * 0.18) calc(var(--planet) * 0.24);
+  background: none; border: 0; color: inherit; font-family: inherit; cursor: pointer;
+  pointer-events: none;
 }
-.bot-btn:hover { transform: translateY(-2px); }
+/* רק הכדור והאותיות לחיצים, כדי שהשטח הריק סביבם לא יחסום כפתורים שמתחתיהם */
+.bot-world, .bot-arc text { pointer-events: auto; }
+.bot-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 24px; }
+
+/* הכדור עצמו מצויר ב-js/components/bot-globe.js */
+.bot-world {
+  position: relative; display: block; width: var(--planet); height: var(--planet); border-radius: 50%;
+  animation: bot-float 5s ease-in-out infinite; transition: scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bot-btn:hover .bot-world { scale: 1.1; }
+.bot-globe {
+  display: block; width: 100%; height: 100%; border-radius: 50%; background: #8cc4ea;
+  box-shadow: 0 0 10px 1px rgba(120, 190, 235, 0.55), 0 10px 22px -8px rgba(10, 45, 80, 0.5);
+}
+.bot-arc { position: absolute; left: 50%; top: 50%; width: calc(var(--planet) * 132 / 84); translate: -50% -50%; overflow: visible; }
+.bot-arc text { font-size: 13.5px; font-weight: 500; text-anchor: middle; fill: var(--text); }
+/* ריחוף: למעלה ולמטה, עם נדנוד קל לצדדים */
+@keyframes bot-float {
+  0%, 100% { transform: translate(0, 3px) rotate(-3deg); }
+  25% { transform: translate(2px, -3px) rotate(0deg); }
+  50% { transform: translate(0, -8px) rotate(3deg); }
+  75% { transform: translate(-2px, -3px) rotate(0deg); }
+}
 .chat-open .bot-btn { visibility: hidden; }
 
 @media (max-width: 760px) {
+  .bot-btn { --planet: 60px; left: 6px; bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .bot-arc text { font-size: 15px; }
   /* מעל הניווט שבתחתית המסך. בעמוד הפתיחה אין ניווט, ולכן הכפתור נשאר למטה */
   body[data-page="site"] .bot-btn { bottom: calc(80px + env(safe-area-inset-bottom)); }
   /* מקום פנוי בסוף העמוד, כדי שאפשר יהיה לגלול את התוכן אל מעל הכפתור */
-  .shell { padding-bottom: 144px; }
+  .shell { padding-bottom: 184px; }
 }
 
 /* חלון הצ'אט */
@@ -63,5 +87,5 @@
   .bot-chat { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; height: min(640px, calc(100dvh - 16px)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bot-chat, .is-typing i { animation: none; }
+  .bot-chat, .is-typing i, .bot-world { animation: none; }
 }
