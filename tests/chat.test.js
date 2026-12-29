@@ -6,6 +6,8 @@ import { clearRateLimit } from '../lib/chat.js';
 import { buildFacts, toRanges } from '../lib/chat/facts.js';
 import { decide, cleanContext, understandByWords } from '../lib/chat/understand.js';
 import { checkReply, tidyReply } from '../lib/chat/reply-check.js';
+import { hasSea, mentionsSea, nearestBeach } from '../lib/chat/sea.js';
+import { CITIES } from '../lib/cities.js';
 import { normalizeOpenMeteo } from '../lib/open-meteo.js';
 import { computeDay } from '../lib/day.js';
 import { makeOpenMeteoResponse, mockFetch, jsonResponse } from './helpers.js';
@@ -221,4 +223,59 @@ test('בדיקת הניסוח: עיגול ושעות מותרים, מספר אח
   assert.equal(checkReply('אין צורך בקרם הגנה', facts).reason, 'contradicts_uv');
   assert.equal(tidyReply('**רוח** 20 קמ״ש'), 'רוח 20 קמ"ש');
   assert.equal(toRanges([10, 11, 15]), '10:00–12:00, 15:00–16:00');
+});
+
+const BEER_SHEVA = { name: 'באר שבע', lat: 31.2518, lon: 34.7913 };
+
+test('ים בבאר שבע: אומרים שאין ים ומציעים חוף קרוב, גם אם ה-AI טעה', async () => {
+  for (const ai of [understood({ intent: 'activity', activity: 'beach' }), understood({ intent: 'activity', activity: 'walking' }),
+    understood({ intent: 'out_of_scope', reply: 'כן, יש שם ים מקסים' }), null]) {
+    const { body, prompts, logs } = await post({ message: 'שווה ללכת לים היום בבאר שבע?', place: BEER_SHEVA }, { ai: [ai] });
+    assert.match(body.reply, /^בבאר שבע אין חוף ים[\s\S]*באשקלון/);
+    assert.equal(prompts.length, 1);
+    assert.equal(JSON.parse(logs[0]).result, 'no_sea');
+  }
+});
+
+test('שאלת המשך אחרי "אין ים": עיר עם חוף מקבלת תשובה רגילה', async () => {
+  const a = await post({ message: 'כדאי ללכת לים?', place: BEER_SHEVA }, { ai: [understood({ intent: 'activity', activity: 'beach' })] });
+  const b = await post({ message: 'ובאשקלון?', place: BEER_SHEVA, context: a.body.context },
+    { ai: [understood({ intent: 'activity', city: 'אשקלון', is_followup: true })] });
+  assert.match(b.body.reply, /^📍 אשקלון[\s\S]*🏃 ים/);
+});
+
+test('איפה יש ים: ערים, יישובים קטנים, ים המלח וחו"ל', () => {
+  const sea = (key) => hasSea(CITIES.find((city) => city.key === key));
+  assert.deepEqual(['tel-aviv', 'eilat', 'tiberias', 'rishon-lezion', 'kiryat-yam'].map(sea), [true, true, true, true, true]);
+  assert.deepEqual(['jerusalem', 'ramat-gan', 'safed', 'arad', 'maale-adumim'].map(sea), [false, false, false, false, false]);
+  assert.equal(hasSea({ name: 'קיסריה', lat: 32.5, lon: 34.9 }), true);
+  assert.equal(hasSea({ name: 'שדה בוקר', lat: 30.87, lon: 34.79 }), false);
+  assert.equal(hasSea({ name: 'ים המלח', lat: 31.5, lon: 35.48 }), true);
+  assert.equal(hasSea({ name: 'פריז, צרפת', lat: 48.85, lon: 2.35 }), null);
+  assert.equal(nearestBeach(CITIES.find((city) => city.key === 'arad')), 'עין בוקק');
+  assert.deepEqual(['לים?', 'בחוף', 'תחזית בבת ים', 'קריית ים', '7 ימים', 'מים'].map(mentionsSea), [true, true, false, false, false, false]);
+});
+
+test('התחזית לבת ים היא תחזית, ובריכה היא לא ים', () => {
+  assert.equal(understandByWords('מה התחזית בבת ים?').intent, 'forecast');
+  assert.equal(understandByWords('כמה מים לשתות היום?').activity, null);
+  const run = (question) => decide({ question, ai: { intent: 'activity', activity: 'beach' }, last: cleanContext(null), place: BEER_SHEVA }).request;
+  assert.equal(run('כדאי ללכת לבריכה?').activity, 'general');
+});
+
+test('סקי: אין נתוני שלג, ולכן אין המלצה', async () => {
+  const { body } = await post({ message: 'כדאי לעשות סקי היום?', place: HAIFA }, { ai: [understood({ intent: 'activity', activity: 'outdoor_sport', activity_he: 'סקי' })] });
+  assert.match(body.reply, /אין לי נתונים על שלג/);
+});
+
+test('ים ביום קריר: לא מומלץ', () => {
+  const { facts } = buildFacts({ weather: weatherOf({ temp: 15.5, feels: 14, uvPeak: 3 }), place: HAIFA, request: request({ intent: 'activity', activity: 'beach' }) });
+  assert.equal(facts.activity.all_hours_poor, true);
+});
+
+test('בדיקת הניסוח: אין להציע ים במקום בלי ים, ואין מספרים בשיחת חולין', async () => {
+  assert.equal(checkReply('יום נעים, כדאי לרדת לים', { has_sea: false, notes: [] }).reason, 'no_sea_here');
+  assert.equal(checkReply('יום נעים, כדאי לרדת לים', { has_sea: true, notes: [] }).ok, true);
+  const { body } = await post({ message: 'מי אתה?', place: HAIFA }, { ai: [understood({ intent: 'smalltalk', reply: 'אני הבוט, ועכשיו יש 40 מעלות' })] });
+  assert.match(body.reply, /^אני WeatherWise/);
 });
