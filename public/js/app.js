@@ -5,6 +5,7 @@ import { renderCityHeader, setupCityPicker } from './components/city-header.js';
 import { renderNav } from './components/nav.js';
 import { initSiteBar } from './components/site-bar.js';
 import { initChat } from './components/chat.js';
+import { initBotGlobe } from './components/bot-globe.js';
 import { initSunscreenTimer } from './components/sunscreen-timer.js';
 import { updateBackground } from './background/scene.js';
 import { initCardGlow } from './effects.js';
@@ -162,6 +163,7 @@ initSunscreenTimer();
 initCardGlow();
 initSiteBar();
 // הבוט עונה על העיר שמוצגת באתר, אלא אם שואלים אותו על מקום אחר
+initBotGlobe().catch(console.error); // בלי התמונה הכפתור נשאר עיגול תכלת עם כיתוב, ועובד
 initChat(() => {
   const place = state.data?.location;
   return place ? { name: place.name, lat: place.latitude, lon: place.longitude } : null;

@@ -60,8 +60,23 @@
 
   <!-- כפתור צף שפותח את הצ'אט עם הבוט, בכל העמודים -->
   <button type="button" id="bot-open" class="bot-btn" data-open-chat aria-expanded="false" aria-controls="bot-chat">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 11h.01M12 11h.01M16 11h.01"/></svg>
-    <span>שאלו את הבוט</span>
+    <span class="visually-hidden">שאלו את הבוט</span>
+    <span class="bot-world" aria-hidden="true">
+      <canvas class="bot-globe"></canvas>
+      <!-- "שאלו את הבוט" בקשת מתחת לכדור. כל אות מסובבת בנפרד, כי כתב עברי על מסלול SVG לא יציב בכל הדפדפנים -->
+      <svg class="bot-arc" viewBox="-66 -66 132 132">
+        <text y="60" transform="rotate(-41.9)">ש</text>
+        <text y="60" transform="rotate(-31.4)">א</text>
+        <text y="60" transform="rotate(-22.5)">ל</text>
+        <text y="60" transform="rotate(-16.1)">ו</text>
+        <text y="60" transform="rotate(-3.8)">א</text>
+        <text y="60" transform="rotate(6.1)">ת</text>
+        <text y="60" transform="rotate(20.3)">ה</text>
+        <text y="60" transform="rotate(28.9)">ב</text>
+        <text y="60" transform="rotate(35.3)">ו</text>
+        <text y="60" transform="rotate(42.5)">ט</text>
+      </svg>
+    </span>
   </button>
 
   <!-- חלון הצ'אט (js/components/chat.js) -->
