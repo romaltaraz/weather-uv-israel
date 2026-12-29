@@ -277,5 +277,5 @@ test('בדיקת הניסוח: אין להציע ים במקום בלי ים, ו
   assert.equal(checkReply('יום נעים, כדאי לרדת לים', { has_sea: false, notes: [] }).reason, 'no_sea_here');
   assert.equal(checkReply('יום נעים, כדאי לרדת לים', { has_sea: true, notes: [] }).ok, true);
   const { body } = await post({ message: 'מי אתה?', place: HAIFA }, { ai: [understood({ intent: 'smalltalk', reply: 'אני הבוט, ועכשיו יש 40 מעלות' })] });
-  assert.match(body.reply, /^אני WeatherWise/);
+  assert.match(body.reply, /^אני Weather/);
 });
