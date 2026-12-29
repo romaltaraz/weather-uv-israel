@@ -6,7 +6,7 @@ const STORAGE_KEY = 'bot-chat';
 const MAX_SAVED = 40;
 const TIMEOUT_MS = 50000;
 
-const WELCOME = 'שלום! 👋 אני WeatherWise.\nאפשר לשאול אותי על מזג האוויר, על קרינת ה-UV ומתי כדאי לצאת החוצה.';
+const WELCOME = 'שלום! 👋 אני WeatherUV.\nאפשר לשאול אותי על מזג האוויר, על קרינת ה-UV ומתי כדאי לצאת החוצה.';
 const MENU = [
   { label: '🌤️ תחזית להיום', message: 'מה התחזית להיום?', action: 'menu_forecast' },
   { label: '☀️ מדד UV', message: 'מה מדד ה-UV היום והאם צריך קרם הגנה?', action: 'menu_uv' },
