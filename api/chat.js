@@ -1,5 +1,5 @@
 // POST /api/chat → שאלה לבוט מתוך האתר (ראו lib/chat.js)
-// גוף הבקשה: { session_id, message, action?, place? }. תשובה: { reply, ask_city } או { error }
+// גוף הבקשה: { message, action?, place?, context? }. תשובה: { reply, ask_city, context } או { error }
 import { chat } from '../lib/chat.js';
 import { jsonResponse } from '../lib/http.js';
 

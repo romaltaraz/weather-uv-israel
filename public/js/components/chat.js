@@ -1,5 +1,5 @@
 // חלון הצ'אט עם הבוט, בתוך האתר. נפתח מהכפתור הצף (או מכל כפתור עם data-open-chat) בכל העמודים.
-// השאלות נשלחות ל-/api/chat (לא ל-n8n ישירות). השיחה נשמרת רק עד שסוגרים את הלשונית.
+// השאלות נשלחות ל-/api/chat. השיחה וההקשר שלה נשמרים רק בדפדפן, עד שסוגרים את הלשונית.
 import { MAX_MESSAGE_LENGTH } from '../chat-config.js';
 
 const STORAGE_KEY = 'bot-chat';
@@ -71,7 +71,7 @@ export function initChat(getPlace) {
     input.value = '';
     addBubble('user', message);
     const typing = addTyping();
-    const result = await ask({ session_id: saved.id, message, action, place: getPlace() });
+    const result = await ask({ message, action, place: getPlace(), context: saved.context });
     typing.remove();
     setBusy(false);
 
@@ -80,6 +80,7 @@ export function initChat(getPlace) {
       // תשובה ארוכה: מראים את ההתחלה שלה, לא את הסוף
       log.scrollTop = Math.min(log.scrollHeight, bubble.offsetTop - 12);
       saved.messages = [...saved.messages, { from: 'user', text: message }, { from: 'bot', text: result.reply }].slice(-MAX_SAVED);
+      saved.context = result.context;
       store(saved);
       showChips(result.ask_city ? CITIES : MENU);
     } else {
@@ -127,7 +128,7 @@ export function initChat(getPlace) {
   }
 }
 
-// מחזיר { reply, ask_city } או { error }
+// מחזיר { reply, ask_city, context } או { error }
 async function ask(body) {
   try {
     const response = await fetch('/api/chat', {
@@ -146,18 +147,11 @@ async function ask(body) {
 function load() {
   try {
     const value = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
-    if (typeof value?.id === 'string' && Array.isArray(value.messages)) return value;
+    if (Array.isArray(value?.messages)) return value;
   } catch { /* מתחילים שיחה חדשה */ }
-  return { id: newId(), messages: [] };
+  return { messages: [], context: null };
 }
 
 function store(value) {
   try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(value)); } catch { /* לא חובה */ }
-}
-
-// crypto.randomUUID לא קיים בדפדפנים ישנים
-function newId() {
-  if (crypto.randomUUID) return crypto.randomUUID();
-  const hex = [...crypto.getRandomValues(new Uint8Array(16))].map((n) => n.toString(16).padStart(2, '0')).join('');
-  return hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
 }
