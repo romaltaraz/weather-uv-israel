@@ -20,7 +20,7 @@ const MOBILE_POSITIONS = [
 // label: שם הפרק לקוראי מסך ולנקודות הניווט (לא מוצג על המסך)
 const CHAPTERS = [
   {
-    label: 'פתיחה', title: 'WeatherUV', subtitle: 'מזג אוויר וקרינה בכל מקום בישראל', align: 'start',
+    label: 'פתיחה', title: 'מזג אוויר וקרינה', subtitle: 'בכל מקום בישראל', align: 'start',
     text: 'קבלו תמונת מצב עדכנית של מזג האוויר ומדד קרינת ה-UV במיקומכם, לצד המלצות להתנהלות נכונה ולהגנה מפני השמש לאורך היום.',
     // tone: לכל כפתור צבע משלו (story.css)
     actions: [
